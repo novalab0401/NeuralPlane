@@ -1,0 +1,5 @@
+flight,target_pitch_deg,target_heading_deg,target_vt_fts,start_vt_fts,outcome,duration_s
+1,-31,66,502,566,성공,3.8
+2,38,57,588,632,성공,8.26
+3,-7,13,617,643,성공,1.54
+4,23,-138,723,696,성공,19.7

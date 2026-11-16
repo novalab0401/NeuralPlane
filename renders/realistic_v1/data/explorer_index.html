@@ -1,0 +1,376 @@
+<meta name="dash-one-writer">
+<style>
+  .fd { color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+  .fd-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+  .fd-lead { color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-lg); max-width: 72ch; }
+  .fd-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); margin-bottom: var(--cds-gap-lg); }
+  .fd-h { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .fd-q { color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); max-width: 72ch; }
+  .fd-bar { position: sticky; top: 0; z-index: 3; }
+  .fd-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-end; }
+  .fd-ctl { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .fd-ctl input[type=range] { width: min(320px, 70vw); }
+  .fd-key { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-lg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+  .fd-sw { display: inline-block; width: 20px; height: 0; border-top: 2px solid var(--cds-chart-reference); vertical-align: middle; margin-right: 6px; }
+  .fd-sw-target { border-top-style: dashed; }
+  .fd-sw-limit { border-top-style: dotted; }
+  .fd-sw-ref { border-top-style: dashed; border-top-color: var(--color-bad); }
+  .fd-table-wrap { overflow-x: auto; }
+  .fd-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .fd-table th, .fd-table td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .fd-table th:first-child, .fd-table td:first-child { text-align: left; }
+  .fd-table th { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+  .fd-table tbody tr { cursor: pointer; }
+  .fd-table tbody tr.fd-sel td { font-weight: var(--cds-font-weight-medium); }
+  .fd-table tbody tr.fd-sel td:first-child { box-shadow: inset 3px 0 0 var(--color-fg); }
+  .fd-panel { margin-top: var(--cds-gap-md); }
+  .fd-ptitle { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+  .fd-pnote { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .fd-plot { min-height: 116px; touch-action: pan-y; }
+  .fd-plot svg { display: block; }
+  .fd-plot svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .fd-plot .domain { stroke: var(--cds-chart-axis); }
+  .fd-plot .tick line { stroke: var(--cds-chart-grid); }
+  .fd-plot svg text.fd-read { fill: var(--color-fg); font-variant-numeric: tabular-nums; }
+  .fd-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 var(--cds-gap-lg); }
+  .fd-details { margin-top: var(--cds-gap-sm); }
+  [data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="fd">
+  <h1 class="fd-title" id="top">F-16 비행 데이터 탐색</h1>
+  <p class="fd-lead">최종 정책(총 6억 스텝 학습)이 현실화 F-16으로 날린 비행 4개를 0.02초(50 Hz)마다 기록한 데이터입니다. 비행기를 고르고, 그래프 위에 마우스를 올려 그 순간의 값을 읽고, 보기 범위를 줄여 확대해 보세요. 각 섹션의 질문을 실제 조종사·실제 F-16과 비교하며 답해 보면 문제가 보입니다.</p>
+
+  <section class="fd-card" id="flights">
+    <h2 class="fd-h">비행 4개</h2>
+    <p class="fd-q">행을 누르면 그 비행이 아래 그래프에 나옵니다. 큰 선회를 하는 비행기 4부터 보는 것을 추천합니다.</p>
+    <div class="fd-table-wrap">
+      <table class="fd-table" data-source="flights" data-row-key="flight">
+        <thead><tr>
+          <th data-field="flight">비행기</th>
+          <th data-field="target_pitch_deg">목표 pitch (°)</th>
+          <th data-field="target_heading_deg">목표 heading (°)</th>
+          <th data-field="target_vt_fts">목표 속도 (ft/s)</th>
+          <th data-field="start_vt_fts">시작 속도 (ft/s)</th>
+          <th data-field="outcome">결과</th>
+          <th data-field="duration_s">걸린 시간 (초)</th>
+        </tr></thead>
+        <tbody data-draw="fd_table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="fd-card fd-bar" id="controls">
+    <div class="fd-controls">
+      <label class="fd-ctl">비행기
+        <select class="dash-select" id="fd-flight" aria-label="비행기">
+          <option value="1">비행기 1</option>
+          <option value="2">비행기 2</option>
+          <option value="3">비행기 3</option>
+          <option value="4" selected>비행기 4</option>
+        </select>
+      </label>
+      <label class="fd-ctl">보기 범위
+        <select class="dash-select" id="fd-win" aria-label="보기 범위">
+          <option value="0" selected>비행 전체</option>
+          <option value="5">5초 확대</option>
+          <option value="2">2초 확대</option>
+          <option value="1">1초 확대</option>
+        </select>
+      </label>
+      <label class="fd-ctl">확대 위치 (왼쪽 = 비행 시작, 오른쪽 = 끝)
+        <input type="range" id="fd-pos" min="0" max="1000" value="0" disabled aria-label="확대 위치">
+      </label>
+    </div>
+    <div class="fd-key">
+      <span><span class="fd-sw" id="fd-sw-actual"></span>실제 값</span>
+      <span><span class="fd-sw fd-sw-target" id="fd-sw-target"></span>목표 (옅은 띠 = 성공 허용 범위)</span>
+      <span><span class="fd-sw fd-sw-limit"></span>시뮬레이터의 물리 한계</span>
+      <span><span class="fd-sw fd-sw-ref"></span>실제 F-16 기준</span>
+      <span>가로축 = 시간 (초)</span>
+    </div>
+  </div>
+
+  <section class="fd-card" id="goal">
+    <h2 class="fd-h">① 목표를 따라가나?</h2>
+    <p class="fd-q">세 값이 동시에 띠 안에 들어오는 순간 성공입니다. 목표까지 어떤 길로 갔나요? 속도는 어떻게 변하나요?</p>
+    <div class="fd-panel"><div class="fd-ptitle">pitch (°): 기수가 위아래로 향한 각도</div><div class="fd-plot" data-draw="p_pitch" data-source="flights_ts flights"></div></div>
+    <div class="fd-panel"><div class="fd-ptitle">heading (°): 기수가 향한 방위</div><div class="fd-plot" data-draw="p_heading" data-source="flights_ts flights"></div></div>
+    <div class="fd-panel"><div class="fd-ptitle">속도 (ft/s)</div><div class="fd-pnote">점선: 허용 비행 범위 300~900 ft/s (벗어나면 실패)</div><div class="fd-plot" data-draw="p_vt" data-source="flights_ts flights"></div></div>
+  </section>
+
+  <section class="fd-card" id="airframe">
+    <h2 class="fd-h">② 기체를 어떻게 다루나?</h2>
+    <p class="fd-q">실제 F-16 조종사나 비행제어컴퓨터라면 이 정도로 기체를 몰아붙일까요? 빨간 점선과 비교해 보세요.</p>
+    <div class="fd-panel"><div class="fd-ptitle">roll (°): 날개 기울기</div><div class="fd-plot" data-draw="p_roll" data-source="flights_ts"></div></div>
+    <div class="fd-panel"><div class="fd-ptitle">받음각 α (°): 날개가 공기 흐름을 받는 각도</div><div class="fd-pnote">빨간 점선: 실제 F-16 비행제어컴퓨터가 막는 한계 약 25°</div><div class="fd-plot" data-draw="p_alpha" data-source="flights_ts"></div></div>
+    <div class="fd-panel"><div class="fd-ptitle">옆미끄럼각 β (°): 기체가 옆으로 미끄러지는 각도</div><div class="fd-pnote">빨간 점선: 0° (정상적인 균형 선회에서는 0 근처)</div><div class="fd-plot" data-draw="p_beta" data-source="flights_ts"></div></div>
+    <div class="fd-panel"><div class="fd-ptitle">수직 하중 Nz (g): 조종사가 느끼는 G (수평 비행 = 1 g)</div><div class="fd-pnote">빨간 점선: 실제 F-16 최대 +9 g</div><div class="fd-plot" data-draw="p_nz" data-source="flights_ts"></div></div>
+    <div class="fd-panel"><div class="fd-ptitle">고도 (ft)</div><div class="fd-plot" data-draw="p_alt" data-source="flights_ts"></div></div>
+  </section>
+
+  <section class="fd-card" id="controls-used">
+    <h2 class="fd-h">③ 엔진과 조종면을 어떻게 쓰나?</h2>
+    <p class="fd-q">실제 조종면 각도입니다. 사람 조종사라면 스틱과 스로틀을 이렇게 움직일까요? 1초로 확대해서도 보세요.</p>
+    <div class="fd-panel"><div class="fd-ptitle">추력 (lbs)</div><div class="fd-pnote">점선: 1,000 ~ 19,000 lbs</div><div class="fd-plot" data-draw="p_thrust" data-source="flights_ts"></div></div>
+    <div class="fd-panel"><div class="fd-ptitle">엘리베이터 (°): 기수를 들고 내림</div><div class="fd-pnote">점선: ±25°, 최대 60°/s</div><div class="fd-plot" data-draw="p_el" data-source="flights_ts"></div></div>
+    <div class="fd-panel"><div class="fd-ptitle">에일러론 (°): 날개를 기울임</div><div class="fd-pnote">점선: ±21.5°, 최대 80°/s</div><div class="fd-plot" data-draw="p_ail" data-source="flights_ts"></div></div>
+    <div class="fd-panel"><div class="fd-ptitle">러더 (°): 기수를 좌우로 돌림</div><div class="fd-pnote">점선: ±30°, 최대 120°/s</div><div class="fd-plot" data-draw="p_rud" data-source="flights_ts"></div></div>
+  </section>
+
+  <section class="fd-card" id="policy">
+    <h2 class="fd-h">④ 신경망이 내린 명령</h2>
+    <p class="fd-q">조종면이 따라가기 전, 신경망이 매 순간 낸 원래 명령입니다(−1 ~ +1). ③의 실제 조종면과 비교해 보세요.</p>
+    <div class="fd-grid2">
+      <div class="fd-panel"><div class="fd-ptitle">추력 명령</div><div class="fd-plot" data-draw="a_thrust" data-source="flights_ts"></div></div>
+      <div class="fd-panel"><div class="fd-ptitle">엘리베이터 명령</div><div class="fd-plot" data-draw="a_el" data-source="flights_ts"></div></div>
+      <div class="fd-panel"><div class="fd-ptitle">에일러론 명령</div><div class="fd-plot" data-draw="a_ail" data-source="flights_ts"></div></div>
+      <div class="fd-panel"><div class="fd-ptitle">러더 명령</div><div class="fd-plot" data-draw="a_rud" data-source="flights_ts"></div></div>
+    </div>
+  </section>
+
+  <section class="fd-card" id="reward">
+    <h2 class="fd-h">⑤ 매 순간 받은 reward</h2>
+    <p class="fd-q">목표와의 오차 벌점입니다(0에 가까울수록 좋음). 마지막 순간의 성공 +200은 눈금이 너무 커서 빼고 그렸습니다. 이 reward가 ②~④에서 본 행동을 신경 쓰고 있나요?</p>
+    <div class="fd-panel"><div class="fd-ptitle">step reward</div><div class="fd-plot" data-draw="p_reward" data-source="flights_ts flights"></div></div>
+  </section>
+
+  <details class="fd-details">
+    <summary>데이터 설명</summary>
+    <p class="fd-q">NeuralPlane의 control_realistic 과제에서 최종 정책(realistic_v1_cont, episode_49)이 결정적(가장 좋은 행동만) 모드로 날린 비행입니다. seed 7, 시작 자세는 수평(pitch 0°, heading 0°)입니다. 시뮬레이터 F-16 모델(nlplant)은 비행제어컴퓨터가 없는 "맨 기체"라서, 실제 F-16에서는 컴퓨터가 막아 주는 동작도 할 수 있습니다. heading은 목표 근처로 이어 붙여 그렸습니다(±180° 경계에서 끊기지 않게).</p>
+  </details>
+</div>
+
+<script>
+  // Shared state and fixed references (values the user's sources documented: UMN nlplant limits, F-16 FLCS/g limits).
+  window.fdState = window.fdState || { flight: 4, win: 0, frac: 0, t: null };
+  window.fdRef = {
+    tol: { pitch: 5, heading: 5, vt: 20 },
+    vtRange: [300, 900], thrust: [1000, 19000], el: [-25, 25], ail: [-21.5, 21.5], rud: [-30, 30], act: [-1, 1],
+    f16Alpha: 25, f16G: 9, beta: 0,
+  };
+  window.fdCursors = window.fdCursors || new Map();
+  window.fdParse = (function () {
+    let srcTs = null, srcSm = null, out = null;
+    return function () {
+      const ts = dash.data('flights_ts'), sm = dash.data('flights');
+      if (ts.status !== 'ok' || sm.status !== 'ok') return { status: ts.status !== 'ok' ? ts.status : sm.status };
+      if (ts.data === srcTs && sm.data === srcSm && out) return out;
+      const sum = {};
+      for (const r of sm.data) {
+        sum[+r.flight] = { tp: +r.target_pitch_deg, th: +r.target_heading_deg, tv: +r.target_vt_fts, ok: r.outcome === '성공' };
+      }
+      const by = {};
+      const cols = ts.data.columns || Object.keys(ts.data[0] || {});
+      for (const r of ts.data) {
+        const f = +r.flight;
+        if (!by[f]) { by[f] = {}; for (const c of cols) by[f][c] = []; }
+        for (const c of cols) by[f][c].push(+r[c]);
+      }
+      const wrap = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
+      for (const f of Object.keys(by)) {
+        const d = by[f], s = sum[f];
+        d.heading_unwrapped = d.heading_deg.map((h) => s.th + wrap(h - s.th));
+        d.reward_shaped = d.reward.slice();
+        const n = d.reward_shaped.length - 1;
+        d.reward_shaped[n] -= s.ok ? 200 : -200;
+      }
+      srcTs = ts.data; srcSm = sm.data; out = { status: 'ok', by, sum };
+      return out;
+    };
+  })();
+</script>
+
+<script>
+  const R = window.fdRef;
+  const PANELS = {
+    p_pitch:   { col: 'pitch_deg', unit: '°', dec: 1, target: 'tp', tol: R.tol.pitch },
+    p_heading: { col: 'heading_unwrapped', unit: '°', dec: 1, target: 'th', tol: R.tol.heading },
+    p_vt:      { col: 'vt_fts', unit: ' ft/s', dec: 0, target: 'tv', tol: R.tol.vt, limits: R.vtRange },
+    p_roll:    { col: 'roll_deg', unit: '°', dec: 1 },
+    p_alpha:   { col: 'alpha_deg', unit: '°', dec: 1, refs: [R.f16Alpha], includeRefs: true },
+    p_beta:    { col: 'beta_deg', unit: '°', dec: 2, refs: [R.beta], includeRefs: true },
+    p_nz:      { col: 'nz_g', unit: ' g', dec: 2, refs: [R.f16G], includeRefs: true },
+    p_alt:     { col: 'altitude_ft', unit: ' ft', dec: 0 },
+    p_thrust:  { col: 'thrust_lbs', unit: ' lbs', dec: 0, limits: R.thrust, includeLimits: true },
+    p_el:      { col: 'elevator_deg', unit: '°', dec: 2, limits: R.el, includeLimits: true },
+    p_ail:     { col: 'aileron_deg', unit: '°', dec: 2, limits: R.ail, includeLimits: true },
+    p_rud:     { col: 'rudder_deg', unit: '°', dec: 2, limits: R.rud, includeLimits: true },
+    a_thrust:  { col: 'action_thrust', unit: '', dec: 3, limits: R.act, includeLimits: true, h: 96 },
+    a_el:      { col: 'action_elevator', unit: '', dec: 3, limits: R.act, includeLimits: true, h: 96 },
+    a_ail:     { col: 'action_aileron', unit: '', dec: 3, limits: R.act, includeLimits: true, h: 96 },
+    a_rud:     { col: 'action_rudder', unit: '', dec: 3, limits: R.act, includeLimits: true, h: 96 },
+    p_reward:  { col: 'reward_shaped', unit: '', dec: 4 },
+  };
+
+  function view(d) {
+    const S = window.fdState, t = d.time_s, dur = t[t.length - 1];
+    const win = S.win > 0 && S.win < dur ? S.win : dur;
+    const t0 = win < dur ? S.frac * (dur - win) : 0;
+    return { t0, t1: t0 + win, dur };
+  }
+
+  function drawPanel(name, el) {
+    const cfg = PANELS[name];
+    const P = window.fdParse();
+    if (P.status !== 'ok') {
+      el.replaceChildren();
+      el.textContent = P.status === 'error' ? '불러오지 못했습니다' : '—';
+      window.fdCursors.delete(name);
+      return;
+    }
+    const S = window.fdState, d = P.by[S.flight], s = P.sum[S.flight];
+    if (!d) { el.replaceChildren(); el.textContent = '—'; return; }
+    const { t0, t1 } = view(d);
+    const T = d.time_s, Y = d[cfg.col];
+    let i0 = d3.bisectLeft(T, t0), i1 = d3.bisectRight(T, t1);
+    i0 = Math.max(0, i0 - 1); i1 = Math.min(T.length, i1 + 1);
+    const idx = d3.range(i0, i1);
+    const vals = idx.map((i) => Y[i]);
+    const tgt = cfg.target ? s[cfg.target] : null;
+    const ext = d3.extent(vals);
+    let lo = ext[0], hi = ext[1];
+    if (tgt !== null) { lo = Math.min(lo, tgt - cfg.tol); hi = Math.max(hi, tgt + cfg.tol); }
+    if (cfg.includeLimits && cfg.limits) { lo = Math.min(lo, ...cfg.limits); hi = Math.max(hi, ...cfg.limits); }
+    if (cfg.includeRefs && cfg.refs) { lo = Math.min(lo, ...cfg.refs); hi = Math.max(hi, ...cfg.refs); }
+    if (hi - lo < 1e-6) { hi += 1; lo -= 1; }
+    const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+
+    const W = Math.max(260, el.clientWidth || 600), H = cfg.h || 116;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg')
+      .attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+      .attr('role', 'img');
+    const title = el.closest('.fd-panel')?.querySelector('.fd-ptitle')?.textContent || name;
+    svg.attr('aria-label', `${title}, 비행기 ${S.flight}, ${t0.toFixed(1)}~${t1.toFixed(1)}초`);
+
+    const y = d3.scaleLinear().domain([lo, hi]).range([H - 20, 16]).nice(4);
+    const yAxis = d3.axisLeft(y).ticks(4).tickSize(0).tickPadding(6);
+    // measure the widest tick label to set the left margin
+    const probe = svg.append('g').call(yAxis);
+    let wmax = 0;
+    probe.selectAll('text').each(function () { wmax = Math.max(wmax, this.getComputedTextLength ? this.getComputedTextLength() : 30); });
+    probe.remove();
+    const ml = Math.ceil(wmax) + 12, mr = 10;
+    const x = d3.scaleLinear().domain([t0, t1]).range([ml, W - mr]);
+
+    svg.append('g').attr('transform', `translate(${ml},0)`).call(yAxis.tickSize(-(W - ml - mr)))
+      .call((g) => g.select('.domain').remove());
+    const xt = Math.max(2, Math.floor((W - ml - mr) / 80));
+    svg.append('g').attr('transform', `translate(0,${H - 20})`)
+      .call(d3.axisBottom(x).ticks(xt).tickSize(3).tickFormat(d3.format('~g')));
+
+    const clipId = `fdclip-${name}`;
+    svg.append('clipPath').attr('id', clipId).append('rect')
+      .attr('x', ml).attr('y', 0).attr('width', W - ml - mr).attr('height', H - 20);
+    const plot = svg.append('g').attr('clip-path', `url(#${clipId})`);
+
+    if (tgt !== null) {
+      plot.append('rect').attr('x', ml).attr('width', W - ml - mr)
+        .attr('y', y(tgt + cfg.tol)).attr('height', Math.max(0, y(tgt - cfg.tol) - y(tgt + cfg.tol)))
+        .style('fill', dash.colors[1]).style('opacity', 0.15);
+      plot.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(tgt)).attr('y2', y(tgt))
+        .style('stroke', dash.colors[1]).style('stroke-width', 2).style('stroke-dasharray', '6 4');
+    }
+    for (const v of (cfg.limits || [])) {
+      plot.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(v)).attr('y2', y(v))
+        .style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5).style('stroke-dasharray', '2 3');
+    }
+    for (const v of (cfg.refs || [])) {
+      plot.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(v)).attr('y2', y(v))
+        .style('stroke', 'var(--color-bad)').style('stroke-width', 1.5).style('stroke-dasharray', '6 4');
+    }
+    const line = d3.line().x((i) => x(T[i])).y((i) => y(Y[i]));
+    plot.append('path').datum(idx).attr('d', line)
+      .style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2)
+      .style('stroke-linejoin', 'round');
+    const showDots = (t1 - t0) <= 2.01;
+    if (showDots) {
+      plot.selectAll('circle.fd-pt').data(idx).join('circle').attr('class', 'fd-pt')
+        .attr('cx', (i) => x(T[i])).attr('cy', (i) => y(Y[i])).attr('r', 2.2)
+        .style('fill', dash.colors[0]);
+    }
+
+    const cursor = svg.append('line').attr('y1', 14).attr('y2', H - 20)
+      .style('stroke', 'var(--color-fg-muted)').style('stroke-width', 1).style('display', 'none');
+    const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0])
+      .style('stroke', 'var(--color-bg)').style('stroke-width', 2).style('display', 'none');
+    const read = svg.append('text').attr('class', 'fd-read').attr('x', W - mr).attr('y', 11).attr('text-anchor', 'end');
+    const fmt = d3.format(`,.${cfg.dec}f`);
+
+    function setCursor(t) {
+      const tt = t === null || t < t0 || t > t1 ? null : t;
+      const k = tt === null ? idx[idx.length - 1] : Math.min(T.length - 1, Math.max(0, d3.bisectCenter(T, tt)));
+      if (tt === null) { cursor.style('display', 'none'); dot.style('display', 'none'); }
+      else {
+        cursor.style('display', null).attr('x1', x(T[k])).attr('x2', x(T[k]));
+        dot.style('display', null).attr('cx', x(T[k])).attr('cy', y(Y[k]));
+      }
+      read.text(`${T[k].toFixed(2)}초 · ${fmt(Y[k])}${cfg.unit}${tgt !== null ? ` / 목표 ${fmt(tgt)}${cfg.unit}` : ''}`);
+    }
+    window.fdCursors.set(name, setCursor);
+    setCursor(S.t);
+
+    svg.append('rect').attr('x', ml).attr('y', 0).attr('width', W - ml - mr).attr('height', H - 20)
+      .style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev, svg.node());
+        window.fdState.t = x.invert(px);
+        window.fdCursors.forEach((fn) => fn(window.fdState.t));
+      })
+      .on('pointerleave', () => {
+        window.fdState.t = null;
+        window.fdCursors.forEach((fn) => fn(null));
+      });
+  }
+
+  for (const name of Object.keys(PANELS)) dash.draw(name, (el) => drawPanel(name, el));
+
+  dash.draw('fd_table', (tbody) => {
+    const sm = dash.data('flights');
+    tbody.replaceChildren();
+    if (sm.status !== 'ok') return;
+    for (const r of sm.data) {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.flight;
+      tr.tabIndex = 0;
+      if (+r.flight === window.fdState.flight) tr.classList.add('fd-sel');
+      const cells = [`비행기 ${r.flight}`, r.target_pitch_deg, r.target_heading_deg, r.target_vt_fts, r.start_vt_fts, r.outcome, (+r.duration_s).toFixed(1)];
+      for (const c of cells) { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); }
+      const pick = () => window.fdSelect(+r.flight);
+      tr.addEventListener('click', pick);
+      tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      tbody.appendChild(tr);
+    }
+  });
+
+  window.fdRedraw = () => { for (const name of Object.keys(PANELS)) dash.draw(name); };
+  window.fdSelect = (f) => {
+    window.fdState.flight = f;
+    window.fdState.t = null;
+    document.querySelectorAll('#fd-flight').forEach((s) => { s.value = String(f); });
+    document.querySelectorAll('[data-draw="fd_table"] tr').forEach((tr) => {
+      tr.classList.toggle('fd-sel', tr.dataset.key === String(f));
+    });
+    window.fdRedraw();
+  };
+</script>
+
+<script>
+  document.querySelectorAll('#fd-sw-actual').forEach((e) => { e.style.borderTopColor = dash.colors[0]; });
+  document.querySelectorAll('#fd-sw-target').forEach((e) => { e.style.borderTopColor = dash.colors[1]; });
+  document.querySelectorAll('#fd-flight').forEach((sel) => {
+    sel.value = String(window.fdState.flight);
+    sel.addEventListener('change', () => window.fdSelect(+sel.value));
+  });
+  document.querySelectorAll('#fd-win').forEach((sel) => {
+    sel.addEventListener('change', () => {
+      window.fdState.win = +sel.value;
+      document.querySelectorAll('#fd-pos').forEach((r) => { r.disabled = window.fdState.win === 0; });
+      window.fdRedraw();
+    });
+  });
+  document.querySelectorAll('#fd-pos').forEach((r) => {
+    r.addEventListener('input', () => { window.fdState.frac = +r.value / 1000; window.fdRedraw(); });
+  });
+</script>
