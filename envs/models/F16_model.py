@@ -28,6 +28,12 @@ class F16Model(BaseModel):
         self.min_vt = getattr(self.config, 'min_vt', 1000)
         self.init_state = self.config.init_state
 
+        # actuator limits of the Stevens & Lewis / nlplant F16 model, order: T(lbs), el, ail, rud (deg)
+        self.realistic_actuators = getattr(self.config, 'realistic_actuators', False)
+        self.u_min = torch.tensor([1000.0, -25.0, -21.5, -30.0], device=self.device)
+        self.u_max = torch.tensor([19000.0, 25.0, 21.5, 30.0], device=self.device)
+        self.u_rate = torch.tensor([10000.0, 60.0, 80.0, 120.0], device=self.device)  # per second
+
         self.dynamics = F16Dynamics(device)
 
     def reset(self, env):
@@ -50,22 +56,37 @@ class F16Model(BaseModel):
     
     def update(self, action):
         action = torch.clamp(action, -1, 1)
-        T = 0.9 * self.u[:, 0].reshape(-1, 1) + 0.1 * action[:, 0].reshape(-1, 1) * 0.225 * 76300 / 0.3048
-        el = 0.9 * self.u[:, 1].reshape(-1, 1) + 0.1 * action[:, 1].reshape(-1, 1) * 45
-        ail = 0.9 * self.u[:, 2].reshape(-1, 1) + 0.1 * action[:, 2].reshape(-1, 1) * 45
-        rud = 0.9 * self.u[:, 3].reshape(-1, 1) + 0.1 * action[:, 3].reshape(-1, 1) * 45
-        lef = torch.zeros((self.n, 1), device=self.device)
         self.recent_u = self.u
-        self.u = torch.hstack((T, el))
-        self.u = torch.hstack((self.u, ail))
-        self.u = torch.hstack((self.u, rud))
-        self.u = torch.hstack((self.u, lef))
+        if self.realistic_actuators:
+            self.u = self._rate_limited_controls(action)
+        else:
+            T = 0.9 * self.u[:, 0].reshape(-1, 1) + 0.1 * action[:, 0].reshape(-1, 1) * 0.225 * 76300 / 0.3048
+            el = 0.9 * self.u[:, 1].reshape(-1, 1) + 0.1 * action[:, 1].reshape(-1, 1) * 45
+            ail = 0.9 * self.u[:, 2].reshape(-1, 1) + 0.1 * action[:, 2].reshape(-1, 1) * 45
+            rud = 0.9 * self.u[:, 3].reshape(-1, 1) + 0.1 * action[:, 3].reshape(-1, 1) * 45
+            lef = torch.zeros((self.n, 1), device=self.device)
+            self.u = torch.hstack((T, el))
+            self.u = torch.hstack((self.u, ail))
+            self.u = torch.hstack((self.u, rud))
+            self.u = torch.hstack((self.u, lef))
         self.recent_s = self.s
         self.s = odeint(self.dynamics,
                         torch.hstack((self.s, self.u)),
                         torch.tensor([0., self.dt], device=self.device),
                         method=self.solver)[1, :, :self.num_states]
-    
+
+    def _rate_limited_controls(self, action):
+        """
+        Treat action in [-1, 1] as commanded position within the actuator range,
+        and move each actuator toward it no faster than its rate limit.
+        """
+        cmd = self.u_min + (action + 1) / 2 * (self.u_max - self.u_min)
+        max_step = self.u_rate * self.dt
+        delta = torch.clamp(cmd - self.u[:, :4], -max_step, max_step)
+        new_u = torch.clamp(self.u[:, :4] + delta, self.u_min, self.u_max)
+        lef = torch.zeros((self.n, 1), device=self.device)
+        return torch.hstack((new_u, lef))
+
     def get_state(self):
         return self.s
     

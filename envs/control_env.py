@@ -27,7 +27,7 @@ class ControlEnv(BaseEnv):
             raise NotImplementedError
         if config == 'heading':
             self.task = HeadingTask(self.config, self.n, self.device, random_seed)
-        elif config == 'control':
+        elif config in ('control', 'control_realistic'):
             self.task = ControlTask(self.config, self.n, self.device, random_seed)
         elif config == 'tracking':
             self.task = TrackingTask(self.config, self.n, self.device, random_seed)
