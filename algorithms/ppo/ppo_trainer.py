@@ -23,6 +23,37 @@ class PPOTrainer():
         # rnn configs
         self.use_recurrent_policy = args.use_recurrent_policy
         self.data_chunk_length = args.data_chunk_length
+        # CAPS-style smoothness regularization (off unless a coefficient is > 0)
+        self.caps_temporal_coef = getattr(args, 'caps_temporal_coef', 0.0)
+        self.caps_spatial_coef = getattr(args, 'caps_spatial_coef', 0.0)
+        self.caps_sigma = getattr(args, 'caps_sigma', 0.05)
+        self.use_caps = self.caps_temporal_coef > 0 or self.caps_spatial_coef > 0
+        self._log_caps_grad = False
+
+    def caps_losses(self, policy: PPOPolicy, obs_batch, rnn_states_actor_batch, masks_batch):
+        """
+        Smoothness losses on the action mean (Mysore et al., ICRA 2021), squared-distance form.
+        The minibatch holds N chunks of L consecutive decisions, flattened time-major: index = t * N + n.
+        - temporal: |mu(s_t) - mu(s_t+1)|^2 for consecutive decisions in the same episode
+          (masks[t+1] == 0 marks a new episode; the runner only zeroes masks on successful episode ends,
+          so the rare pairs across a failed episode's end are still included)
+        - spatial: |mu(s) - mu(s + N(0, sigma))|^2, every step of the chunk perturbed
+        """
+        mu = policy.actor.action_mean(obs_batch, rnn_states_actor_batch, masks_batch)
+        n = rnn_states_actor_batch.shape[0]
+        zero = torch.zeros((), **self.tpdv)
+        temporal = spatial = zero
+        if self.caps_temporal_coef > 0:
+            seq = mu.view(-1, n, mu.shape[-1])
+            same_episode = check(masks_batch).to(**self.tpdv).view(-1, n)[1:]
+            diff = (seq[1:] - seq[:-1]).pow(2).sum(-1)
+            temporal = (diff * same_episode).sum() / same_episode.sum().clamp(min=1)
+        if self.caps_spatial_coef > 0:
+            obs = check(obs_batch).to(**self.tpdv)
+            mu_noisy = policy.actor.action_mean(obs + torch.randn_like(obs) * self.caps_sigma,
+                                                rnn_states_actor_batch, masks_batch)
+            spatial = (mu_noisy - mu).pow(2).sum(-1).mean()
+        return temporal, spatial
 
     def ppo_update(self, policy: PPOPolicy, sample):
 
@@ -61,6 +92,21 @@ class PPOTrainer():
 
         loss = policy_loss + value_loss * self.value_loss_coef + policy_entropy_loss * self.entropy_coef
 
+        caps_info = {}
+        if self.use_caps:
+            caps_temporal, caps_spatial = self.caps_losses(policy, obs_batch, rnn_states_actor_batch, masks_batch)
+            caps_loss = self.caps_temporal_coef * caps_temporal + self.caps_spatial_coef * caps_spatial
+            caps_info = dict(caps_temporal=caps_temporal.item(), caps_spatial=caps_spatial.item())
+            if self._log_caps_grad:
+                # how hard the smoothness loss pulls on the actor, compared with the PPO policy loss
+                params = [p for p in policy.actor.parameters() if p.requires_grad]
+                g_caps = torch.autograd.grad(caps_loss, params, retain_graph=True, allow_unused=True)
+                g_ppo = torch.autograd.grad(policy_loss + policy_entropy_loss * self.entropy_coef, params,
+                                            retain_graph=True, allow_unused=True)
+                norm = lambda gs: torch.sqrt(sum((g ** 2).sum() for g in gs if g is not None)).item()
+                caps_info.update(caps_grad_norm=norm(g_caps), ppo_actor_grad_norm=norm(g_ppo))
+            loss = loss + caps_loss
+
         # Optimize the loss function
         policy.optimizer.zero_grad()
         loss.backward()
@@ -72,7 +118,7 @@ class PPOTrainer():
             critic_grad_norm = get_gard_norm(policy.critic.parameters())
         policy.optimizer.step()
 
-        return policy_loss, value_loss, policy_entropy_loss, ratio, actor_grad_norm, critic_grad_norm
+        return policy_loss, value_loss, policy_entropy_loss, ratio, actor_grad_norm, critic_grad_norm, caps_info
 
     def train(self, policy: PPOPolicy, buffer: Union[ReplayBuffer, List[ReplayBuffer]]):
         train_info = {}
@@ -82,17 +128,22 @@ class PPOTrainer():
         train_info['actor_grad_norm'] = 0
         train_info['critic_grad_norm'] = 0
         train_info['ratio'] = 0
+        caps_sums, caps_counts = {}, {}
 
-        for _ in range(self.ppo_epoch):
+        for epoch in range(self.ppo_epoch):
             if self.use_recurrent_policy:
                 data_generator = ReplayBuffer.recurrent_generator(buffer, self.num_mini_batch, self.data_chunk_length)
             else:
                 raise NotImplementedError
 
-            for sample in data_generator:
+            for i, sample in enumerate(data_generator):
+                self._log_caps_grad = self.use_caps and i == 0   # gradient norms on one minibatch per epoch
 
                 policy_loss, value_loss, policy_entropy_loss, ratio, \
-                    actor_grad_norm, critic_grad_norm = self.ppo_update(policy, sample)
+                    actor_grad_norm, critic_grad_norm, caps_info = self.ppo_update(policy, sample)
+                for k, v in caps_info.items():
+                    caps_sums[k] = caps_sums.get(k, 0.0) + v
+                    caps_counts[k] = caps_counts.get(k, 0) + 1
 
                 train_info['value_loss'] += value_loss.item()
                 train_info['policy_loss'] += policy_loss.item()
@@ -105,5 +156,7 @@ class PPOTrainer():
 
         for k in train_info.keys():
             train_info[k] /= num_updates
+        for k in caps_sums:
+            train_info[k] = caps_sums[k] / caps_counts[k]
 
         return train_info

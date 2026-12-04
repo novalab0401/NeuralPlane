@@ -97,6 +97,8 @@ class BaseEnv(gym.Env):
         return obs
 
     def step(self, action, render=False, count=0):
+        if getattr(self.config, 'action_repeat', 1) > 1:
+            return self._repeat_step(action, render, count)
         self.reset()
         self.model.update(action)
         self.step_count += 1
@@ -107,7 +109,58 @@ class BaseEnv(gym.Env):
         if render:
             self.render(count=count)
         return obs, reward, done, bad_done, exceed_time_limit, info
-    
+
+    def _repeat_step(self, action, render=False, count=0):
+        """
+        Hold one action for `action_repeat` simulation steps (like LAG's agent_interaction_steps),
+        so the policy decides every action_repeat * dt seconds. Termination and reward are still
+        evaluated every simulation step, and step_count still counts simulation steps, so the task
+        (targets, time limits) is unchanged. The returned reward is the sum over the held steps.
+        An episode that ends partway stops collecting reward and keeps the observation from the step
+        it ended on; its aircraft is reset at the start of the next call, as in step().
+        """
+        restarting = (self.is_done | self.bad_done | self.exceed_time_limit).bool()
+        self.reset()
+        lowpass = getattr(self.config, 'command_lowpass', 1.0)
+        if lowpass < 1.0:
+            # first-order filter on the surface commands (elevator, aileron, rudder; not throttle), once per decision,
+            # like a fly-by-wire command prefilter: command = previous + lowpass * (policy command - previous).
+            # A new episode starts from the policy's own command.
+            action = torch.clamp(action, -1, 1)
+            if getattr(self, '_filtered_action', None) is not None:
+                filtered = action.clone()
+                prev = self._filtered_action[:, 1:4]
+                filtered[:, 1:4] = prev + lowpass * (action[:, 1:4] - prev)
+                action = torch.where(restarting[:, None], action, filtered)
+            self._filtered_action = action
+        info = self.info()
+        active = torch.ones(self.n, dtype=torch.bool, device=self.device)
+        total_reward = torch.zeros(self.n, device=self.device)
+        final_obs = None
+        for _ in range(self.config.action_repeat):
+            self.model.update(action)
+            self.step_count += active.long()
+            done, bad_done, exceed_time_limit, info = self.task.get_termination(self, info)
+            self.is_done = self.is_done | (done.bool() & active)
+            self.bad_done = self.bad_done | (bad_done.bool() & active)
+            self.exceed_time_limit = self.exceed_time_limit | (exceed_time_limit.bool() & active)
+            reward = self.reward()
+            total_reward += torch.where(active, reward, torch.zeros_like(reward))
+            if render:
+                self.render(count=count)
+            finished = active & (self.is_done | self.bad_done | self.exceed_time_limit)
+            if finished.any():
+                obs = self.obs()
+                final_obs = obs.clone() if final_obs is None else torch.where(finished[:, None], obs, final_obs)
+            active = active & ~finished
+            if not active.any():
+                break
+        obs = self.obs()
+        if final_obs is not None:
+            ended = self.is_done | self.bad_done | self.exceed_time_limit
+            obs = torch.where(ended[:, None], final_obs, obs)
+        return obs, total_reward, self.is_done, self.bad_done, self.exceed_time_limit, info
+
     def render(self, count, filename='./tracks/F16SimRecording-'):
         """Renders the environment.
         The set of supported modes varies per environment. (And some

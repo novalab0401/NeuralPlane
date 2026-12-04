@@ -60,6 +60,20 @@ class PPOActor(nn.Module):
 
         return actions, action_log_probs, rnn_states
 
+    def action_mean(self, obs, rnn_states, masks):
+        """Mean of the Gaussian action distribution (the deterministic action before the env's clip to [-1, 1]).
+        Used by the CAPS smoothness losses in PPOTrainer; continuous action spaces only, no prior."""
+        assert self.act._continuous_action and not self.use_prior
+        obs = check(obs).to(**self.tpdv)
+        rnn_states = check(rnn_states).to(**self.tpdv)
+        masks = check(masks).to(**self.tpdv)
+        x = self.base(obs)
+        if self.use_recurrent_policy:
+            x, _ = self.rnn(x, rnn_states, masks)
+        if self.act._mlp_actlayer:
+            x = self.act.mlp(x)
+        return self.act.action_out(x).mean
+
     def evaluate_actions(self, obs, rnn_states, action, masks, active_masks=None):
         obs = check(obs).to(**self.tpdv)
         rnn_states = check(rnn_states).to(**self.tpdv)

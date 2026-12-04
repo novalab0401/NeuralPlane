@@ -11,6 +11,12 @@ class F16Dynamics(nn.Module):
     def __init__(self, device):
         super().__init__()
         self.hifi_F16 = hifi_F16(device=device)
+        # optional model perturbations for robustness tests (defaults reproduce the nominal model exactly).
+        # Each may be a float or a per-env tensor of shape (n,); aero_scale is None or a tensor of shape (n, 6)
+        # multiplying the total coefficients [Cx, Cy, Cz, Cl, Cm, Cn].
+        self.xcg = 0.30          # center of gravity, fraction of mean chord (reference xcgr = 0.35)
+        self.mass_scale = 1.0    # scales mass and all moments of inertia together
+        self.aero_scale = None
 
     def compute_extended_state(self, x):
         return self.nlplant(x)
@@ -64,7 +70,7 @@ class F16Dynamics(nn.Module):
         S = 300.0
         cbar = 11.32
         xcgr = 0.35
-        xcg = 0.30
+        xcg = self.xcg
         Heng = 0.0
         pi = torch.pi
 
@@ -72,6 +78,9 @@ class F16Dynamics(nn.Module):
         Jxz = 982.0
         Jz = 63100.0
         Jx = 9496.0
+        if not (isinstance(self.mass_scale, float) and self.mass_scale == 1.0):
+            m = m * self.mass_scale
+            Jy, Jxz, Jz, Jx = Jy * self.mass_scale, Jxz * self.mass_scale, Jz * self.mass_scale, Jx * self.mass_scale
 
         r2d = 180.0 / pi
 
@@ -212,6 +221,10 @@ class F16Dynamics(nn.Module):
         dLdR = (B / (2 * vt)) * (Clr + delta_Clr_lef * dlef)
         dLdP = (B / (2 * vt)) * (Clp + delta_Clp_lef * dlef)
         Cl_tot = Cl + delta_Cl_lef * dlef + dLdail * dail + delta_Cl_r30 * drud + dLdR * R + dLdP * P + delta_Clbeta * beta
+        if self.aero_scale is not None:
+            k = self.aero_scale
+            Cx_tot, Cy_tot, Cz_tot = Cx_tot * k[:, 0], Cy_tot * k[:, 1], Cz_tot * k[:, 2]
+            Cl_tot, Cm_tot, Cn_tot = Cl_tot * k[:, 3], Cm_tot * k[:, 4], Cn_tot * k[:, 5]
         Udot = R * V - Q * W - g * st + qbar * S * Cx_tot / m + T / m
         Vdot = P * W - R * U + g * ct * sphi + qbar * S * Cy_tot / m
         Wdot = Q * U - P * V + g * ct * cphi + qbar * S * Cz_tot / m

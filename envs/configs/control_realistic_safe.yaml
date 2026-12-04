@@ -1,0 +1,62 @@
+# atmos config
+airspeed: 0
+noise_scale: 0.01
+
+# simulation config
+sim_freq: 60
+solver: euler
+dt: 0.02
+num_agents: 1
+num_states: 12
+num_controls: 5
+num_actions: 4
+num_observation: 22
+max_steps: 2500             # episode length: 200s
+
+# aircraft config
+realistic_actuators: true  # F16 actuator position/rate limits and 1000~19000 lbs thrust (see F16_model.py)
+# valid envelope of the UMN nlplant F16 model (runF16Sim.m): altitude 5000~40000 ft, velocity 300~900 ft/s.
+# leaving it ends the episode as a failure, since the aero data isn't valid there.
+altitude_limit: 5000.0
+acceleration_limit: 300.0
+max_velocity: 0.807      # mh (900 ft/s)
+min_velocity: 0.269      # mh (300 ft/s)
+min_alpha: -20             # 度
+max_alpha: 45              # 度
+min_beta: -30
+max_beta: 30
+color: Red
+model: f16
+
+# target config
+max_pitch_increment: 1.0472 # rad (60 deg); episodes start at pitch 0, and pitch can't exceed +-90 deg
+max_heading_increment: 3 # rad
+max_velocities_u_increment: 150.0  # ft/s; targets stay within 350~850 ft/s
+max_check_interval: 2500                 # step
+min_check_interval: 300
+
+# init config
+init_state: {
+  init_altitude_ft: 20000,
+  init_heading: 0,
+  init_vt_ft: 600,
+  init_T: 2000
+}
+max_altitude: 20000
+min_altitude: 19000
+max_vt: 700
+min_vt: 500
+
+# reward: penalties for flying the way a real F-16 should not be flown (envs/reward_functions/envelope_reward.py).
+# control_realistic.yaml is the same task without them. Magnitudes were set against the realistic_v1 policy,
+# whose mean tracking penalty is ~0.07 per step.
+envelope_reward: true
+aoa_limit_deg: 25.0          # F-16 flight control computer AoA limiter
+aoa_scale_deg: 10.0          # 10 deg over the limit costs aoa_penalty_weight per step (35 deg -> 1.0, 27 deg -> 0.04)
+aoa_penalty_weight: 1.0
+nz_max: 9.0                  # F-16 airframe limit load factor
+nz_min: -3.0
+g_penalty_weight: 1.0        # per step, (g beyond the limit)^2
+beta_scale_deg: 10.0
+beta_penalty_weight: 0.1     # 7 deg of sideslip costs ~0.05 per step, 2 deg costs ~0.004
+smooth_penalty_weight: 0.01  # all three surfaces moving at their max rate every step cost ~0.023 per step

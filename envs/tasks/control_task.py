@@ -6,6 +6,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 from task_base import BaseTask
 from reward_functions.posture_reward import PostureReward
 from reward_functions.event_driven_reward import EventDrivenReward
+from reward_functions.envelope_reward import EnvelopeReward
 from termination_conditions.low_altitude import LowAltitude
 from termination_conditions.overload import Overload
 from termination_conditions.high_speed import HighSpeed
@@ -35,6 +36,8 @@ class ControlTask(BaseTask):
             PostureReward(self.config),
             EventDrivenReward(self.config),
         ]
+        if getattr(self.config, 'envelope_reward', False):
+            self.reward_functions.append(EnvelopeReward(self.config))
         
         self.termination_conditions = [
             Overload(self.config),

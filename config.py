@@ -198,6 +198,14 @@ def _get_ppo_config(parser: argparse.ArgumentParser):
                        help="By default, use max norm of gradients. If set, do not use.")
     group.add_argument("--max-grad-norm", type=float, default=2,
                        help='max norm of gradients (default: 2)')
+    # CAPS-style smoothness regularization (Mysore et al., "Regularizing Action Policies for Smooth Control
+    # with Reinforcement Learning", ICRA 2021). 0 disables a term; both default to off.
+    group.add_argument("--caps-temporal-coef", type=float, default=0.0,
+                       help='weight of the temporal smoothness loss: squared change of the action mean between consecutive decisions (default: 0, off)')
+    group.add_argument("--caps-spatial-coef", type=float, default=0.0,
+                       help='weight of the spatial smoothness loss: squared change of the action mean when the observation is perturbed (default: 0, off)')
+    group.add_argument("--caps-sigma", type=float, default=0.05,
+                       help='std of the Gaussian observation perturbation for the spatial loss (default: 0.05)')
     return parser
 
 
