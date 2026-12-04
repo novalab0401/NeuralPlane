@@ -1,0 +1,18 @@
+
+=== scratch/49  (3012 episodes, 67s) ===
+success 87.0%   mean time to success 9.5 s
+AoA > 25 deg: 6.3% of time, max 35.2 deg
+Nz outside +9/-3 g: 0.00% of time, range -3.1 ~ 9.7 g
+sideslip: RMS 2.82 deg, |beta| > 5 deg 8.2% of time
+surface movement (du/du_max)^2: elevator 0.85, aileron 0.75, rudder 0.74
+direction reversals per second: elevator 25.1, aileron 22.1, rudder 27.6
+energy height lost per episode (start - lowest): 2043 ft
+
+=== ar10/49  (5489 episodes, 67s) ===
+success 99.3%   mean time to success 9.4 s
+AoA > 25 deg: 5.6% of time, max 33.9 deg
+Nz outside +9/-3 g: 0.04% of time, range -7.8 ~ 10.5 g
+sideslip: RMS 2.67 deg, |beta| > 5 deg 6.4% of time
+surface movement (du/du_max)^2: elevator 0.90, aileron 0.77, rudder 0.75
+direction reversals per second: elevator 3.2, aileron 2.2, rudder 2.3
+energy height lost per episode (start - lowest): 1571 ft

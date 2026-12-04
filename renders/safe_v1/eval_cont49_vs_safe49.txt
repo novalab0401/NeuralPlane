@@ -1,0 +1,18 @@
+
+=== cont/49  (4403 episodes, 65s) ===
+success 97.3%   mean time to success 9.9 s
+AoA > 25 deg: 19.7% of time, max 45.0 deg
+Nz outside +9/-3 g: 1.77% of time, range -10.1 ~ 9.9 g
+sideslip: RMS 5.45 deg, |beta| > 5 deg 36.2% of time
+surface movement (du/du_max)^2: elevator 0.87, aileron 0.78, rudder 0.72
+direction reversals per second: elevator 25.6, aileron 22.4, rudder 24.2
+energy height lost per episode (start - lowest): 1994 ft
+
+=== safe/49  (5368 episodes, 62s) ===
+success 98.2%   mean time to success 8.4 s
+AoA > 25 deg: 10.9% of time, max 38.0 deg
+Nz outside +9/-3 g: 0.03% of time, range -5.4 ~ 9.8 g
+sideslip: RMS 3.94 deg, |beta| > 5 deg 18.0% of time
+surface movement (du/du_max)^2: elevator 0.84, aileron 0.75, rudder 0.72
+direction reversals per second: elevator 26.2, aileron 23.2, rudder 26.4
+energy height lost per episode (start - lowest): 1630 ft

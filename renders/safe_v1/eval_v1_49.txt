@@ -1,0 +1,9 @@
+
+=== v1/49  (3093 episodes, 66s) ===
+success 90.4%   mean time to success 10.2 s
+AoA > 25 deg: 15.9% of time, max 45.0 deg
+Nz outside +9/-3 g: 3.60% of time, range -9.2 ~ 8.2 g
+sideslip: RMS 5.35 deg, |beta| > 5 deg 34.0% of time
+surface movement (du/du_max)^2: elevator 0.83, aileron 0.69, rudder 0.67
+direction reversals per second: elevator 25.1, aileron 22.4, rudder 23.7
+energy height lost per episode (start - lowest): 2205 ft

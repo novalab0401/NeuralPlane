@@ -1,0 +1,42 @@
+=== sensor noise (x base accuracy) ===
+     0 x base accuracy  success 100.0%  time  6.5 s  AoA>25 11.7% (max  31.0)  Nz  -2.9~10.0  beta RMS 1.72  energy lost  1121 ft  (8557 episodes)
+     1 x base accuracy  success 100.0%  time  6.5 s  AoA>25 12.0% (max  30.8)  Nz  -3.1~ 9.8  beta RMS 1.72  energy lost  1146 ft  (8557 episodes)
+     2 x base accuracy  success 100.0%  time  6.5 s  AoA>25 11.6% (max  31.3)  Nz  -3.2~ 9.9  beta RMS 1.74  energy lost  1143 ft  (8593 episodes)
+     5 x base accuracy  success  99.9%  time  6.8 s  AoA>25 10.3% (max  31.9)  Nz  -3.5~10.2  beta RMS 1.80  energy lost  1180 ft  (8142 episodes)
+    10 x base accuracy  success  99.6%  time  7.8 s  AoA>25  8.6% (max  32.6)  Nz  -4.9~10.4  beta RMS 2.01  energy lost  1315 ft  (6892 episodes)
+
+=== sensor delay (ms) ===
+     0 ms               success 100.0%  time  6.5 s  AoA>25 11.7% (max  31.0)  Nz  -2.9~10.0  beta RMS 1.72  energy lost  1121 ft  (8557 episodes)
+    20 ms               success 100.0%  time  6.4 s  AoA>25 11.6% (max  31.0)  Nz  -3.0~10.0  beta RMS 1.74  energy lost  1129 ft  (8631 episodes)
+    60 ms               success 100.0%  time  6.5 s  AoA>25 11.0% (max  33.4)  Nz  -3.8~10.0  beta RMS 1.88  energy lost  1166 ft  (8546 episodes)
+   100 ms               success  99.9%  time  6.6 s  AoA>25 10.6% (max  35.3)  Nz  -5.0~10.0  beta RMS 2.23  energy lost  1184 ft  (8424 episodes)
+   200 ms               success  90.8%  time 10.3 s  AoA>25  7.5% (max  46.2)  Nz  -9.2~10.7  beta RMS 6.18  energy lost  1764 ft  (4436 episodes)
+
+=== command delay (ms) ===
+     0 ms               success 100.0%  time  6.5 s  AoA>25 11.7% (max  31.0)  Nz  -2.9~10.0  beta RMS 1.72  energy lost  1121 ft  (8557 episodes)
+    20 ms               success 100.0%  time  6.5 s  AoA>25 11.7% (max  31.0)  Nz  -4.0~10.2  beta RMS 1.78  energy lost  1123 ft  (8548 episodes)
+    60 ms               success 100.0%  time  6.6 s  AoA>25 10.9% (max  33.3)  Nz  -4.9~10.1  beta RMS 1.98  energy lost  1169 ft  (8439 episodes)
+   100 ms               success  99.9%  time  6.6 s  AoA>25 10.2% (max  35.6)  Nz  -5.9~10.3  beta RMS 2.41  energy lost  1173 ft  (8344 episodes)
+   200 ms               success  89.8%  time 10.4 s  AoA>25  7.6% (max  46.0)  Nz  -9.8~10.7  beta RMS 6.47  energy lost  1786 ft  (4376 episodes)
+
+=== center of gravity (x mean chord) ===
+   0.3 x mean chord     success 100.0%  time  6.5 s  AoA>25 11.7% (max  31.0)  Nz  -2.9~10.0  beta RMS 1.72  energy lost  1121 ft  (8557 episodes)
+  0.32 x mean chord     success 100.0%  time  6.7 s  AoA>25 21.4% (max  33.2)  Nz  -3.7~ 9.3  beta RMS 1.76  energy lost  1275 ft  (8267 episodes)
+  0.34 x mean chord     success  99.9%  time  7.5 s  AoA>25 23.7% (max  45.3)  Nz  -3.6~ 9.3  beta RMS 2.00  energy lost  1524 ft  (7284 episodes)
+  0.36 x mean chord     success  85.2%  time  8.8 s  AoA>25 23.6% (max  46.1)  Nz  -5.5~10.3  beta RMS 3.66  energy lost  1838 ft  (6562 episodes)
+  0.38 x mean chord     success  65.4%  time 10.8 s  AoA>25 24.1% (max  45.8)  Nz  -5.4~10.4  beta RMS 4.36  energy lost  2204 ft  (5758 episodes)
+
+=== mass and inertia (x nominal) ===
+   0.8 x nominal        success  89.1%  time  5.3 s  AoA>25  1.4% (max  30.0)  Nz  -4.3~10.4  beta RMS 1.83  energy lost   970 ft  (10333 episodes)
+   0.9 x nominal        success  97.9%  time  6.0 s  AoA>25  4.0% (max  30.2)  Nz  -3.6~10.2  beta RMS 1.74  energy lost  1062 ft  (9287 episodes)
+   1.0 x nominal        success 100.0%  time  6.5 s  AoA>25 11.7% (max  31.0)  Nz  -2.9~10.0  beta RMS 1.72  energy lost  1121 ft  (8557 episodes)
+   1.1 x nominal        success 100.0%  time  7.0 s  AoA>25 18.4% (max  32.6)  Nz  -2.6~ 9.2  beta RMS 1.70  energy lost  1188 ft  (7932 episodes)
+   1.2 x nominal        success 100.0%  time  7.7 s  AoA>25 21.3% (max  33.9)  Nz  -2.4~ 8.5  beta RMS 1.73  energy lost  1267 ft  (7065 episodes)
+
+=== aero coefficient error (+- fraction) ===
+     0 +- fraction      success 100.0%  time  6.5 s  AoA>25 11.7% (max  31.0)  Nz  -2.9~10.0  beta RMS 1.72  energy lost  1121 ft  (8557 episodes)
+  0.05 +- fraction      success 100.0%  time  6.5 s  AoA>25 11.7% (max  30.9)  Nz  -3.4~ 9.9  beta RMS 1.71  energy lost  1124 ft  (8529 episodes)
+   0.1 +- fraction      success 100.0%  time  6.5 s  AoA>25 12.1% (max  31.5)  Nz  -3.0~10.1  beta RMS 1.72  energy lost  1144 ft  (8515 episodes)
+   0.2 +- fraction      success  99.7%  time  6.5 s  AoA>25 12.5% (max  32.6)  Nz  -2.8~10.1  beta RMS 1.76  energy lost  1159 ft  (8484 episodes)
+   0.3 +- fraction      success  99.0%  time  6.6 s  AoA>25 12.6% (max  33.0)  Nz  -4.4~10.4  beta RMS 1.80  energy lost  1119 ft  (8417 episodes)
+

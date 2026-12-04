@@ -1,0 +1,72 @@
+
+=== v1/10  (1306 episodes, 68s) ===
+success 39.6%   mean time to success 13.2 s
+AoA > 25 deg: 6.2% of time, max 29.9 deg
+Nz outside +9/-3 g: 4.97% of time, range -9.5 ~ 8.3 g
+sideslip: RMS 3.14 deg, |beta| > 5 deg 11.2% of time
+surface movement (du/du_max)^2: elevator 0.43, aileron 0.16, rudder 0.15
+direction reversals per second: elevator 33.1, aileron 26.7, rudder 28.6
+energy height lost per episode (start - lowest): 2583 ft
+
+=== scratch/10  (1171 episodes, 64s) ===
+success 30.4%   mean time to success 17.8 s
+AoA > 25 deg: 1.7% of time, max 28.6 deg
+Nz outside +9/-3 g: 0.00% of time, range -2.0 ~ 9.3 g
+sideslip: RMS 1.93 deg, |beta| > 5 deg 1.6% of time
+surface movement (du/du_max)^2: elevator 0.48, aileron 0.17, rudder 0.19
+direction reversals per second: elevator 35.1, aileron 29.6, rudder 33.0
+energy height lost per episode (start - lowest): 3311 ft
+
+=== v1/20  (1888 episodes, 65s) ===
+success 71.2%   mean time to success 12.3 s
+AoA > 25 deg: 8.9% of time, max 38.6 deg
+Nz outside +9/-3 g: 5.59% of time, range -9.2 ~ 8.5 g
+sideslip: RMS 4.50 deg, |beta| > 5 deg 23.6% of time
+surface movement (du/du_max)^2: elevator 0.68, aileron 0.46, rudder 0.47
+direction reversals per second: elevator 28.4, aileron 25.2, rudder 27.1
+energy height lost per episode (start - lowest): 2452 ft
+
+=== scratch/20  (1970 episodes, 67s) ===
+success 70.5%   mean time to success 10.9 s
+AoA > 25 deg: 4.9% of time, max 30.0 deg
+Nz outside +9/-3 g: 0.00% of time, range -3.0 ~ 8.7 g
+sideslip: RMS 2.57 deg, |beta| > 5 deg 5.5% of time
+surface movement (du/du_max)^2: elevator 0.72, aileron 0.53, rudder 0.50
+direction reversals per second: elevator 29.7, aileron 26.9, rudder 30.0
+energy height lost per episode (start - lowest): 2558 ft
+
+=== v1/30  (2282 episodes, 66s) ===
+success 80.5%   mean time to success 11.3 s
+AoA > 25 deg: 12.3% of time, max 45.4 deg
+Nz outside +9/-3 g: 3.44% of time, range -8.9 ~ 8.1 g
+sideslip: RMS 5.00 deg, |beta| > 5 deg 27.1% of time
+surface movement (du/du_max)^2: elevator 0.78, aileron 0.60, rudder 0.59
+direction reversals per second: elevator 26.1, aileron 23.4, rudder 24.6
+energy height lost per episode (start - lowest): 2390 ft
+
+=== scratch/30  (2205 episodes, 66s) ===
+success 76.3%   mean time to success 10.4 s
+AoA > 25 deg: 6.7% of time, max 33.2 deg
+Nz outside +9/-3 g: 0.01% of time, range -2.3 ~ 10.1 g
+sideslip: RMS 2.68 deg, |beta| > 5 deg 7.0% of time
+surface movement (du/du_max)^2: elevator 0.80, aileron 0.67, rudder 0.64
+direction reversals per second: elevator 26.5, aileron 23.6, rudder 27.8
+energy height lost per episode (start - lowest): 2531 ft
+
+=== v1/40  (2653 episodes, 69s) ===
+success 85.0%   mean time to success 10.4 s
+AoA > 25 deg: 13.4% of time, max 45.2 deg
+Nz outside +9/-3 g: 3.88% of time, range -9.7 ~ 8.5 g
+sideslip: RMS 5.30 deg, |beta| > 5 deg 31.4% of time
+surface movement (du/du_max)^2: elevator 0.81, aileron 0.66, rudder 0.63
+direction reversals per second: elevator 24.9, aileron 22.3, rudder 23.5
+energy height lost per episode (start - lowest): 2203 ft
+
+=== scratch/40  (2650 episodes, 66s) ===
+success 84.0%   mean time to success 10.0 s
+AoA > 25 deg: 4.7% of time, max 38.5 deg
+Nz outside +9/-3 g: 0.00% of time, range -3.0 ~ 9.6 g
+sideslip: RMS 2.94 deg, |beta| > 5 deg 9.1% of time
+surface movement (du/du_max)^2: elevator 0.83, aileron 0.72, rudder 0.70
+direction reversals per second: elevator 25.8, aileron 22.6, rudder 27.5
+energy height lost per episode (start - lowest): 2258 ft

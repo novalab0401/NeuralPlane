@@ -1,0 +1,38 @@
+
+=== scratch/49  (3012 episodes, 63s) ===
+success 87.0%   mean time to success 9.5 s
+AoA > 25 deg: 6.3% of time, max 35.2 deg
+Nz outside +9/-3 g: 0.00% of time, range -3.1 ~ 9.7 g
+sideslip: RMS 2.82 deg, |beta| > 5 deg 8.2% of time
+surface movement (du/du_max)^2: elevator 0.85, aileron 0.75, rudder 0.74
+direction reversals per second: elevator 25.1, aileron 22.1, rudder 27.6
+energy height lost per episode (start - lowest): 2043 ft
+
+=== ar10/49  (5489 episodes, 63s) ===
+success 99.3%   mean time to success 9.4 s
+AoA > 25 deg: 5.6% of time, max 33.9 deg
+Nz outside +9/-3 g: 0.04% of time, range -7.8 ~ 10.5 g
+sideslip: RMS 2.67 deg, |beta| > 5 deg 6.4% of time
+surface movement (du/du_max)^2: elevator 0.90, aileron 0.77, rudder 0.75
+direction reversals per second: elevator 3.2, aileron 2.2, rudder 2.3
+energy height lost per episode (start - lowest): 1571 ft
+
+=== scratch/49 (decides every 0.02 s) ===
+commands near an end stop (|a|>0.9):  elevator 1%, aileron 3%, rudder 2%
+command distance from current position, in one-step max moves:  elevator 3.5, aileron 2.4, rudder 2.1
+time a surface moves at >95% of its max rate:  elevator 79%, aileron 65%, rudder 66%
+sum of (du/du_max)^2 by tracking error:
+   error   0-  5 deg: 2.84  (0% of time)
+   error   5- 15 deg: 2.52  (10% of time)
+   error  15- 45 deg: 2.40  (42% of time)
+   error  45-inf deg: 2.27  (49% of time)
+
+=== ar10/49 (decides every 0.20 s) ===
+commands near an end stop (|a|>0.9):  elevator 28%, aileron 20%, rudder 12%
+command distance from current position, in one-step max moves:  elevator 17.9, aileron 11.0, rudder 9.8
+time a surface moves at >95% of its max rate:  elevator 90%, aileron 76%, rudder 74%
+sum of (du/du_max)^2 by tracking error:
+   error   0-  5 deg: 2.92  (0% of time)
+   error   5- 15 deg: 2.37  (13% of time)
+   error  15- 45 deg: 2.42  (38% of time)
+   error  45-inf deg: 2.45  (48% of time)
