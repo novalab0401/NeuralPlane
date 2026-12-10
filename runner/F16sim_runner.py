@@ -98,6 +98,11 @@ class F16SimRunner(Runner):
                 train_infos["average_episode_rewards"] = self.buffer.rewards.sum() / ((self.buffer.masks[1:] == False).sum() 
                                                                                       + (self.buffer.bad_masks[1:] == False).sum())
                 logging.info("average episode rewards is {}".format(train_infos["average_episode_rewards"]))
+                # envs that keep their own outcome counts (BVREnv: how fights ended, launches, hits) report them here
+                if hasattr(self.envs.gpu_vec_env, 'pop_stats'):
+                    env_stats = self.envs.gpu_vec_env.pop_stats()
+                    train_infos.update(env_stats)
+                    logging.info(" | ".join(f"{k.split('/')[-1]} {v:.3f}" for k, v in env_stats.items()))
 
                 # if len(heading_turns_list):
                 #     train_infos["average_heading_turns"] = np.mean(heading_turns_list)
@@ -227,3 +232,7 @@ class F16SimRunner(Runner):
         torch.save(policy_actor_state_dict, str(save_dir) + '/actor_latest.pt')
         policy_critic_state_dict = self.policy.critic.state_dict()
         torch.save(policy_critic_state_dict, str(save_dir) + '/critic_latest.pt')
+        # league opponent (envs/bvr_league.py, config scripted_pilot: league): every saved checkpoint joins the pool
+        league = getattr(getattr(self.envs, 'gpu_vec_env', None), 'league', None)
+        if league is not None and getattr(self.all_args, 'league_add_self', True):
+            league.add(str(save_dir) + '/actor_latest.pt')

@@ -1,0 +1,4 @@
+flight condition          | g step 1->4: time to 3.7 g, peak, mean over the last 1.5 s, max AoA | roll 60 deg/s: time to 54, peak | heading +90: time to within 5 deg, overshoot | level-flight climb angle 12-20 s: mean, std | climb 10 deg: mean 35-45 s | speed +100: reached at 45 s
+ 500 ft/s at  12000 ft |  1.68 s,  3.82 g,  3.17 g,  20.9 deg |   nan s,  40.0 deg/s |  10.6 s,   0.1 deg | +0.50, 0.62 deg | 10.03 deg | 100.6 ft/s
+ 650 ft/s at  22000 ft |  1.36 s,  4.16 g,  3.84 g,  18.8 deg |   nan s,  47.9 deg/s |  10.2 s,   0.2 deg | +0.49, 0.50 deg | 10.03 deg | 101.6 ft/s
+ 800 ft/s at  32000 ft |  1.22 s,  4.24 g,  3.89 g,  18.1 deg |  0.90 s,  55.4 deg/s |  11.0 s,   1.6 deg | +0.46, 0.33 deg | 10.04 deg | 104.7 ft/s

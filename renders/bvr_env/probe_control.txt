@@ -1,0 +1,38 @@
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+config bvr_selfplay ; lost = aircraft per 100 aircraft-minutes, by the limit they broke
+
+ heading  climb  speed |   lost |     too fast     too slow     altitude AoA/sideslip            g |  climb err  speed err
+       0    -20    600 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |   10.8 deg    153 ft/s
+       0    -20    700 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |   10.9 deg     84 ft/s
+       0    -20    800 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |   12.4 deg     23 ft/s
+       0      0    600 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    0.0 deg     10 ft/s
+       0      0    700 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    0.0 deg      1 ft/s
+       0      0    800 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    0.0 deg      0 ft/s
+       0     20    600 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    7.9 deg      2 ft/s
+       0     20    700 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    8.8 deg      2 ft/s
+       0     20    800 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    9.1 deg      6 ft/s
+      90    -20    600 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    8.2 deg    106 ft/s
+      90    -20    700 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    9.6 deg     62 ft/s
+      90    -20    800 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |   11.8 deg     20 ft/s
+      90      0    600 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    0.0 deg      1 ft/s
+      90      0    700 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    0.0 deg      1 ft/s
+      90      0    800 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    0.0 deg      1 ft/s
+      90     20    600 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    6.0 deg      3 ft/s
+      90     20    700 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    6.8 deg      8 ft/s
+      90     20    800 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    7.3 deg     25 ft/s
+     180    -20    600 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    6.2 deg     78 ft/s
+     180    -20    700 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    7.9 deg     54 ft/s
+     180    -20    800 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |   10.8 deg     17 ft/s
+     180      0    600 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    0.1 deg      2 ft/s
+     180      0    700 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    0.1 deg      2 ft/s
+     180      0    800 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    0.1 deg      5 ft/s
+     180     20    600 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    5.3 deg     17 ft/s
+     180     20    700 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    6.5 deg     39 ft/s
+     180     20    800 |    0.0 |          0.0          0.0          0.0          0.0          0.0 |    6.5 deg     80 ft/s
+
+all commands together: 0.0 aircraft lost per 100 aircraft-minutes
+heading = offset from the direction of the enemy (deg); climb = commanded climb angle (deg); speed in ft/s.
+climb/speed error: average from 20 s after the command on (the altitude protection limits the climb angle near the floor and ceiling).

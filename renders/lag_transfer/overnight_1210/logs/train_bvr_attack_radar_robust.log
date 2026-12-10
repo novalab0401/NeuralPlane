@@ -1,0 +1,25 @@
+env is BVR, scenario is bvr_attack_radar_robust, model is F16, algo is ppo, exp is bvr_attack_radar_robust, seed is 0, from runs/2026-12-08_11-08-36_BVR_bvr_dodge_robust_F16_ppo_bvr_dodge_robust/episode_19
+choose to use gpu...
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+
+ Scenario bvr_attack_radar_robust Algo ppo Exp bvr_attack_radar_robust updates 0/50 episodes, total num timesteps 2400000/120000000, FPS 6958.
+
+average episode rewards is 183.72441128468174
+one side lost 0.834 | both lost 0.087 | draw, time ran out 0.000 | draw, missiles spent 0.079 | shot down 0.504 | flew out of limits 0.000 | fight length (s) 70.009 | launches per aircraft 2.125 | hits per launch 0.237 | launch range (km) 40.129 | over 9 g 0.000 | fights 21445.000
+
+ Scenario bvr_attack_radar_robust Algo ppo Exp bvr_attack_radar_robust updates 1/50 episodes, total num timesteps 4800000/120000000, FPS 7058.
+
+average episode rewards is 168.67325779456417
+one side lost 0.729 | both lost 0.065 | draw, time ran out 0.008 | draw, missiles spent 0.199 | shot down 0.429 | flew out of limits 0.000 | fight length (s) 88.861 | launches per aircraft 2.292 | hits per launch 0.187 | launch range (km) 40.611 | over 9 g 0.001 | fights 27006.000
+
+ Scenario bvr_attack_radar_robust Algo ppo Exp bvr_attack_radar_robust updates 2/50 episodes, total num timesteps 7200000/120000000, FPS 7087.
+
+average episode rewards is 171.65964293923838
+one side lost 0.734 | both lost 0.056 | draw, time ran out 0.011 | draw, missiles spent 0.200 | shot down 0.423 | flew out of limits 0.000 | fight length (s) 89.588 | launches per aircraft 2.246 | hits per launch 0.188 | launch range (km) 40.599 | over 9 g 0.001 | fights 26102.000
+
+ Scenario bvr_attack_radar_robust Algo ppo Exp bvr_attack_radar_robust updates 3/50 episodes, total num timesteps 9600000/120000000, FPS 6252.
+
+average episode rewards is 172.89755614015021
+one side lost 0.738 | both lost 0.047 | draw, time ran out 0.017 | draw, missiles spent 0.198 | shot down 0.416 | flew out of limits 0.000 | fight length (s) 91.870 | launches per aircraft 2.230 | hits per launch 0.187 | launch range (km) 40.632 | over 9 g 0.001 | fights 26229.000
+python terminated by signal TERM.

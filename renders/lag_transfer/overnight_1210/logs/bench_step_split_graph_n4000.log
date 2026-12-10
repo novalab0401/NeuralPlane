@@ -1,0 +1,1 @@
+n=4000: decision 1077 ms = 60 sim steps; per sim step: env._sim_step 15.91 ms, model.update 12.00 ms, of which sim.step 10.61 ms; outside _sim_step per decision 122 ms (flight controller, commands, obs)

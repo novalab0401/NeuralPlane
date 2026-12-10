@@ -1,0 +1,3 @@
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+saved /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/openloop_np_cuda_s100.npz ; episodes ended: [10, 9, 9, 7, 9, 10, 10, 8, 9, 8, 9, 9, 9, 10, 11, 9, 8, 9, 10, 9, 9, 11, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10]

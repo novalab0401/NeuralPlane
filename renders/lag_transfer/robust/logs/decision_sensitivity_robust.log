@@ -1,0 +1,1 @@
+bvr_dodge_robust   bvr_dodge_robust/19     fights=500 decisions=53945 | flip@0.001 2.15% flip@0.01 18.04% flip@0.03 42.96% | margin<0.05 45.51% margin<0.2 85.31% median margin 0.058

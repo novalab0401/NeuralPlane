@@ -1,0 +1,184 @@
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+60 s (215 s wall): 64 aircraft above 1,000 ft; port vs JSBSim position gap now max 0.285 ft
+120 s (440 s wall): 64 aircraft above 1,000 ft; port vs JSBSim position gap now max 750 ft
+180 s (659 s wall): 64 aircraft above 1,000 ft; port vs JSBSim position gap now max 1.7e+04 ft
+240 s (883 s wall): 64 aircraft above 1,000 ft; port vs JSBSim position gap now max nan ft
+300 s (1099 s wall): 64 aircraft above 1,000 ft; port vs JSBSim position gap now max nan ft
+360 s (1285 s wall): 64 aircraft above 1,000 ft; port vs JSBSim position gap now max nan ft
+420 s (1468 s wall): 64 aircraft above 1,000 ft; port vs JSBSim position gap now max nan ft
+480 s (1661 s wall): 64 aircraft above 1,000 ft; port vs JSBSim position gap now max nan ft
+540 s (1885 s wall): 64 aircraft above 1,000 ft; port vs JSBSim position gap now max nan ft
+600 s (2096 s wall): 64 aircraft above 1,000 ft; port vs JSBSim position gap now max nan ft
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+parity_long: 64 aircraft, 600 s, seed 0, fbw-override 0 (F-16 flight-control laws), pilot flies JSBSim, port gets the same commands open loop; devices ['cpu', 'cuda']; 0 aircraft left the range (below 1,000 ft or NaN in JSBSim) before the end
+envelope flown (JSBSim, 1 s samples, 1st / 50th / 99th percentile): AoA deg -4.4 / 0.2 / 13.4; Mach 0.29 / 1.07 / 1.46; n-pilot-z g -6.5 / -1.1 / 2.1; |bank| deg 99th 74; altitude kft 10.6 / 22.5 / 33.9
+worst / 90th percentile over aircraft still in range: position ft | heading deg | pitch deg | roll deg | u ft/s
+  port-cpu vs jsbsim:
+       1 s ( 64 aircraft):  1.21e-08 /  9.29e-09 |  4.58e-13 /   2.8e-13 |  2.86e-13 /  1.79e-13 |     7e-12 /  2.54e-12 |  2.84e-12 /  1.59e-12
+      10 s ( 64 aircraft):  1.49e-08 /  8.78e-09 |  1.58e-09 /   3.1e-12 |  3.51e-11 /  2.64e-12 |  2.92e-10 /  7.09e-12 |  1.48e-11 /  9.96e-12
+      30 s ( 64 aircraft):   1.1e-08 /  9.29e-09 |  9.71e-10 /  1.25e-11 |  5.63e-11 /  8.84e-12 |  4.93e-10 /  6.23e-11 |   2.8e-10 /  3.56e-11
+      60 s ( 64 aircraft):     0.175 /  2.83e-07 |   0.00112 /  2.01e-09 |  0.000364 /  1.43e-09 |  0.000943 /  2.34e-09 |   0.00344 /  3.33e-09
+     120 s ( 64 aircraft):       254 /     0.387 |     0.737 /  0.000542 |     0.488 /  0.000356 |         1 /   0.00161 |      2.95 /   0.00539
+     180 s ( 64 aircraft):  1.13e+04 /      90.7 |      31.1 /     0.536 |      33.4 /     0.241 |       155 /      1.51 |      96.2 /     0.272
+     240 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     300 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     420 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     540 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     600 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+  port-cuda vs jsbsim:
+       1 s ( 64 aircraft):  1.44e-08 /     1e-08 |  4.04e-13 /  2.54e-13 |  4.52e-13 /  2.13e-13 |  4.89e-12 /  2.77e-12 |  3.07e-12 /  1.67e-12
+      10 s ( 64 aircraft):  1.44e-08 /  9.93e-09 |  1.58e-09 /  3.23e-12 |  3.46e-11 /  2.22e-12 |  2.93e-10 /  6.27e-12 |  1.46e-11 /  8.88e-12
+      30 s ( 64 aircraft):  1.52e-08 /  1.03e-08 |  9.72e-10 /  1.11e-11 |  4.63e-11 /  1.03e-11 |  2.42e-10 /   8.9e-11 |  2.35e-10 /   3.8e-11
+      60 s ( 64 aircraft):     0.285 /  1.15e-07 |   0.00184 /  6.13e-10 |  0.000596 /  4.07e-10 |   0.00154 /  1.88e-09 |   0.00562 /  2.57e-09
+     120 s ( 64 aircraft):       750 /     0.261 |      1.92 /   0.00051 |      1.14 /  0.000394 |      2.59 /   0.00148 |      7.61 /   0.00273
+     180 s ( 64 aircraft):   1.7e+04 /      92.5 |      11.1 /     0.306 |      49.1 /     0.267 |       122 /      1.29 |       269 /     0.485
+     240 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     300 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     420 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     540 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     600 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+  port-cpu vs port-cuda:
+       1 s ( 64 aircraft):     1e-08 /  8.38e-09 |  2.93e-13 /  1.27e-13 |  5.13e-13 /  1.33e-13 |  4.98e-12 /  9.16e-13 |  2.05e-12 /  1.07e-12
+      10 s ( 64 aircraft):   1.1e-08 /  7.19e-09 |  7.79e-12 /  7.86e-13 |   7.1e-12 /  1.77e-12 |  6.77e-12 /  2.09e-12 |  1.23e-11 /  7.92e-12
+      30 s ( 64 aircraft):   1.1e-08 /  7.55e-09 |  6.45e-11 /  8.24e-12 |   1.9e-11 /  6.02e-12 |  4.94e-10 /  3.95e-11 |  1.41e-10 /  2.41e-11
+      60 s ( 64 aircraft):     0.111 /  9.19e-08 |  0.000714 /  5.42e-10 |  0.000276 /  4.11e-10 |  0.000599 /  1.33e-09 |   0.00218 /  1.82e-09
+     120 s ( 64 aircraft):       497 /     0.562 |      1.18 /  0.000472 |     0.657 /  0.000354 |      3.05 /  0.000574 |      4.67 /   0.00292
+     180 s ( 64 aircraft):  1.89e+04 /      76.4 |      40.2 /     0.142 |      15.7 /     0.139 |       111 /     0.317 |       173 /     0.255
+     240 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     300 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     420 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     540 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+     600 s ( 64 aircraft):       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan |       nan /       nan
+saved /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/overnight_1210/scripts/../results/parity_long_64x600s_seed0_fbw0.pt

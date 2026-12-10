@@ -1,0 +1,56 @@
+Wed Dec  9 07:27:57 PM KST 2026 training ended; actor: /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-09_17-37-55_LAGHeading_lag_heading_F16_ppo_lag_heading/episode_165/actor_latest.pt
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+saved /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/np_gpu.npz ; episodes ended: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+np_side gpu: 488.10 s
+Wed Dec  9 07:36:05 PM KST 2026 runs done
+T1-3: 200 envs x 1000 decisions; LAG = /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/lag_0.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/lag_1.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/lag_2.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/lag_3.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/lag_4.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/lag_5.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/lag_6.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/lag_7.npz; NeuralPlane = /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/np_gpu.npz; floor = /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/floor_0.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/floor_1.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/floor_2.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/floor_3.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/floor_4.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/floor_5.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/floor_6.npz,/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/floor_7.npz
+
+== LAG vs NeuralPlane
+envs with identical actions at every decision: 157 of 200; episode ends at the same decisions: 199 of 200
+  first different action (decision) per branched env: [564, 571, 672, 701, 706, 713, 789, 797, 807, 807, 811, 817, 818, 826, 828, 830, 832, 845, 852, 853, 854, 855, 856, 858, 864, 871, 873, 878, 884, 886, 890, 931, 947, 952, 952, 954, 956, 961, 963, 976, 976, 979, 988]
+  decision     1 (    0 s): position ft max 1.56e-08, median 5.96e-09, envs above 1 m: 0
+  decision    50 (   10 s): position ft max 1.86e-08, median 5.96e-09, envs above 1 m: 0
+  decision   100 (   20 s): position ft max 1.25e-06, median 5.96e-09, envs above 1 m: 0
+  decision   250 (   50 s): position ft max 0.000168, median 1.24e-08, envs above 1 m: 0
+  decision   500 (  100 s): position ft max 0.404, median 1.02e-06, envs above 1 m: 0
+  decision   750 (  150 s): position ft max 367, median 5.19e-05, envs above 1 m: 6
+  decision  1000 (  200 s): position ft max 205, median 9.35e-09, envs above 1 m: 1
+  non-branched envs only: largest position difference 1.01 ft
+
+== LAG vs LAG floor
+envs with identical actions at every decision: 117 of 200; episode ends at the same decisions: 198 of 200
+  first different action (decision) per branched env: [380, 473, 494, 519, 534, 548, 556, 565, 567, 587, 597, 600, 628, 635, 642, 648, 649, 660, 662, 664, 667, 670, 676, 676, 682, 688, 691, 694, 695, 697, 705, 705, 707, 708, 713, 718, 733, 734, 736, 746, 749, 753, 765, 780, 783, 787, 787, 789, 792, 809, 812, 817, 821, 822, 830, 832, 835, 836, 836, 836, 844, 845, 854, 860, 866, 867, 874, 878, 881, 884, 888, 893, 901, 927, 934, 952, 978, 982, 982, 985, 989, 990, 995]
+  decision     1 (    0 s): position ft max 0, median 0, envs above 1 m: 0
+  decision    50 (   10 s): position ft max 7.74e-08, median 7.45e-09, envs above 1 m: 0
+  decision   100 (   20 s): position ft max 3.31e-05, median 2.3e-08, envs above 1 m: 0
+  decision   250 (   50 s): position ft max 0.00458, median 6.19e-07, envs above 1 m: 0
+  decision   500 (  100 s): position ft max 62.3, median 8.7e-05, envs above 1 m: 2
+  decision   750 (  150 s): position ft max 1.38e+03, median 0.00248, envs above 1 m: 37
+  decision  1000 (  200 s): position ft max 307, median 2.78e-07, envs above 1 m: 2
+  non-branched envs only: largest position difference 6.5 ft
+
+== episode statistics (complete episodes: LAG 200, NeuralPlane 200, floor 200)
+  measure        |   LAG mean |    NP mean | floor mean | NP - LAG [95% CI]              | floor - LAG [95% CI]
+  ret            |      469.1 |      469.1 |      469.1 | +0.0289 [-18.7, +17.3] | +0.00128 [-17.5, +18.1]
+  length         |      987.9 |      987.9 |      987.9 | +0.01 [-9.18, +9.89] | +0.005 [-9.21, +9.39]
+  timeout        |       0.93 |       0.93 |       0.93 | +0 [-0.05, +0.05] | +0 [-0.05, +0.05]
+  reached        |      5.925 |      5.925 |      5.925 | +0 [-0.065, +0.065] | +0 [-0.065, +0.065]
+  ail            |      19.61 |      19.61 |      19.61 | +0.00134 [-0.106, +0.111] | -0.00111 [-0.114, +0.108]
+  ele            |      15.93 |      15.93 |      15.93 | +0.00207 [-0.297, +0.306] | -0.000448 [-0.29, +0.313]
+  rud            |      13.35 |      13.34 |      13.37 | -0.00621 [-0.97, +0.956] | +0.0226 [-1.01, +1.04]
+  thr            |      8.735 |      8.732 |      8.733 | -0.00318 [-0.898, +0.846] | -0.0024 [-0.919, +0.86]
+  act_change     |     0.7762 |     0.7761 |     0.7767 | -3.53e-05 [-0.0144, +0.0136] | +0.000541 [-0.014, +0.0149]
+  first episodes paired by env: same length 199 of 200, same targets reached 200 of 200, largest return difference 16.3
+saved /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/t13.txt /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/t13/t13_rows.json
+Wed Dec  9 07:36:07 PM KST 2026 speed: NeuralPlane env only on the GPU
+LAGHeadingEnv cuda n=1: 150 decisions in 20.07 s = 7 decisions/s (133.8 ms per batched decision, resets included)
+LAGHeadingEnv cuda n=64: 9600 decisions in 21.51 s = 446 decisions/s (143.4 ms per batched decision, resets included)
+LAGHeadingEnv cuda n=512: 76800 decisions in 23.55 s = 3,261 decisions/s (157.0 ms per batched decision, resets included)
+LAGHeadingEnv cuda n=4000: 600000 decisions in 24.66 s = 24,327 decisions/s (164.4 ms per batched decision, resets included)
+LAGHeadingEnv cuda n=16000: 2400000 decisions in 29.04 s = 82,631 decisions/s (193.6 ms per batched decision, resets included)
+LAGHeadingEnv cuda n=32000: 4800000 decisions in 38.93 s = 123,299 decisions/s (259.5 ms per batched decision, resets included)
+Wed Dec  9 07:38:52 PM KST 2026 speed: LAG env only, 1 / 8 / 23 processes at once
+LAG 1 processes: 1743 decisions/s in total
+LAG 8 processes: 7782 decisions/s in total
+LAG 23 processes: 20541 decisions/s in total
+Wed Dec  9 07:39:13 PM KST 2026 all done

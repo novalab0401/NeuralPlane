@@ -1,0 +1,6 @@
+Side check to attempt1_before_after.txt (2026-12-09): the same 'hard' script, lag_f16 vs LAG, but F16FlightControl built
+with params={'measure_float64': True} on both (the controller measures g from the float64 state; robust/WORKLOG.md H1).
+Position gap (m), the three starts: at the end 0 / 0 / 0, largest over 120 s 9.1e-09 / 1.7e-09 / 1.2e-03.
+(Recorded positions are float32 copies, so gaps below about 1 mm read as 0.)
+With the default controller (float32 measurement, as in attempt1_before_after.txt) the gap is 0.6 / 6.9 / 13.7 m:
+the controller's g-measurement noise, amplified by 120 s of limit manoeuvres, not a model difference.

@@ -1,0 +1,30 @@
+env is BVR, scenario is bvr_attack_robust, model is F16, algo is ppo, exp is bvr_attack_robust, seed is 0, from runs/2026-12-08_11-08-36_BVR_bvr_dodge_robust_F16_ppo_bvr_dodge_robust/episode_19
+choose to use gpu...
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+
+ Scenario bvr_attack_robust Algo ppo Exp bvr_attack_robust updates 0/50 episodes, total num timesteps 2400000/120000000, FPS 9443.
+
+average episode rewards is 179.8504917287249
+one side lost 0.856 | both lost 0.055 | draw, time ran out 0.000 | draw, missiles spent 0.089 | shot down 0.483 | flew out of limits 0.000 | fight length (s) 72.525 | launches per aircraft 2.120 | hits per launch 0.228 | launch range (km) 39.644 | over 9 g 0.001 | fights 17591.000
+
+ Scenario bvr_attack_robust Algo ppo Exp bvr_attack_robust updates 1/50 episodes, total num timesteps 4800000/120000000, FPS 8281.
+
+average episode rewards is 154.55771467965013
+one side lost 0.617 | both lost 0.033 | draw, time ran out 0.007 | draw, missiles spent 0.343 | shot down 0.342 | flew out of limits 0.000 | fight length (s) 106.062 | launches per aircraft 2.389 | hits per launch 0.143 | launch range (km) 40.413 | over 9 g 0.001 | fights 23209.000
+
+ Scenario bvr_attack_robust Algo ppo Exp bvr_attack_robust updates 2/50 episodes, total num timesteps 7200000/120000000, FPS 7848.
+
+average episode rewards is 158.5890380805635
+one side lost 0.639 | both lost 0.030 | draw, time ran out 0.008 | draw, missiles spent 0.324 | shot down 0.349 | flew out of limits 0.000 | fight length (s) 104.413 | launches per aircraft 2.371 | hits per launch 0.147 | launch range (km) 40.080 | over 9 g 0.001 | fights 22715.000
+
+ Scenario bvr_attack_robust Algo ppo Exp bvr_attack_robust updates 3/50 episodes, total num timesteps 9600000/120000000, FPS 7318.
+
+average episode rewards is 160.7742078440062
+one side lost 0.639 | both lost 0.024 | draw, time ran out 0.012 | draw, missiles spent 0.325 | shot down 0.343 | flew out of limits 0.000 | fight length (s) 105.602 | launches per aircraft 2.358 | hits per launch 0.146 | launch range (km) 40.065 | over 9 g 0.001 | fights 22565.000
+
+ Scenario bvr_attack_robust Algo ppo Exp bvr_attack_robust updates 4/50 episodes, total num timesteps 12000000/120000000, FPS 6746.
+
+average episode rewards is 160.9427027984414
+one side lost 0.635 | both lost 0.022 | draw, time ran out 0.015 | draw, missiles spent 0.329 | shot down 0.339 | flew out of limits 0.000 | fight length (s) 106.731 | launches per aircraft 2.348 | hits per launch 0.144 | launch range (km) 40.169 | over 9 g 0.001 | fights 22584.000
+python terminated by signal TERM.

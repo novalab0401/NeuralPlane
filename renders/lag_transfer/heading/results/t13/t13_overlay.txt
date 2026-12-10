@@ -1,0 +1,4 @@
+env drawn as time series: 52; ground tracks: [52, 0, 1, 4, 6, 8, 9, 10, 11, 12, 15, 16]
+largest position gap over the first episode: env 52 1.103e-08 ft, tracks 1.492e-02 ft
+env 52 ground distance flown in 200 s: 55.7 km
+never-branched envs: 157 of 200; largest gap among them (first episode): 1.010 ft

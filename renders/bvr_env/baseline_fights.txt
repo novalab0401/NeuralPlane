@@ -1,0 +1,88 @@
+
+=== bvr_dodge ===
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+
+red flown by 'random', blue by the rule: 3632 fights, reward per fight and agent -178.5
+    both lost                       0.000
+    draw, missiles spent            0.070
+    draw, time ran out              0.000
+    fight length (s)               71.161
+    flew out of limits              0.000
+    hits per launch                 0.466
+    launch range (km)              30.566
+    launches per aircraft           1.000
+    one side lost                   0.930
+    over 9 g                        0.000
+    shot down                       0.465
+
+red flown by 'rule', blue by the rule: 4544 fights, reward per fight and agent -200.0
+    both lost                       0.000
+    draw, missiles spent            0.000
+    draw, time ran out              0.000
+    fight length (s)               58.627
+    flew out of limits              0.000
+    hits per launch                 0.500
+    launch range (km)              30.357
+    launches per aircraft           1.000
+    one side lost                   1.000
+    over 9 g                        0.000
+    shot down                       0.500
+
+=== bvr_selfplay ===
+
+both flown by 'random': 2532 fights, reward per fight and agent -53.0
+    both lost                       0.388
+    draw, missiles spent            0.264
+    draw, time ran out              0.003
+    fight length (s)               96.593
+    flew out of limits              0.000
+    hits per launch                 0.141
+    launch range (km)              55.132
+    launches per aircraft           3.974
+    one side lost                   0.346
+    over 9 g                        0.000
+    shot down                       0.561
+
+both flown by 'rule': 2845 fights, reward per fight and agent -43.7
+    both lost                       1.000
+    draw, missiles spent            0.000
+    draw, time ran out              0.000
+    fight length (s)               88.590
+    flew out of limits              0.000
+    hits per launch                 0.250
+    launch range (km)              28.603
+    launches per aircraft           4.000
+    one side lost                   0.000
+    over 9 g                        0.000
+    shot down                       1.000
+
+=== bvr_selfplay_radar ===
+
+both flown by 'random': 2541 fights, reward per fight and agent -53.0
+    both lost                       0.393
+    draw, missiles spent            0.264
+    draw, time ran out              0.003
+    fight length (s)               96.491
+    flew out of limits              0.000
+    hits per launch                 0.142
+    launch range (km)              55.200
+    launches per aircraft           3.975
+    one side lost                   0.341
+    over 9 g                        0.000
+    shot down                       0.563
+
+both flown by 'rule': 2845 fights, reward per fight and agent -43.7
+    both lost                       1.000
+    draw, missiles spent            0.000
+    draw, time ran out              0.000
+    fight length (s)               88.590
+    flew out of limits              0.000
+    hits per launch                 0.250
+    launch range (km)              28.603
+    launches per aircraft           4.000
+    one side lost                   0.000
+    over 9 g                        0.000
+    shot down                       1.000

@@ -1,0 +1,23 @@
+#!/bin/sh
+env="BVR"
+scenario="bvr_league"
+model='F16'
+algo="ppo"
+exp="bvr_league"
+seed=0
+device="cuda:0"
+# 2026-12-10 (renders/lag_transfer/overnight_1210/WORKLOG.md section 17): LEAGUE training. Blue in each fight is the
+# behaviour tree or a frozen checkpoint (fixed members in envs/configs/bvr_league.yaml + this run's own checkpoints,
+# added at every save), picked by PFSP (envs/bvr_league.py). Starts from the end of the tree training (bvr_attack_bt).
+# Same scale and PPO settings as bvr_attack_bt: 16000 fights, 150 decisions per rollout, 50 updates, a checkpoint every 5.
+model_dir="${MODEL_DIR:-$(ls -d runs/2026-12-10_*_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt | tail -1)/episode_49}"
+
+echo "env is ${env}, scenario is ${scenario}, model is ${model}, algo is ${algo}, exp is ${exp}, seed is ${seed}, from ${model_dir}"
+systemd-inhibit --what=idle:sleep:handle-lid-switch --why="NeuralPlane RL training" \
+python train/train_F16sim.py \
+    --env-name ${env} --algorithm-name ${algo} --scenario-name ${scenario} --model-name ${model} --experiment-name ${exp} \
+    --seed ${seed} --device ${device} --n-training-threads 1 --n-rollout-threads 16000 --cuda \
+    --log-interval 1 --save-interval 5 --model-dir ${model_dir} \
+    --num-mini-batch 40 --buffer-size 150 --num-env-steps 1.2e8 \
+    --lr 3e-4 --gamma 0.995 --ppo-epoch 4 --clip-params 0.2 --max-grad-norm 2 --entropy-coef 3e-3 \
+    --hidden-size "128 128" --act-hidden-size "128 128" --recurrent-hidden-size 128 --recurrent-hidden-layers 1 --data-chunk-length 8

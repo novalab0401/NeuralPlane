@@ -1,0 +1,46 @@
+{
+ "note": "Largest roll rate (deg/s) of LAG's JSBSim F-16 (gear up, wings level, full aileron through the bridge), by altitude (rows, ft) and true airspeed (columns, ft/s); measured 2026-12-07. F16FlightControl limits its roll-rate command to roll_margin of this, held at the edges.",
+ "alt": [
+  10000.0,
+  20000.0,
+  30000.0,
+  36000.0
+ ],
+ "speed": [
+  450.0,
+  550.0,
+  650.0,
+  750.0,
+  850.0
+ ],
+ "p_max": [
+  [
+   57.4,
+   69.4,
+   99.9,
+   136.0,
+   166.4
+  ],
+  [
+   44.2,
+   69.5,
+   85.0,
+   125.2,
+   163.1
+  ],
+  [
+   32.8,
+   54.7,
+   81.4,
+   118.1,
+   155.8
+  ],
+  [
+   18.1,
+   48.9,
+   73.8,
+   113.7,
+   148.1
+  ]
+ ]
+}

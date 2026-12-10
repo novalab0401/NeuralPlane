@@ -1,0 +1,3 @@
+LAG 1 processes: 1743 decisions/s in total
+LAG 8 processes: 7782 decisions/s in total
+LAG 23 processes: 20541 decisions/s in total

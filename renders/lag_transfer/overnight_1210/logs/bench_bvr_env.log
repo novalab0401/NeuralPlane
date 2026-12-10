@@ -1,0 +1,5 @@
+bvr_selfplay_robust: fights   1000  agents   2000    929.7 ms per decision       2151 agent-decisions/s  peak GPU 0.02 GB
+bvr_selfplay_robust: fights   4000  agents   8000    975.3 ms per decision       8202 agent-decisions/s  peak GPU 0.05 GB
+bvr_selfplay_robust: fights   8000  agents  16000   1383.4 ms per decision      11566 agent-decisions/s  peak GPU 0.09 GB
+bvr_selfplay_robust: fights  16000  agents  32000   1493.4 ms per decision      21428 agent-decisions/s  peak GPU 0.18 GB
+bvr_selfplay_robust: fights  32000  agents  64000   1682.9 ms per decision      38029 agent-decisions/s  peak GPU 0.36 GB

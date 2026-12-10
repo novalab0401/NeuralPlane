@@ -1,0 +1,10 @@
+bvr_attack_bt pilot=rule fights=1000 seed=11 stick=0.0 overrides={'bt_defend_range_km': [30, 50]}
+all     : 1000 fights | red kills blue 0.497 | red shot down 0.392 | red out of limits 0.000 | red wins (blue lost, red alive) 0.456 | both lost 0.041 | red launches/fight 1.50 | red kills/launch 0.331 | blue launches/fight 0.86 | fight length 130 s
+straight: 1000 fights | red kills blue 0.497 | red shot down 0.392 | red out of limits 0.000 | red wins (blue lost, red alive) 0.456 | both lost 0.041 | red launches/fight 1.50 | red kills/launch 0.331 | blue launches/fight 0.86 | fight length 130 s
+evading : no fights
+blue beamer : 592 fights | red kills blue 0.628 | red shot down 0.375 | red out of limits 0.000 | red wins (blue lost, red alive) 0.588 | both lost 0.041 | red launches/fight 1.34 | red kills/launch 0.469 | blue launches/fight 0.81 | fight length 105 s | not: 408 fights  kills  0.306
+blue crank60: 469 fights | red kills blue 0.497 | red shot down 0.386 | red out of limits 0.000 | red wins (blue lost, red alive) 0.456 | both lost 0.041 | red launches/fight 1.45 | red kills/launch 0.343 | blue launches/fight 0.83 | fight length 130 s | not: 531 fights  kills  0.497
+blue double : 296 fights | red kills blue 0.541 | red shot down 0.348 | red out of limits 0.000 | red wins (blue lost, red alive) 0.500 | both lost 0.041 | red launches/fight 1.58 | red kills/launch 0.342 | blue launches/fight 0.95 | fight length 124 s | not: 704 fights  kills  0.479
+blue runner : 524 fights | red kills blue 0.498 | red shot down 0.385 | red out of limits 0.000 | red wins (blue lost, red alive) 0.450 | both lost 0.048 | red launches/fight 1.43 | red kills/launch 0.349 | blue launches/fight 0.82 | fight length 127 s | not: 476 fights  kills  0.496
+blue behaviour-tree leaves (share of decisions): last_ditch 0.098, notch 0.128, drag 0.257, shoot 0.007, support 0.084, winchester_run 0.036, winchester_press 0.008, intercept 0.382
+red+blue launch range km: median 30.9, 10-90% 21.3-40.6

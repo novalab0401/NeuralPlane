@@ -1,0 +1,13 @@
+bvr_dodge_robust bvr_dodge_robust/19: rows [0, 26, 1, 27] (red of fights [0, 13], then blue)
+t   1 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 3.7e-09 8.0e-09 3.7e-09 6.7e-09
+t   6 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 1.4e-08 2.9e-08 2.1e-08 3.3e-08
+t  11 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 3.6e-08 4.7e-08 3.4e-08 5.3e-08
+t  16 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 6.2e-08 7.8e-08 5.7e-08 7.5e-08
+t  21 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 8.6e-08 1.0e-07 8.0e-08 1.1e-07
+t  26 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 1.1e-07 1.3e-07 9.8e-08 1.5e-07
+t  31 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 1.4e-07 1.5e-07 1.2e-07 1.8e-07
+t  36 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 1.6e-07 1.7e-07 1.3e-07 2.2e-07
+t  41 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 1.8e-07 2.0e-07 1.5e-07 2.5e-07
+t  46 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 2.1e-07 2.3e-07 1.6e-07 2.7e-07
+t  51 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 2.2e-07 2.6e-07 1.8e-07 2.9e-07
+t  56 s | d target heading (rad) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d climb 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float32 (ft) 0.0e+00 0.0e+00 0.0e+00 0.0e+00 | d pos float64 (ft) 2.4e-07 2.9e-07 1.9e-07 3.2e-07

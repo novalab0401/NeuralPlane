@@ -1,0 +1,13 @@
+bvr_dodge_cont, pilot bvr_dodge_cont/49, 40 fights, seed 3; twin test: lag_f16 vs lag_f16 started 0 ft/s faster
+same outcome (who won / draw): 100%
+launches: NeuralPlane 68, LAG 68; fired in both 68 of 68; launch-time difference median 0.0 s, 90th pct 1.0 s
+missiles fired in both with the same result (hit / miss): 100%
+aircraft position difference (km), median over aircraft still flying in both, at 30 s 0.00, 60 s 0.00, 90 s 0.03, 120 s 0.21, 180 s 0.32
+  90th percentile / largest over aircraft: 30 s 0.01 / 0.52, 60 s 0.59 / 4.98, 90 s 1.63 / 6.26, 120 s 2.48 / 8.05, 180 s 3.94 / 12.93
+
+     outcome  NeuralPlane    LAG
+    red wins            0      0
+   blue wins            1      1
+   both lost            0      0
+        draw           39     39
+   not ended            0      0

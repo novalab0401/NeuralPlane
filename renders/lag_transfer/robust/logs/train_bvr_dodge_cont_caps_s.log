@@ -1,0 +1,105 @@
+env is BVR, scenario is bvr_dodge_cont, model is F16, algo is ppo, exp is bvr_dodge_cont_caps_s, seed is 0, from runs/2026-12-08_13-36-47_BVR_bvr_dodge_cont_F16_ppo_bvr_dodge_cont/episode_49
+choose to use gpu...
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 0/20 episodes, total num timesteps 600000/12000000, FPS 1986.
+
+average episode rewards is 78.99653979238754
+one side lost 0.076 | both lost 0.000 | draw, time ran out 0.000 | draw, missiles spent 0.924 | shot down 0.038 | flew out of limits 0.000 | fight length (s) 94.975 | launches per aircraft 1.000 | hits per launch 0.038 | launch range (km) 33.629 | over 9 g 0.000 | fights 2890.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 1/20 episodes, total num timesteps 1200000/12000000, FPS 1624.
+
+average episode rewards is 69.92112810707457
+one side lost 0.054 | both lost 0.000 | draw, time ran out 0.141 | draw, missiles spent 0.806 | shot down 0.027 | flew out of limits 0.000 | fight length (s) 148.223 | launches per aircraft 0.883 | hits per launch 0.030 | launch range (km) 31.854 | over 9 g 0.001 | fights 4184.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 2/20 episodes, total num timesteps 1800000/12000000, FPS 1520.
+
+average episode rewards is 73.50536535513541
+one side lost 0.053 | both lost 0.000 | draw, time ran out 0.111 | draw, missiles spent 0.835 | shot down 0.027 | flew out of limits 0.000 | fight length (s) 139.596 | launches per aircraft 0.905 | hits per launch 0.029 | launch range (km) 32.174 | over 9 g 0.001 | fights 3914.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 3/20 episodes, total num timesteps 2400000/12000000, FPS 1560.
+
+average episode rewards is 70.10960209673577
+one side lost 0.055 | both lost 0.000 | draw, time ran out 0.134 | draw, missiles spent 0.811 | shot down 0.028 | flew out of limits 0.000 | fight length (s) 144.068 | launches per aircraft 0.889 | hits per launch 0.031 | launch range (km) 32.082 | over 9 g 0.001 | fights 4197.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 4/20 episodes, total num timesteps 3000000/12000000, FPS 1538.
+
+average episode rewards is 67.20161673799335
+one side lost 0.070 | both lost 0.000 | draw, time ran out 0.123 | draw, missiles spent 0.806 | shot down 0.035 | flew out of limits 0.000 | fight length (s) 141.641 | launches per aircraft 0.899 | hits per launch 0.039 | launch range (km) 31.976 | over 9 g 0.000 | fights 4206.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 5/20 episodes, total num timesteps 3600000/12000000, FPS 1505.
+
+average episode rewards is 68.98095019508837
+one side lost 0.067 | both lost 0.000 | draw, time ran out 0.110 | draw, missiles spent 0.822 | shot down 0.034 | flew out of limits 0.000 | fight length (s) 139.987 | launches per aircraft 0.909 | hits per launch 0.037 | launch range (km) 31.917 | over 9 g 0.001 | fights 4357.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 6/20 episodes, total num timesteps 4200000/12000000, FPS 1440.
+
+average episode rewards is 71.63701067615658
+one side lost 0.062 | both lost 0.000 | draw, time ran out 0.106 | draw, missiles spent 0.833 | shot down 0.031 | flew out of limits 0.000 | fight length (s) 138.996 | launches per aircraft 0.912 | hits per launch 0.034 | launch range (km) 31.948 | over 9 g 0.001 | fights 4215.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 7/20 episodes, total num timesteps 4800000/12000000, FPS 1496.
+
+average episode rewards is 68.89901823281907
+one side lost 0.066 | both lost 0.000 | draw, time ran out 0.116 | draw, missiles spent 0.818 | shot down 0.033 | flew out of limits 0.000 | fight length (s) 141.647 | launches per aircraft 0.904 | hits per launch 0.037 | launch range (km) 31.851 | over 9 g 0.001 | fights 4278.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 8/20 episodes, total num timesteps 5400000/12000000, FPS 1563.
+
+average episode rewards is 70.53655107778819
+one side lost 0.061 | both lost 0.000 | draw, time ran out 0.112 | draw, missiles spent 0.827 | shot down 0.030 | flew out of limits 0.000 | fight length (s) 140.836 | launches per aircraft 0.910 | hits per launch 0.033 | launch range (km) 32.007 | over 9 g 0.001 | fights 4268.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 9/20 episodes, total num timesteps 6000000/12000000, FPS 1479.
+
+average episode rewards is 68.94205958245367
+one side lost 0.069 | both lost 0.000 | draw, time ran out 0.110 | draw, missiles spent 0.821 | shot down 0.034 | flew out of limits 0.000 | fight length (s) 140.402 | launches per aircraft 0.906 | hits per launch 0.038 | launch range (km) 32.064 | over 9 g 0.001 | fights 4263.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 10/20 episodes, total num timesteps 6600000/12000000, FPS 1466.
+
+average episode rewards is 69.35668498168498
+one side lost 0.068 | both lost 0.000 | draw, time ran out 0.103 | draw, missiles spent 0.828 | shot down 0.034 | flew out of limits 0.000 | fight length (s) 139.042 | launches per aircraft 0.912 | hits per launch 0.038 | launch range (km) 31.757 | over 9 g 0.001 | fights 4368.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 11/20 episodes, total num timesteps 7200000/12000000, FPS 1502.
+
+average episode rewards is 69.28807947019868
+one side lost 0.070 | both lost 0.000 | draw, time ran out 0.104 | draw, missiles spent 0.826 | shot down 0.035 | flew out of limits 0.000 | fight length (s) 139.103 | launches per aircraft 0.914 | hits per launch 0.038 | launch range (km) 31.745 | over 9 g 0.001 | fights 4228.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 12/20 episodes, total num timesteps 7800000/12000000, FPS 1499.
+
+average episode rewards is 70.5157725074833
+one side lost 0.062 | both lost 0.000 | draw, time ran out 0.113 | draw, missiles spent 0.825 | shot down 0.031 | flew out of limits 0.000 | fight length (s) 140.351 | launches per aircraft 0.905 | hits per launch 0.034 | launch range (km) 31.943 | over 9 g 0.001 | fights 4343.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 13/20 episodes, total num timesteps 8400000/12000000, FPS 1461.
+
+average episode rewards is 73.02272727272727
+one side lost 0.058 | both lost 0.000 | draw, time ran out 0.100 | draw, missiles spent 0.842 | shot down 0.029 | flew out of limits 0.000 | fight length (s) 137.533 | launches per aircraft 0.915 | hits per launch 0.032 | launch range (km) 31.796 | over 9 g 0.001 | fights 4400.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 14/20 episodes, total num timesteps 9000000/12000000, FPS 1447.
+
+average episode rewards is 71.35190682804293
+one side lost 0.061 | both lost 0.000 | draw, time ran out 0.104 | draw, missiles spent 0.835 | shot down 0.031 | flew out of limits 0.000 | fight length (s) 137.438 | launches per aircraft 0.909 | hits per launch 0.034 | launch range (km) 31.791 | over 9 g 0.001 | fights 4379.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 15/20 episodes, total num timesteps 9600000/12000000, FPS 1474.
+
+average episode rewards is 75.36101083032491
+one side lost 0.053 | both lost 0.000 | draw, time ran out 0.093 | draw, missiles spent 0.854 | shot down 0.027 | flew out of limits 0.000 | fight length (s) 134.980 | launches per aircraft 0.921 | hits per launch 0.029 | launch range (km) 31.931 | over 9 g 0.001 | fights 4432.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 16/20 episodes, total num timesteps 10200000/12000000, FPS 1506.
+
+average episode rewards is 72.88913773796193
+one side lost 0.057 | both lost 0.000 | draw, time ran out 0.103 | draw, missiles spent 0.840 | shot down 0.029 | flew out of limits 0.000 | fight length (s) 135.265 | launches per aircraft 0.910 | hits per launch 0.031 | launch range (km) 32.061 | over 9 g 0.001 | fights 4465.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 17/20 episodes, total num timesteps 10800000/12000000, FPS 1541.
+
+average episode rewards is 74.78389444949954
+one side lost 0.050 | both lost 0.000 | draw, time ran out 0.105 | draw, missiles spent 0.845 | shot down 0.025 | flew out of limits 0.000 | fight length (s) 136.780 | launches per aircraft 0.909 | hits per launch 0.027 | launch range (km) 31.826 | over 9 g 0.001 | fights 4396.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 18/20 episodes, total num timesteps 11400000/12000000, FPS 1570.
+
+average episode rewards is 73.20993127909554
+one side lost 0.057 | both lost 0.000 | draw, time ran out 0.101 | draw, missiles spent 0.842 | shot down 0.028 | flew out of limits 0.000 | fight length (s) 133.929 | launches per aircraft 0.909 | hits per launch 0.031 | launch range (km) 31.942 | over 9 g 0.001 | fights 4511.000
+
+ Scenario bvr_dodge_cont Algo ppo Exp bvr_dodge_cont_caps_s updates 19/20 episodes, total num timesteps 12000000/12000000, FPS 1611.
+
+average episode rewards is 72.07258616754166
+one side lost 0.060 | both lost 0.000 | draw, time ran out 0.103 | draw, missiles spent 0.837 | shot down 0.030 | flew out of limits 0.000 | fight length (s) 134.066 | launches per aircraft 0.910 | hits per launch 0.033 | launch range (km) 32.040 | over 9 g 0.001 | fights 4381.000
+exit 0

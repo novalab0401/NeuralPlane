@@ -1,0 +1,15 @@
+env is BVR, scenario is bvr_attack_radar_bt, model is F16, algo is ppo, exp is bvr_attack_radar_bt, seed is 0, from /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_03-47-14_BVR_bvr_attack_radar_robust_F16_ppo_bvr_attack_radar_robust/episode_30
+choose to use gpu...
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 0/50 episodes, total num timesteps 2400000/120000000, FPS 4595.
+
+average episode rewards is 222.93183940242764
+one side lost 0.993 | both lost 0.007 | draw, time ran out 0.000 | draw, missiles spent 0.000 | shot down 0.504 | flew out of limits 0.000 | fight length (s) 68.997 | launches per aircraft 0.871 | hits per launch 0.578 | launch range (km) 38.322 | over 9 g 0.001 | fights 20349.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 1/50 episodes, total num timesteps 4800000/120000000, FPS 5283.
+
+average episode rewards is 211.45762574801876
+one side lost 0.954 | both lost 0.007 | draw, time ran out 0.024 | draw, missiles spent 0.016 | shot down 0.484 | flew out of limits 0.000 | fight length (s) 96.156 | launches per aircraft 1.132 | hits per launch 0.428 | launch range (km) 38.132 | over 9 g 0.002 | fights 24732.000
+Terminated

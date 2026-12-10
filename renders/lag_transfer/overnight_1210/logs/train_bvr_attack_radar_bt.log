@@ -1,0 +1,94 @@
+env is BVR, scenario is bvr_attack_radar_bt, model is F16, algo is ppo, exp is bvr_attack_radar_bt, seed is 0, from /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_03-47-14_BVR_bvr_attack_radar_robust_F16_ppo_bvr_attack_radar_robust/episode_30
+choose to use gpu...
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 0/50 episodes, total num timesteps 2400000/120000000, FPS 5038.
+
+average episode rewards is 222.93183940242764
+one side lost 0.993 | both lost 0.007 | draw, time ran out 0.000 | draw, missiles spent 0.000 | shot down 0.504 | flew out of limits 0.000 | fight length (s) 68.997 | launches per aircraft 0.871 | hits per launch 0.578 | launch range (km) 38.322 | over 9 g 0.001 | fights 20349.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 1/50 episodes, total num timesteps 4800000/120000000, FPS 3979.
+
+average episode rewards is 211.45762574801876
+one side lost 0.954 | both lost 0.007 | draw, time ran out 0.024 | draw, missiles spent 0.016 | shot down 0.484 | flew out of limits 0.000 | fight length (s) 96.156 | launches per aircraft 1.132 | hits per launch 0.428 | launch range (km) 38.132 | over 9 g 0.002 | fights 24732.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 2/50 episodes, total num timesteps 7200000/120000000, FPS 3958.
+
+average episode rewards is 209.65821212485474
+one side lost 0.949 | both lost 0.007 | draw, time ran out 0.030 | draw, missiles spent 0.014 | shot down 0.481 | flew out of limits 0.000 | fight length (s) 94.765 | launches per aircraft 1.107 | hits per launch 0.435 | launch range (km) 38.075 | over 9 g 0.002 | fights 24957.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 3/50 episodes, total num timesteps 9600000/120000000, FPS 3982.
+
+average episode rewards is 211.46419888636186
+one side lost 0.949 | both lost 0.007 | draw, time ran out 0.034 | draw, missiles spent 0.010 | shot down 0.482 | flew out of limits 0.000 | fight length (s) 94.961 | launches per aircraft 1.105 | hits per launch 0.436 | launch range (km) 38.034 | over 9 g 0.002 | fights 25502.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 4/50 episodes, total num timesteps 12000000/120000000, FPS 4067.
+
+average episode rewards is 211.66877182554424
+one side lost 0.954 | both lost 0.006 | draw, time ran out 0.031 | draw, missiles spent 0.008 | shot down 0.484 | flew out of limits 0.000 | fight length (s) 92.773 | launches per aircraft 1.091 | hits per launch 0.443 | launch range (km) 37.939 | over 9 g 0.001 | fights 26918.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 5/50 episodes, total num timesteps 14400000/120000000, FPS 4438.
+
+average episode rewards is 212.7770398822558
+one side lost 0.967 | both lost 0.006 | draw, time ran out 0.022 | draw, missiles spent 0.005 | shot down 0.489 | flew out of limits 0.000 | fight length (s) 87.030 | launches per aircraft 1.033 | hits per launch 0.474 | launch range (km) 37.990 | over 9 g 0.001 | fights 27857.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 6/50 episodes, total num timesteps 16800000/120000000, FPS 4631.
+
+average episode rewards is 214.2743638380874
+one side lost 0.970 | both lost 0.005 | draw, time ran out 0.021 | draw, missiles spent 0.004 | shot down 0.490 | flew out of limits 0.000 | fight length (s) 86.720 | launches per aircraft 1.029 | hits per launch 0.477 | launch range (km) 37.963 | over 9 g 0.001 | fights 27941.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 7/50 episodes, total num timesteps 19200000/120000000, FPS 4760.
+
+average episode rewards is 214.92124337886813
+one side lost 0.973 | both lost 0.005 | draw, time ran out 0.020 | draw, missiles spent 0.003 | shot down 0.491 | flew out of limits 0.000 | fight length (s) 85.259 | launches per aircraft 1.008 | hits per launch 0.487 | launch range (km) 37.891 | over 9 g 0.001 | fights 28696.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 8/50 episodes, total num timesteps 21600000/120000000, FPS 4718.
+
+average episode rewards is 216.22342441680163
+one side lost 0.978 | both lost 0.005 | draw, time ran out 0.015 | draw, missiles spent 0.002 | shot down 0.494 | flew out of limits 0.000 | fight length (s) 83.020 | launches per aircraft 0.988 | hits per launch 0.500 | launch range (km) 37.861 | over 9 g 0.001 | fights 29021.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 9/50 episodes, total num timesteps 24000000/120000000, FPS 4786.
+
+average episode rewards is 216.83545154999663
+one side lost 0.981 | both lost 0.004 | draw, time ran out 0.014 | draw, missiles spent 0.001 | shot down 0.494 | flew out of limits 0.000 | fight length (s) 81.972 | launches per aircraft 0.978 | hits per launch 0.505 | launch range (km) 37.850 | over 9 g 0.001 | fights 29742.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 10/50 episodes, total num timesteps 26400000/120000000, FPS 4971.
+
+average episode rewards is 217.3893348432868
+one side lost 0.984 | both lost 0.004 | draw, time ran out 0.011 | draw, missiles spent 0.001 | shot down 0.496 | flew out of limits 0.000 | fight length (s) 80.599 | launches per aircraft 0.964 | hits per launch 0.514 | launch range (km) 37.829 | over 9 g 0.001 | fights 30023.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 11/50 episodes, total num timesteps 28800000/120000000, FPS 5052.
+
+average episode rewards is 217.74374262875114
+one side lost 0.986 | both lost 0.005 | draw, time ran out 0.009 | draw, missiles spent 0.001 | shot down 0.497 | flew out of limits 0.000 | fight length (s) 79.584 | launches per aircraft 0.951 | hits per launch 0.523 | launch range (km) 37.631 | over 9 g 0.001 | fights 30524.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 12/50 episodes, total num timesteps 31200000/120000000, FPS 5103.
+
+average episode rewards is 218.55990188484378
+one side lost 0.990 | both lost 0.004 | draw, time ran out 0.006 | draw, missiles spent 0.000 | shot down 0.499 | flew out of limits 0.000 | fight length (s) 78.227 | launches per aircraft 0.935 | hits per launch 0.534 | launch range (km) 37.568 | over 9 g 0.001 | fights 30984.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 13/50 episodes, total num timesteps 33600000/120000000, FPS 5116.
+
+average episode rewards is 218.95895319448442
+one side lost 0.991 | both lost 0.004 | draw, time ran out 0.005 | draw, missiles spent 0.000 | shot down 0.499 | flew out of limits 0.000 | fight length (s) 77.196 | launches per aircraft 0.925 | hits per launch 0.540 | launch range (km) 37.484 | over 9 g 0.001 | fights 31257.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 14/50 episodes, total num timesteps 36000000/120000000, FPS 5157.
+
+average episode rewards is 218.51965563081598
+one side lost 0.992 | both lost 0.004 | draw, time ran out 0.004 | draw, missiles spent 0.000 | shot down 0.500 | flew out of limits 0.000 | fight length (s) 76.432 | launches per aircraft 0.915 | hits per launch 0.546 | launch range (km) 37.513 | over 9 g 0.001 | fights 31594.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 15/50 episodes, total num timesteps 38400000/120000000, FPS 5264.
+
+average episode rewards is 220.16360305729265
+one side lost 0.993 | both lost 0.003 | draw, time ran out 0.003 | draw, missiles spent 0.000 | shot down 0.500 | flew out of limits 0.000 | fight length (s) 75.994 | launches per aircraft 0.911 | hits per launch 0.549 | launch range (km) 37.375 | over 9 g 0.001 | fights 31662.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 16/50 episodes, total num timesteps 40800000/120000000, FPS 5271.
+
+average episode rewards is 219.4203218680972
+one side lost 0.993 | both lost 0.004 | draw, time ran out 0.003 | draw, missiles spent 0.000 | shot down 0.501 | flew out of limits 0.000 | fight length (s) 75.797 | launches per aircraft 0.905 | hits per launch 0.553 | launch range (km) 37.188 | over 9 g 0.001 | fights 31690.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 17/50 episodes, total num timesteps 43200000/120000000, FPS 5265.
+
+average episode rewards is 220.33889763779527
+one side lost 0.994 | both lost 0.004 | draw, time ran out 0.002 | draw, missiles spent 0.000 | shot down 0.501 | flew out of limits 0.000 | fight length (s) 75.588 | launches per aircraft 0.902 | hits per launch 0.555 | launch range (km) 37.120 | over 9 g 0.001 | fights 31750.000

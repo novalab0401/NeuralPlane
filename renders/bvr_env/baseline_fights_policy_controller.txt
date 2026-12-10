@@ -1,0 +1,84 @@
+
+=== bvr_dodge ===
+
+red flown by 'random', blue by the rule: 3252 fights, reward per fight and agent -152.7
+    both lost                       0.000
+    draw, missiles spent            0.154
+    draw, time ran out              0.000
+    fight length (s)               78.104
+    flew out of limits              0.005
+    hits per launch                 0.421
+    launch range (km)              30.703
+    launches per aircraft           0.996
+    one side lost                   0.846
+    over 9 g                        0.001
+    shot down                       0.419
+
+red flown by 'rule', blue by the rule: 4477 fights, reward per fight and agent -196.5
+    both lost                       0.000
+    draw, missiles spent            0.012
+    draw, time ran out              0.000
+    fight length (s)               59.977
+    flew out of limits              0.000
+    hits per launch                 0.495
+    launch range (km)              30.496
+    launches per aircraft           1.000
+    one side lost                   0.988
+    over 9 g                        0.000
+    shot down                       0.494
+
+=== bvr_selfplay ===
+
+both flown by 'random': 2691 fights, reward per fight and agent -54.4
+    both lost                       0.037
+    draw, missiles spent            0.809
+    draw, time ran out              0.001
+    fight length (s)               93.905
+    flew out of limits              0.011
+    hits per launch                 0.026
+    launch range (km)              56.272
+    launches per aircraft           3.975
+    one side lost                   0.153
+    over 9 g                        0.002
+    shot down                       0.103
+
+both flown by 'rule': 2768 fights, reward per fight and agent -43.9
+    both lost                       0.997
+    draw, missiles spent            0.000
+    draw, time ran out              0.000
+    fight length (s)               90.133
+    flew out of limits              0.000
+    hits per launch                 0.250
+    launch range (km)              28.679
+    launches per aircraft           4.000
+    one side lost                   0.003
+    over 9 g                        0.000
+    shot down                       0.998
+
+=== bvr_selfplay_radar ===
+
+both flown by 'random': 2649 fights, reward per fight and agent -54.9
+    both lost                       0.044
+    draw, missiles spent            0.802
+    draw, time ran out              0.001
+    fight length (s)               94.157
+    flew out of limits              0.012
+    hits per launch                 0.027
+    launch range (km)              56.183
+    launches per aircraft           3.978
+    one side lost                   0.153
+    over 9 g                        0.002
+    shot down                       0.109
+
+both flown by 'rule': 2768 fights, reward per fight and agent -43.9
+    both lost                       0.997
+    draw, missiles spent            0.000
+    draw, time ran out              0.000
+    fight length (s)               90.133
+    flew out of limits              0.000
+    hits per launch                 0.250
+    launch range (km)              28.679
+    launches per aircraft           4.000
+    one side lost                   0.003
+    over 9 g                        0.000
+    shot down                       0.998

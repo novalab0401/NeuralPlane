@@ -1,0 +1,14 @@
+
+=== bvr_dodge: red = random, blue = rule; first fight of 300 parallel envs, seed 1 ===
+red wins (only red left)     0.0%
+blue wins (only blue left)  93.7%
+both lost                    0.0%
+draw                         6.3%
+over every fight flown meanwhile (later fights of quickly finished envs included):
+    shot down                     0.472
+    flew out of limits            0.000
+    launches per aircraft         1.000
+    hits per launch               0.472
+    launch range (km)            30.943
+    fight length (s)             69.109
+fight 0 drawn to /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/bvr_env/example_dodge_random.png, Tacview file /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/bvr_env/example_dodge_random.acmi

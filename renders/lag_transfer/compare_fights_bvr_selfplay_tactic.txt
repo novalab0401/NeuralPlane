@@ -1,0 +1,12 @@
+bvr_selfplay, pilot tactic, 40 fights, seed 3; NeuralPlane vs LAG; NeuralPlane overrides: {'aircraft_model': 'lag_f16'}
+same outcome (who won / draw): 100%
+launches: NeuralPlane 273, LAG 274; fired in both 273 of 274; launch-time difference median 0.0 s, 90th pct 0.0 s
+missiles fired in both with the same result (hit / miss): 97%
+aircraft position difference (km), median over aircraft still flying in both, at 30 s 0.00, 60 s 0.00, 90 s 0.00, 120 s 0.00, 180 s 0.01
+
+     outcome  NeuralPlane    LAG
+    red wins            4      4
+   blue wins            1      1
+   both lost           28     28
+        draw            7      7
+   not ended            0      0

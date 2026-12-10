@@ -1,0 +1,1 @@
+LAG SingleControlEnv heading: 3000 decisions in 2.7 s = 1122 decisions/s (one CPU process, resets included)

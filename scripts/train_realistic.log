@@ -1,0 +1,5461 @@
+nohup: ignoring input
+env is Control, scenario is control_realistic, model is F16, algo is ppo, exp is realistic_v1, seed is 0
+choose to use gpu...
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(5, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(3, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(5, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(5, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(5, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+speed is too low!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too low!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+speed is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(5, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(3, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(5, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(3, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(6, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(5, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+
+ Scenario control_realistic Algo ppo Exp realistic_v1 updates 0/333 episodes, total num timesteps 900000/300000000, FPS 12409.
+
+average episode rewards is -330.1607380319149
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+reset target!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+reset target!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') reset target!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+reset target!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+speed is too low!
+acceleration is too high!
+speed is too high!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(4, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too low!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+reset target!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+speed is too high!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+altitude is too low!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+reset target!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+speed is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+speed is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') altitude is too low!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+acceleration is too high!
+speed is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+speed is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+speed is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+unreach posture!
+extreme state!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+speed is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+reset target!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(3, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') unreach posture!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') reset target!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+speed is too low!
+acceleration is too high!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+speed is too high!
+acceleration is too high!
+acceleration is too high!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+acceleration is too high!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+extreme state!
+Traceback (most recent call last):
+  File "/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/train/train_F16sim.py", line 118, in main
+    runner.run()
+  File "/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/runner/F16sim_runner.py", line 54, in run
+    values, actions, action_log_probs, rnn_states_actor, rnn_states_critic = self.collect(step)
+  File "/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/runner/F16sim_runner.py", line 126, in collect
+    = self.policy.get_actions(np.concatenate(self.buffer.obs[step]),
+  File "/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/algorithms/ppo/ppo_policy.py", line 30, in get_actions
+    actions, action_log_probs, rnn_states_actor = self.actor(obs, rnn_states_actor, masks)
+  File "/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/algorithms/ppo/ppo_actor.py", line 54, in forward
+    actor_features, rnn_states = self.rnn(actor_features, rnn_states, masks)
+  File "/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/algorithms/utils/gru.py", line 25, in forward
+    x, hxs = self.gru(x.unsqueeze(0), (hxs * masks.repeat(1, self._num_layers).unsqueeze(-1)).transpose(0, 1).contiguous())
+  File "/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/nn/modules/rnn.py", line 1449, in forward
+    result = _VF.gru(
+KeyboardInterrupt
+extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too low!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') speed is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') acceleration is too high!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(2, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!
+tensor(1, device='cuda:0') extreme state!

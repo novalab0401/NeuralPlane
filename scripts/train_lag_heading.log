@@ -1,0 +1,834 @@
+env is LAGHeading, scenario is lag_heading, model is F16, algo is ppo, exp is lag_heading, seed is 0
+choose to use gpu...
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 0/166 episodes, total num timesteps 600000/100000000, FPS 8858.
+
+average episode rewards is -33.273804754273506
+unreached heading 0.000 | extreme state 0.055 | overload 0.000 | low altitude 0.945 | timeout 0.000 | episode length (s) 25.677 | targets reached 1.000 | return -26.065 | episodes 1170.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 1/166 episodes, total num timesteps 1200000/100000000, FPS 8069.
+
+average episode rewards is -11.49141882509635
+unreached heading 0.607 | extreme state 0.026 | overload 0.000 | low altitude 0.367 | timeout 0.000 | episode length (s) 30.629 | targets reached 1.177 | return -12.051 | episodes 4411.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 2/166 episodes, total num timesteps 1800000/100000000, FPS 8883.
+
+average episode rewards is -10.752373964088397
+unreached heading 0.631 | extreme state 0.028 | overload 0.000 | low altitude 0.341 | timeout 0.000 | episode length (s) 31.176 | targets reached 1.185 | return -11.302 | episodes 3982.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 3/166 episodes, total num timesteps 2400000/100000000, FPS 9271.
+
+average episode rewards is -8.43718849854126
+unreached heading 0.715 | extreme state 0.023 | overload 0.000 | low altitude 0.263 | timeout 0.000 | episode length (s) 32.019 | targets reached 1.192 | return -9.067 | episodes 3599.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 4/166 episodes, total num timesteps 3000000/100000000, FPS 9497.
+
+average episode rewards is -5.271500306835348
+unreached heading 0.807 | extreme state 0.029 | overload 0.000 | low altitude 0.165 | timeout 0.000 | episode length (s) 33.825 | targets reached 1.211 | return -5.909 | episodes 3310.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 5/166 episodes, total num timesteps 3600000/100000000, FPS 9643.
+
+average episode rewards is -1.7398121888155764
+unreached heading 0.922 | extreme state 0.011 | overload 0.000 | low altitude 0.067 | timeout 0.000 | episode length (s) 35.938 | targets reached 1.223 | return -2.140 | episodes 3088.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 6/166 episodes, total num timesteps 4200000/100000000, FPS 9785.
+
+average episode rewards is 0.40309770883159074
+unreached heading 0.987 | extreme state 0.004 | overload 0.000 | low altitude 0.009 | timeout 0.000 | episode length (s) 38.714 | targets reached 1.288 | return 0.033 | episodes 2953.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 7/166 episodes, total num timesteps 4800000/100000000, FPS 9919.
+
+average episode rewards is 0.9077353923227838
+unreached heading 0.998 | extreme state 0.001 | overload 0.000 | low altitude 0.001 | timeout 0.000 | episode length (s) 39.963 | targets reached 1.326 | return 0.703 | episodes 2899.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 8/166 episodes, total num timesteps 5400000/100000000, FPS 9983.
+
+average episode rewards is 0.992852409776832
+unreached heading 1.000 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.000 | episode length (s) 41.545 | targets reached 1.378 | return 0.954 | episodes 2893.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 9/166 episodes, total num timesteps 6000000/100000000, FPS 10030.
+
+average episode rewards is 1.0637702643093179
+unreached heading 1.000 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.000 | episode length (s) 41.000 | targets reached 1.360 | return 1.045 | episodes 3064.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 10/166 episodes, total num timesteps 6600000/100000000, FPS 10165.
+
+average episode rewards is 1.384642793000821
+unreached heading 1.000 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.000 | episode length (s) 39.293 | targets reached 1.303 | return 1.007 | episodes 3045.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 11/166 episodes, total num timesteps 7200000/100000000, FPS 10479.
+
+average episode rewards is 1.7961139804918318
+unreached heading 1.000 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.000 | episode length (s) 39.564 | targets reached 1.312 | return 1.259 | episodes 2877.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 12/166 episodes, total num timesteps 7800000/100000000, FPS 10766.
+
+average episode rewards is 3.6776746557722464
+unreached heading 1.000 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.000 | episode length (s) 42.536 | targets reached 1.411 | return 1.504 | episodes 2551.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 13/166 episodes, total num timesteps 8400000/100000000, FPS 11014.
+
+average episode rewards is 6.756096144499085
+unreached heading 1.000 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.000 | episode length (s) 46.887 | targets reached 1.556 | return 2.273 | episodes 2186.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 14/166 episodes, total num timesteps 9000000/100000000, FPS 11231.
+
+average episode rewards is 12.778905678910819
+unreached heading 1.000 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.000 | episode length (s) 53.021 | targets reached 1.761 | return 4.313 | episodes 2052.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 15/166 episodes, total num timesteps 9600000/100000000, FPS 11439.
+
+average episode rewards is 23.463914324247586
+unreached heading 0.998 | extreme state 0.001 | overload 0.000 | low altitude 0.001 | timeout 0.000 | episode length (s) 60.037 | targets reached 1.995 | return 8.087 | episodes 1761.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 16/166 episodes, total num timesteps 10200000/100000000, FPS 11628.
+
+average episode rewards is 33.124467214770526
+unreached heading 0.999 | extreme state 0.001 | overload 0.000 | low altitude 0.001 | timeout 0.000 | episode length (s) 66.473 | targets reached 2.209 | return 15.445 | episodes 1547.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 17/166 episodes, total num timesteps 10800000/100000000, FPS 11804.
+
+average episode rewards is 42.97446480010475
+unreached heading 0.998 | extreme state 0.001 | overload 0.000 | low altitude 0.001 | timeout 0.000 | episode length (s) 73.539 | targets reached 2.446 | return 22.121 | episodes 1432.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 18/166 episodes, total num timesteps 11400000/100000000, FPS 11972.
+
+average episode rewards is 52.232066894166046
+unreached heading 0.999 | extreme state 0.001 | overload 0.000 | low altitude 0.000 | timeout 0.000 | episode length (s) 82.200 | targets reached 2.734 | return 32.684 | episodes 1337.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 19/166 episodes, total num timesteps 12000000/100000000, FPS 12124.
+
+average episode rewards is 64.20036955394191
+unreached heading 0.998 | extreme state 0.001 | overload 0.000 | low altitude 0.000 | timeout 0.001 | episode length (s) 87.959 | targets reached 2.926 | return 41.467 | episodes 1205.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 20/166 episodes, total num timesteps 12600000/100000000, FPS 12268.
+
+average episode rewards is 72.98083062770563
+unreached heading 0.997 | extreme state 0.000 | overload 0.000 | low altitude 0.001 | timeout 0.002 | episode length (s) 92.575 | targets reached 3.081 | return 47.710 | episodes 1155.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 21/166 episodes, total num timesteps 13200000/100000000, FPS 12404.
+
+average episode rewards is 83.35775047258979
+unreached heading 0.994 | extreme state 0.000 | overload 0.000 | low altitude 0.001 | timeout 0.005 | episode length (s) 99.141 | targets reached 3.301 | return 57.083 | episodes 1058.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 22/166 episodes, total num timesteps 13800000/100000000, FPS 12535.
+
+average episode rewards is 93.29287697906027
+unreached heading 0.989 | extreme state 0.001 | overload 0.000 | low altitude 0.000 | timeout 0.010 | episode length (s) 107.089 | targets reached 3.568 | return 66.987 | episodes 979.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 23/166 episodes, total num timesteps 14400000/100000000, FPS 12657.
+
+average episode rewards is 98.34084413109755
+unreached heading 0.978 | extreme state 0.001 | overload 0.000 | low altitude 0.001 | timeout 0.020 | episode length (s) 113.140 | targets reached 3.773 | return 72.736 | episodes 984.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 24/166 episodes, total num timesteps 15000000/100000000, FPS 12766.
+
+average episode rewards is 111.88386018786127
+unreached heading 0.965 | extreme state 0.002 | overload 0.000 | low altitude 0.000 | timeout 0.032 | episode length (s) 121.531 | targets reached 4.058 | return 84.749 | episodes 865.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 25/166 episodes, total num timesteps 15600000/100000000, FPS 12872.
+
+average episode rewards is 115.69667492378049
+unreached heading 0.954 | extreme state 0.004 | overload 0.000 | low altitude 0.001 | timeout 0.041 | episode length (s) 125.489 | targets reached 4.194 | return 90.553 | episodes 820.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 26/166 episodes, total num timesteps 16200000/100000000, FPS 12973.
+
+average episode rewards is 126.45385866116752
+unreached heading 0.909 | extreme state 0.003 | overload 0.000 | low altitude 0.001 | timeout 0.088 | episode length (s) 134.207 | targets reached 4.500 | return 102.025 | episodes 788.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 27/166 episodes, total num timesteps 16800000/100000000, FPS 13070.
+
+average episode rewards is 133.82898284313725
+unreached heading 0.873 | extreme state 0.005 | overload 0.000 | low altitude 0.000 | timeout 0.122 | episode length (s) 141.201 | targets reached 4.746 | return 102.887 | episodes 765.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 28/166 episodes, total num timesteps 17400000/100000000, FPS 13150.
+
+average episode rewards is 151.50071022727272
+unreached heading 0.812 | extreme state 0.010 | overload 0.000 | low altitude 0.000 | timeout 0.177 | episode length (s) 149.065 | targets reached 5.027 | return 114.004 | episodes 693.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 29/166 episodes, total num timesteps 18000000/100000000, FPS 13230.
+
+average episode rewards is 150.0517578125
+unreached heading 0.704 | extreme state 0.013 | overload 0.000 | low altitude 0.001 | timeout 0.282 | episode length (s) 158.362 | targets reached 5.375 | return 123.193 | episodes 712.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 30/166 episodes, total num timesteps 18600000/100000000, FPS 13304.
+
+average episode rewards is 158.88665291432585
+unreached heading 0.639 | extreme state 0.006 | overload 0.000 | low altitude 0.000 | timeout 0.355 | episode length (s) 163.828 | targets reached 5.580 | return 135.535 | episodes 712.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 31/166 episodes, total num timesteps 19200000/100000000, FPS 13380.
+
+average episode rewards is 161.40711929386592
+unreached heading 0.616 | extreme state 0.004 | overload 0.000 | low altitude 0.001 | timeout 0.378 | episode length (s) 166.100 | targets reached 5.663 | return 141.972 | episodes 701.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 32/166 episodes, total num timesteps 19800000/100000000, FPS 13453.
+
+average episode rewards is 172.69907366071428
+unreached heading 0.544 | extreme state 0.007 | overload 0.000 | low altitude 0.000 | timeout 0.449 | episode length (s) 171.560 | targets reached 5.870 | return 154.502 | episodes 700.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 33/166 episodes, total num timesteps 20400000/100000000, FPS 13524.
+
+average episode rewards is 179.3175714666193
+unreached heading 0.555 | extreme state 0.004 | overload 0.000 | low altitude 0.000 | timeout 0.440 | episode length (s) 171.618 | targets reached 5.868 | return 159.133 | episodes 704.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 34/166 episodes, total num timesteps 21000000/100000000, FPS 13594.
+
+average episode rewards is 210.0931722266881
+unreached heading 0.473 | extreme state 0.002 | overload 0.000 | low altitude 0.000 | timeout 0.526 | episode length (s) 176.499 | targets reached 6.058 | return 169.177 | episodes 622.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 35/166 episodes, total num timesteps 21600000/100000000, FPS 13659.
+
+average episode rewards is 211.53957336523126
+unreached heading 0.447 | extreme state 0.008 | overload 0.000 | low altitude 0.000 | timeout 0.545 | episode length (s) 179.027 | targets reached 6.153 | return 176.659 | episodes 627.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 36/166 episodes, total num timesteps 22200000/100000000, FPS 13683.
+
+average episode rewards is 213.68926127214172
+unreached heading 0.399 | extreme state 0.003 | overload 0.000 | low altitude 0.000 | timeout 0.597 | episode length (s) 179.599 | targets reached 6.187 | return 179.103 | episodes 621.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 37/166 episodes, total num timesteps 22800000/100000000, FPS 13650.
+
+average episode rewards is 204.40704083588957
+unreached heading 0.360 | extreme state 0.003 | overload 0.000 | low altitude 0.000 | timeout 0.637 | episode length (s) 183.965 | targets reached 6.345 | return 191.795 | episodes 652.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 38/166 episodes, total num timesteps 23400000/100000000, FPS 13588.
+
+average episode rewards is 214.82303259141494
+unreached heading 0.305 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.695 | episode length (s) 187.225 | targets reached 6.472 | return 200.201 | episodes 629.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 39/166 episodes, total num timesteps 24000000/100000000, FPS 13549.
+
+average episode rewards is 241.53645833333334
+unreached heading 0.239 | extreme state 0.002 | overload 0.000 | low altitude 0.000 | timeout 0.760 | episode length (s) 189.930 | targets reached 6.585 | return 210.017 | episodes 612.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 40/166 episodes, total num timesteps 24600000/100000000, FPS 13523.
+
+average episode rewards is 251.69060970636215
+unreached heading 0.184 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.816 | episode length (s) 192.403 | targets reached 6.685 | return 217.941 | episodes 613.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 41/166 episodes, total num timesteps 25200000/100000000, FPS 13333.
+
+average episode rewards is 255.03419715447154
+unreached heading 0.184 | extreme state 0.002 | overload 0.000 | low altitude 0.000 | timeout 0.815 | episode length (s) 192.241 | targets reached 6.680 | return 224.781 | episodes 615.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 42/166 episodes, total num timesteps 25800000/100000000, FPS 13389.
+
+average episode rewards is 267.93200663349916
+unreached heading 0.161 | extreme state 0.003 | overload 0.000 | low altitude 0.000 | timeout 0.836 | episode length (s) 193.759 | targets reached 6.740 | return 236.149 | episodes 603.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 43/166 episodes, total num timesteps 26400000/100000000, FPS 13426.
+
+average episode rewards is 277.992754005059
+unreached heading 0.140 | extreme state 0.002 | overload 0.000 | low altitude 0.000 | timeout 0.858 | episode length (s) 194.695 | targets reached 6.777 | return 241.676 | episodes 593.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 44/166 episodes, total num timesteps 27000000/100000000, FPS 13473.
+
+average episode rewards is 263.40074603505843
+unreached heading 0.083 | extreme state 0.002 | overload 0.000 | low altitude 0.000 | timeout 0.915 | episode length (s) 197.098 | targets reached 6.876 | return 244.028 | episodes 599.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 45/166 episodes, total num timesteps 27600000/100000000, FPS 13518.
+
+average episode rewards is 276.98677884615387
+unreached heading 0.069 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.931 | episode length (s) 197.301 | targets reached 6.887 | return 262.268 | episodes 611.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 46/166 episodes, total num timesteps 28200000/100000000, FPS 13563.
+
+average episode rewards is 276.7703506097561
+unreached heading 0.076 | extreme state 0.003 | overload 0.000 | low altitude 0.000 | timeout 0.920 | episode length (s) 197.320 | targets reached 6.886 | return 259.747 | episodes 615.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 47/166 episodes, total num timesteps 28800000/100000000, FPS 13605.
+
+average episode rewards is 298.800505050505
+unreached heading 0.077 | extreme state 0.003 | overload 0.000 | low altitude 0.000 | timeout 0.919 | episode length (s) 197.279 | targets reached 6.886 | return 272.772 | episodes 594.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 48/166 episodes, total num timesteps 29400000/100000000, FPS 13648.
+
+average episode rewards is 284.3872896141215
+unreached heading 0.067 | extreme state 0.000 | overload 0.000 | low altitude 0.000 | timeout 0.933 | episode length (s) 197.817 | targets reached 6.905 | return 280.466 | episodes 609.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 49/166 episodes, total num timesteps 30000000/100000000, FPS 13676.
+
+average episode rewards is 292.2239583333333
+unreached heading 0.074 | extreme state 0.002 | overload 0.000 | low altitude 0.000 | timeout 0.924 | episode length (s) 197.474 | targets reached 6.892 | return 282.585 | episodes 621.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 50/166 episodes, total num timesteps 30600000/100000000, FPS 13699.
+
+average episode rewards is 291.07090357730266
+unreached heading 0.058 | extreme state 0.007 | overload 0.000 | low altitude 0.000 | timeout 0.936 | episode length (s) 197.514 | targets reached 6.901 | return 288.400 | episodes 608.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 51/166 episodes, total num timesteps 31200000/100000000, FPS 13738.
+
+average episode rewards is 299.2914603960396
+unreached heading 0.074 | extreme state 0.002 | overload 0.000 | low altitude 0.000 | timeout 0.924 | episode length (s) 197.692 | targets reached 6.899 | return 290.983 | episodes 606.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 52/166 episodes, total num timesteps 31800000/100000000, FPS 13778.
+
+average episode rewards is 301.7860832651391
+unreached heading 0.052 | extreme state 0.008 | overload 0.000 | low altitude 0.000 | timeout 0.939 | episode length (s) 197.707 | targets reached 6.910 | return 287.468 | episodes 611.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 53/166 episodes, total num timesteps 32400000/100000000, FPS 13810.
+
+average episode rewards is 298.6985846185065
+unreached heading 0.039 | extreme state 0.003 | overload 0.000 | low altitude 0.000 | timeout 0.958 | episode length (s) 198.433 | targets reached 6.937 | return 290.963 | episodes 616.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 54/166 episodes, total num timesteps 33000000/100000000, FPS 13849.
+
+average episode rewards is 316.2808779761905
+unreached heading 0.041 | extreme state 0.005 | overload 0.000 | low altitude 0.000 | timeout 0.954 | episode length (s) 198.072 | targets reached 6.925 | return 299.026 | episodes 588.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 55/166 episodes, total num timesteps 33600000/100000000, FPS 13878.
+
+average episode rewards is 319.19413807189545
+unreached heading 0.042 | extreme state 0.005 | overload 0.000 | low altitude 0.000 | timeout 0.953 | episode length (s) 198.230 | targets reached 6.930 | return 309.656 | episodes 612.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 56/166 episodes, total num timesteps 34200000/100000000, FPS 13910.
+
+average episode rewards is 304.49064506420547
+unreached heading 0.048 | extreme state 0.014 | overload 0.000 | low altitude 0.000 | timeout 0.937 | episode length (s) 197.574 | targets reached 6.910 | return 300.762 | episodes 623.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 57/166 episodes, total num timesteps 34800000/100000000, FPS 13936.
+
+average episode rewards is 341.8283094435076
+unreached heading 0.059 | extreme state 0.002 | overload 0.000 | low altitude 0.000 | timeout 0.939 | episode length (s) 197.881 | targets reached 6.911 | return 311.844 | episodes 593.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 58/166 episodes, total num timesteps 35400000/100000000, FPS 13959.
+
+average episode rewards is 343.02774022462563
+unreached heading 0.045 | extreme state 0.010 | overload 0.000 | low altitude 0.000 | timeout 0.945 | episode length (s) 198.255 | targets reached 6.932 | return 308.850 | episodes 601.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 59/166 episodes, total num timesteps 36000000/100000000, FPS 13989.
+
+average episode rewards is 331.4217981557377
+unreached heading 0.044 | extreme state 0.015 | overload 0.000 | low altitude 0.000 | timeout 0.941 | episode length (s) 197.998 | targets reached 6.926 | return 317.379 | episodes 610.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 60/166 episodes, total num timesteps 36600000/100000000, FPS 14020.
+
+average episode rewards is 337.15473126029656
+unreached heading 0.053 | extreme state 0.007 | overload 0.000 | low altitude 0.000 | timeout 0.941 | episode length (s) 197.707 | targets reached 6.909 | return 320.469 | episodes 607.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 61/166 episodes, total num timesteps 37200000/100000000, FPS 14050.
+
+average episode rewards is 347.09054289819375
+unreached heading 0.057 | extreme state 0.007 | overload 0.000 | low altitude 0.000 | timeout 0.936 | episode length (s) 197.661 | targets reached 6.906 | return 328.824 | episodes 609.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 62/166 episodes, total num timesteps 37800000/100000000, FPS 14081.
+
+average episode rewards is 362.3223905723906
+unreached heading 0.044 | extreme state 0.007 | overload 0.000 | low altitude 0.000 | timeout 0.949 | episode length (s) 198.198 | targets reached 6.929 | return 336.725 | episodes 594.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 63/166 episodes, total num timesteps 38400000/100000000, FPS 14111.
+
+average episode rewards is 356.8941173427152
+unreached heading 0.041 | extreme state 0.005 | overload 0.000 | low altitude 0.000 | timeout 0.954 | episode length (s) 198.237 | targets reached 6.930 | return 343.557 | episodes 604.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 64/166 episodes, total num timesteps 39000000/100000000, FPS 14136.
+
+average episode rewards is 348.33427337398376
+unreached heading 0.052 | extreme state 0.007 | overload 0.000 | low altitude 0.000 | timeout 0.941 | episode length (s) 198.079 | targets reached 6.922 | return 343.754 | episodes 615.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 65/166 episodes, total num timesteps 39600000/100000000, FPS 14163.
+
+average episode rewards is 362.85766851535834
+unreached heading 0.060 | extreme state 0.009 | overload 0.000 | low altitude 0.000 | timeout 0.932 | episode length (s) 197.631 | targets reached 6.906 | return 352.002 | episodes 586.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 66/166 episodes, total num timesteps 40200000/100000000, FPS 14181.
+
+average episode rewards is 355.43533340130506
+unreached heading 0.055 | extreme state 0.008 | overload 0.000 | low altitude 0.000 | timeout 0.936 | episode length (s) 198.163 | targets reached 6.925 | return 352.530 | episodes 613.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 67/166 episodes, total num timesteps 40800000/100000000, FPS 14185.
+
+average episode rewards is 364.100219115192
+unreached heading 0.058 | extreme state 0.008 | overload 0.000 | low altitude 0.000 | timeout 0.933 | episode length (s) 197.499 | targets reached 6.902 | return 349.725 | episodes 599.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 68/166 episodes, total num timesteps 41400000/100000000, FPS 14191.
+
+average episode rewards is 361.4714640827922
+unreached heading 0.058 | extreme state 0.011 | overload 0.000 | low altitude 0.000 | timeout 0.930 | episode length (s) 197.361 | targets reached 6.899 | return 351.102 | episodes 616.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 69/166 episodes, total num timesteps 42000000/100000000, FPS 14214.
+
+average episode rewards is 356.6715198863636
+unreached heading 0.047 | extreme state 0.018 | overload 0.000 | low altitude 0.000 | timeout 0.935 | episode length (s) 197.828 | targets reached 6.922 | return 355.244 | episodes 616.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 70/166 episodes, total num timesteps 42600000/100000000, FPS 14232.
+
+average episode rewards is 368.7399443069307
+unreached heading 0.054 | extreme state 0.012 | overload 0.000 | low altitude 0.000 | timeout 0.934 | episode length (s) 197.632 | targets reached 6.909 | return 356.294 | episodes 606.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 71/166 episodes, total num timesteps 43200000/100000000, FPS 14250.
+
+average episode rewards is 373.1428939768977
+unreached heading 0.040 | extreme state 0.007 | overload 0.000 | low altitude 0.000 | timeout 0.954 | episode length (s) 198.297 | targets reached 6.934 | return 368.471 | episodes 606.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 72/166 episodes, total num timesteps 43800000/100000000, FPS 14267.
+
+average episode rewards is 377.68222163865545
+unreached heading 0.059 | extreme state 0.005 | overload 0.000 | low altitude 0.000 | timeout 0.936 | episode length (s) 197.743 | targets reached 6.908 | return 363.800 | episodes 595.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 73/166 episodes, total num timesteps 44400000/100000000, FPS 14287.
+
+average episode rewards is 362.53337840544873
+unreached heading 0.058 | extreme state 0.010 | overload 0.000 | low altitude 0.000 | timeout 0.933 | episode length (s) 197.960 | targets reached 6.918 | return 367.762 | episodes 624.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 74/166 episodes, total num timesteps 45000000/100000000, FPS 14296.
+
+average episode rewards is 377.16189665841586
+unreached heading 0.040 | extreme state 0.013 | overload 0.000 | low altitude 0.000 | timeout 0.947 | episode length (s) 198.115 | targets reached 6.931 | return 368.709 | episodes 606.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 75/166 episodes, total num timesteps 45600000/100000000, FPS 14312.
+
+average episode rewards is 377.43331793924466
+unreached heading 0.049 | extreme state 0.010 | overload 0.000 | low altitude 0.000 | timeout 0.941 | episode length (s) 197.977 | targets reached 6.920 | return 368.242 | episodes 609.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 76/166 episodes, total num timesteps 46200000/100000000, FPS 14329.
+
+average episode rewards is 364.31119372990355
+unreached heading 0.048 | extreme state 0.006 | overload 0.000 | low altitude 0.000 | timeout 0.945 | episode length (s) 197.955 | targets reached 6.920 | return 372.815 | episodes 622.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 77/166 episodes, total num timesteps 46800000/100000000, FPS 14347.
+
+average episode rewards is 392.05757004310345
+unreached heading 0.043 | extreme state 0.007 | overload 0.000 | low altitude 0.000 | timeout 0.950 | episode length (s) 198.183 | targets reached 6.929 | return 378.478 | episodes 580.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 78/166 episodes, total num timesteps 47400000/100000000, FPS 14368.
+
+average episode rewards is 371.912464198036
+unreached heading 0.041 | extreme state 0.011 | overload 0.000 | low altitude 0.000 | timeout 0.948 | episode length (s) 198.141 | targets reached 6.931 | return 377.347 | episodes 611.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 79/166 episodes, total num timesteps 48000000/100000000, FPS 14386.
+
+average episode rewards is 373.88572950487014
+unreached heading 0.058 | extreme state 0.011 | overload 0.000 | low altitude 0.000 | timeout 0.930 | episode length (s) 197.524 | targets reached 6.904 | return 373.205 | episodes 616.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 80/166 episodes, total num timesteps 48600000/100000000, FPS 14407.
+
+average episode rewards is 397.54873014214047
+unreached heading 0.062 | extreme state 0.010 | overload 0.000 | low altitude 0.000 | timeout 0.928 | episode length (s) 197.281 | targets reached 6.895 | return 377.349 | episodes 598.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 81/166 episodes, total num timesteps 49200000/100000000, FPS 14427.
+
+average episode rewards is 380.73637237055016
+unreached heading 0.049 | extreme state 0.011 | overload 0.000 | low altitude 0.000 | timeout 0.940 | episode length (s) 197.870 | targets reached 6.919 | return 375.506 | episodes 618.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 82/166 episodes, total num timesteps 49800000/100000000, FPS 14447.
+
+average episode rewards is 391.6866026182432
+unreached heading 0.039 | extreme state 0.015 | overload 0.000 | low altitude 0.000 | timeout 0.946 | episode length (s) 198.232 | targets reached 6.938 | return 383.499 | episodes 592.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 83/166 episodes, total num timesteps 50400000/100000000, FPS 14460.
+
+average episode rewards is 389.56475062086093
+unreached heading 0.035 | extreme state 0.018 | overload 0.000 | low altitude 0.000 | timeout 0.947 | episode length (s) 198.134 | targets reached 6.937 | return 376.483 | episodes 604.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 84/166 episodes, total num timesteps 51000000/100000000, FPS 14475.
+
+average episode rewards is 387.623347107438
+unreached heading 0.036 | extreme state 0.013 | overload 0.000 | low altitude 0.000 | timeout 0.950 | episode length (s) 198.210 | targets reached 6.936 | return 388.672 | episodes 605.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 85/166 episodes, total num timesteps 51600000/100000000, FPS 14491.
+
+average episode rewards is 411.62138186106347
+unreached heading 0.036 | extreme state 0.017 | overload 0.000 | low altitude 0.000 | timeout 0.947 | episode length (s) 198.023 | targets reached 6.931 | return 386.433 | episodes 583.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 86/166 episodes, total num timesteps 52200000/100000000, FPS 14500.
+
+average episode rewards is 362.8751711658842
+unreached heading 0.050 | extreme state 0.017 | overload 0.000 | low altitude 0.000 | timeout 0.933 | episode length (s) 197.367 | targets reached 6.905 | return 386.814 | episodes 639.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 87/166 episodes, total num timesteps 52800000/100000000, FPS 14509.
+
+average episode rewards is 401.5938286493289
+unreached heading 0.062 | extreme state 0.005 | overload 0.000 | low altitude 0.000 | timeout 0.933 | episode length (s) 197.456 | targets reached 6.898 | return 389.275 | episodes 596.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 88/166 episodes, total num timesteps 53400000/100000000, FPS 14522.
+
+average episode rewards is 394.9158733443709
+unreached heading 0.038 | extreme state 0.008 | overload 0.000 | low altitude 0.000 | timeout 0.954 | episode length (s) 198.295 | targets reached 6.935 | return 390.015 | episodes 604.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 89/166 episodes, total num timesteps 54000000/100000000, FPS 14535.
+
+average episode rewards is 392.2892303719008
+unreached heading 0.036 | extreme state 0.018 | overload 0.000 | low altitude 0.000 | timeout 0.945 | episode length (s) 197.953 | targets reached 6.931 | return 391.290 | episodes 605.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 90/166 episodes, total num timesteps 54600000/100000000, FPS 14549.
+
+average episode rewards is 393.38106343283584
+unreached heading 0.038 | extreme state 0.012 | overload 0.000 | low altitude 0.000 | timeout 0.950 | episode length (s) 197.989 | targets reached 6.925 | return 391.757 | episodes 603.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 91/166 episodes, total num timesteps 55200000/100000000, FPS 14564.
+
+average episode rewards is 386.1005589430894
+unreached heading 0.037 | extreme state 0.018 | overload 0.000 | low altitude 0.000 | timeout 0.945 | episode length (s) 197.767 | targets reached 6.924 | return 392.260 | episodes 615.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 92/166 episodes, total num timesteps 55800000/100000000, FPS 14580.
+
+average episode rewards is 404.30723879018615
+unreached heading 0.042 | extreme state 0.015 | overload 0.000 | low altitude 0.000 | timeout 0.942 | episode length (s) 197.867 | targets reached 6.924 | return 387.476 | episodes 591.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 93/166 episodes, total num timesteps 56400000/100000000, FPS 14592.
+
+average episode rewards is 380.71192185007976
+unreached heading 0.046 | extreme state 0.013 | overload 0.000 | low altitude 0.000 | timeout 0.941 | episode length (s) 198.163 | targets reached 6.930 | return 392.563 | episodes 627.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 94/166 episodes, total num timesteps 57000000/100000000, FPS 14605.
+
+average episode rewards is 385.18263776337113
+unreached heading 0.036 | extreme state 0.013 | overload 0.000 | low altitude 0.000 | timeout 0.951 | episode length (s) 197.987 | targets reached 6.929 | return 393.818 | episodes 617.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 95/166 episodes, total num timesteps 57600000/100000000, FPS 14613.
+
+average episode rewards is 394.5674061433447
+unreached heading 0.036 | extreme state 0.009 | overload 0.000 | low altitude 0.000 | timeout 0.956 | episode length (s) 198.468 | targets reached 6.942 | return 398.120 | episodes 586.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 96/166 episodes, total num timesteps 58200000/100000000, FPS 14624.
+
+average episode rewards is 388.23149469820555
+unreached heading 0.028 | extreme state 0.016 | overload 0.000 | low altitude 0.000 | timeout 0.956 | episode length (s) 198.481 | targets reached 6.949 | return 392.982 | episodes 613.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 97/166 episodes, total num timesteps 58800000/100000000, FPS 14639.
+
+average episode rewards is 417.31067753001713
+unreached heading 0.033 | extreme state 0.010 | overload 0.000 | low altitude 0.000 | timeout 0.957 | episode length (s) 198.392 | targets reached 6.942 | return 389.341 | episodes 583.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 98/166 episodes, total num timesteps 59400000/100000000, FPS 14654.
+
+average episode rewards is 392.9645700636943
+unreached heading 0.035 | extreme state 0.010 | overload 0.000 | low altitude 0.000 | timeout 0.955 | episode length (s) 198.551 | targets reached 6.946 | return 391.902 | episodes 628.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 99/166 episodes, total num timesteps 60000000/100000000, FPS 14665.
+
+average episode rewards is 409.6455511083744
+unreached heading 0.023 | extreme state 0.021 | overload 0.000 | low altitude 0.000 | timeout 0.956 | episode length (s) 198.429 | targets reached 6.952 | return 398.623 | episodes 609.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 100/166 episodes, total num timesteps 60600000/100000000, FPS 14677.
+
+average episode rewards is 406.0782776872964
+unreached heading 0.031 | extreme state 0.015 | overload 0.000 | low altitude 0.000 | timeout 0.954 | episode length (s) 198.497 | targets reached 6.948 | return 396.048 | episodes 614.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 101/166 episodes, total num timesteps 61200000/100000000, FPS 14685.
+
+average episode rewards is 423.82986399501664
+unreached heading 0.023 | extreme state 0.022 | overload 0.000 | low altitude 0.000 | timeout 0.955 | episode length (s) 198.013 | targets reached 6.939 | return 398.649 | episodes 602.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 102/166 episodes, total num timesteps 61800000/100000000, FPS 14696.
+
+average episode rewards is 428.3325327280405
+unreached heading 0.042 | extreme state 0.025 | overload 0.000 | low altitude 0.000 | timeout 0.932 | episode length (s) 197.118 | targets reached 6.904 | return 409.053 | episodes 592.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 103/166 episodes, total num timesteps 62400000/100000000, FPS 14703.
+
+average episode rewards is 426.32700520833333
+unreached heading 0.018 | extreme state 0.020 | overload 0.000 | low altitude 0.000 | timeout 0.962 | episode length (s) 198.536 | targets reached 6.957 | return 415.454 | episodes 600.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 104/166 episodes, total num timesteps 63000000/100000000, FPS 14714.
+
+average episode rewards is 425.39434149916246
+unreached heading 0.023 | extreme state 0.012 | overload 0.000 | low altitude 0.000 | timeout 0.965 | episode length (s) 198.919 | targets reached 6.963 | return 419.771 | episodes 597.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 105/166 episodes, total num timesteps 63600000/100000000, FPS 14724.
+
+average episode rewards is 426.68118183724835
+unreached heading 0.022 | extreme state 0.018 | overload 0.000 | low altitude 0.000 | timeout 0.960 | episode length (s) 198.538 | targets reached 6.955 | return 419.770 | episodes 596.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 106/166 episodes, total num timesteps 64200000/100000000, FPS 14735.
+
+average episode rewards is 405.39254080414014
+unreached heading 0.033 | extreme state 0.029 | overload 0.000 | low altitude 0.000 | timeout 0.938 | episode length (s) 197.754 | targets reached 6.930 | return 418.266 | episodes 628.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 107/166 episodes, total num timesteps 64800000/100000000, FPS 14746.
+
+average episode rewards is 432.9525462962963
+unreached heading 0.029 | extreme state 0.020 | overload 0.000 | low altitude 0.000 | timeout 0.951 | episode length (s) 198.056 | targets reached 6.938 | return 418.393 | episodes 594.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 108/166 episodes, total num timesteps 65400000/100000000, FPS 14756.
+
+average episode rewards is 419.65887113192184
+unreached heading 0.031 | extreme state 0.015 | overload 0.000 | low altitude 0.000 | timeout 0.954 | episode length (s) 198.296 | targets reached 6.941 | return 418.422 | episodes 614.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 109/166 episodes, total num timesteps 66000000/100000000, FPS 14764.
+
+average episode rewards is 429.66664049413737
+unreached heading 0.023 | extreme state 0.020 | overload 0.000 | low altitude 0.000 | timeout 0.956 | episode length (s) 198.324 | targets reached 6.948 | return 420.115 | episodes 597.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 110/166 episodes, total num timesteps 66600000/100000000, FPS 14773.
+
+average episode rewards is 435.3991357504216
+unreached heading 0.015 | extreme state 0.017 | overload 0.000 | low altitude 0.000 | timeout 0.968 | episode length (s) 198.664 | targets reached 6.960 | return 420.119 | episodes 593.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 111/166 episodes, total num timesteps 67200000/100000000, FPS 14782.
+
+average episode rewards is 413.46420317524115
+unreached heading 0.021 | extreme state 0.035 | overload 0.000 | low altitude 0.000 | timeout 0.944 | episode length (s) 197.756 | targets reached 6.937 | return 420.349 | episodes 622.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 112/166 episodes, total num timesteps 67800000/100000000, FPS 14788.
+
+average episode rewards is 427.822217039801
+unreached heading 0.028 | extreme state 0.030 | overload 0.000 | low altitude 0.000 | timeout 0.942 | episode length (s) 197.497 | targets reached 6.924 | return 431.135 | episodes 603.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 113/166 episodes, total num timesteps 68400000/100000000, FPS 14795.
+
+average episode rewards is 414.742585589172
+unreached heading 0.029 | extreme state 0.022 | overload 0.000 | low altitude 0.000 | timeout 0.949 | episode length (s) 197.780 | targets reached 6.930 | return 426.310 | episodes 628.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 114/166 episodes, total num timesteps 69000000/100000000, FPS 14801.
+
+average episode rewards is 416.807875
+unreached heading 0.040 | extreme state 0.022 | overload 0.000 | low altitude 0.000 | timeout 0.938 | episode length (s) 197.935 | targets reached 6.931 | return 424.649 | episodes 625.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 115/166 episodes, total num timesteps 69600000/100000000, FPS 14808.
+
+average episode rewards is 455.90947333916085
+unreached heading 0.023 | extreme state 0.016 | overload 0.000 | low altitude 0.000 | timeout 0.962 | episode length (s) 198.423 | targets reached 6.949 | return 432.162 | episodes 572.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 116/166 episodes, total num timesteps 70200000/100000000, FPS 14814.
+
+average episode rewards is 422.86188209076175
+unreached heading 0.026 | extreme state 0.034 | overload 0.000 | low altitude 0.000 | timeout 0.940 | episode length (s) 197.235 | targets reached 6.919 | return 427.160 | episodes 617.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 117/166 episodes, total num timesteps 70800000/100000000, FPS 14820.
+
+average episode rewards is 442.4817484991424
+unreached heading 0.029 | extreme state 0.027 | overload 0.000 | low altitude 0.000 | timeout 0.943 | episode length (s) 197.523 | targets reached 6.923 | return 421.840 | episodes 583.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 118/166 episodes, total num timesteps 71400000/100000000, FPS 14826.
+
+average episode rewards is 420.52664262820514
+unreached heading 0.022 | extreme state 0.026 | overload 0.000 | low altitude 0.000 | timeout 0.952 | episode length (s) 197.986 | targets reached 6.941 | return 425.914 | episodes 624.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 119/166 episodes, total num timesteps 72000000/100000000, FPS 14831.
+
+average episode rewards is 417.49375990491285
+unreached heading 0.029 | extreme state 0.035 | overload 0.000 | low altitude 0.000 | timeout 0.937 | episode length (s) 197.606 | targets reached 6.930 | return 430.909 | episodes 631.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 120/166 episodes, total num timesteps 72600000/100000000, FPS 14838.
+
+average episode rewards is 433.4360359450727
+unreached heading 0.034 | extreme state 0.036 | overload 0.000 | low altitude 0.000 | timeout 0.931 | episode length (s) 196.984 | targets reached 6.910 | return 427.881 | episodes 619.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 121/166 episodes, total num timesteps 73200000/100000000, FPS 14846.
+
+average episode rewards is 448.9355729166667
+unreached heading 0.032 | extreme state 0.025 | overload 0.000 | low altitude 0.000 | timeout 0.943 | episode length (s) 197.581 | targets reached 6.923 | return 434.745 | episodes 600.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 122/166 episodes, total num timesteps 73800000/100000000, FPS 14855.
+
+average episode rewards is 452.580547274276
+unreached heading 0.029 | extreme state 0.036 | overload 0.000 | low altitude 0.000 | timeout 0.935 | episode length (s) 197.777 | targets reached 6.937 | return 437.727 | episodes 587.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 123/166 episodes, total num timesteps 74400000/100000000, FPS 14864.
+
+average episode rewards is 440.28166459369817
+unreached heading 0.030 | extreme state 0.033 | overload 0.000 | low altitude 0.000 | timeout 0.937 | episode length (s) 196.841 | targets reached 6.904 | return 430.015 | episodes 603.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 124/166 episodes, total num timesteps 75000000/100000000, FPS 14872.
+
+average episode rewards is 441.8788286423841
+unreached heading 0.022 | extreme state 0.036 | overload 0.000 | low altitude 0.000 | timeout 0.942 | episode length (s) 197.383 | targets reached 6.925 | return 436.815 | episodes 604.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 125/166 episodes, total num timesteps 75600000/100000000, FPS 14881.
+
+average episode rewards is 434.87856404958677
+unreached heading 0.028 | extreme state 0.043 | overload 0.000 | low altitude 0.000 | timeout 0.929 | episode length (s) 197.046 | targets reached 6.917 | return 439.306 | episodes 605.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 126/166 episodes, total num timesteps 76200000/100000000, FPS 14889.
+
+average episode rewards is 417.41018081761007
+unreached heading 0.047 | extreme state 0.019 | overload 0.000 | low altitude 0.000 | timeout 0.934 | episode length (s) 197.881 | targets reached 6.925 | return 435.029 | episodes 636.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 127/166 episodes, total num timesteps 76800000/100000000, FPS 14898.
+
+average episode rewards is 438.7514349489796
+unreached heading 0.034 | extreme state 0.031 | overload 0.000 | low altitude 0.000 | timeout 0.935 | episode length (s) 197.073 | targets reached 6.908 | return 436.849 | episodes 588.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 128/166 episodes, total num timesteps 77400000/100000000, FPS 14906.
+
+average episode rewards is 426.57548157453937
+unreached heading 0.022 | extreme state 0.032 | overload 0.000 | low altitude 0.000 | timeout 0.946 | episode length (s) 197.835 | targets reached 6.938 | return 437.799 | episodes 597.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 129/166 episodes, total num timesteps 78000000/100000000, FPS 14912.
+
+average episode rewards is 434.8129981124161
+unreached heading 0.037 | extreme state 0.022 | overload 0.000 | low altitude 0.000 | timeout 0.941 | episode length (s) 197.669 | targets reached 6.923 | return 434.393 | episodes 596.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 130/166 episodes, total num timesteps 78600000/100000000, FPS 14915.
+
+average episode rewards is 427.7656504893964
+unreached heading 0.020 | extreme state 0.042 | overload 0.000 | low altitude 0.000 | timeout 0.938 | episode length (s) 197.926 | targets reached 6.948 | return 429.185 | episodes 613.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 131/166 episodes, total num timesteps 79200000/100000000, FPS 14917.
+
+average episode rewards is 418.56336382113824
+unreached heading 0.021 | extreme state 0.036 | overload 0.000 | low altitude 0.000 | timeout 0.943 | episode length (s) 197.356 | targets reached 6.924 | return 434.998 | episodes 615.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 132/166 episodes, total num timesteps 79800000/100000000, FPS 14920.
+
+average episode rewards is 419.1900622990354
+unreached heading 0.024 | extreme state 0.031 | overload 0.000 | low altitude 0.000 | timeout 0.945 | episode length (s) 197.548 | targets reached 6.928 | return 426.401 | episodes 622.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 133/166 episodes, total num timesteps 80400000/100000000, FPS 14923.
+
+average episode rewards is 427.66092242765274
+unreached heading 0.027 | extreme state 0.031 | overload 0.000 | low altitude 0.000 | timeout 0.942 | episode length (s) 197.553 | targets reached 6.926 | return 423.729 | episodes 622.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 134/166 episodes, total num timesteps 81000000/100000000, FPS 14927.
+
+average episode rewards is 428.9865564123377
+unreached heading 0.023 | extreme state 0.039 | overload 0.000 | low altitude 0.000 | timeout 0.938 | episode length (s) 197.379 | targets reached 6.927 | return 430.638 | episodes 616.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 135/166 episodes, total num timesteps 81600000/100000000, FPS 14933.
+
+average episode rewards is 472.5718914762742
+unreached heading 0.030 | extreme state 0.037 | overload 0.000 | low altitude 0.000 | timeout 0.933 | episode length (s) 197.592 | targets reached 6.931 | return 428.734 | episodes 569.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 136/166 episodes, total num timesteps 82200000/100000000, FPS 14939.
+
+average episode rewards is 433.097868616145
+unreached heading 0.028 | extreme state 0.036 | overload 0.000 | low altitude 0.000 | timeout 0.936 | episode length (s) 197.370 | targets reached 6.924 | return 436.847 | episodes 607.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 137/166 episodes, total num timesteps 82800000/100000000, FPS 14945.
+
+average episode rewards is 446.8286783305228
+unreached heading 0.029 | extreme state 0.019 | overload 0.000 | low altitude 0.000 | timeout 0.953 | episode length (s) 198.208 | targets reached 6.941 | return 427.244 | episodes 593.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 138/166 episodes, total num timesteps 83400000/100000000, FPS 14949.
+
+average episode rewards is 421.81229740680715
+unreached heading 0.016 | extreme state 0.024 | overload 0.000 | low altitude 0.000 | timeout 0.959 | episode length (s) 198.339 | targets reached 6.953 | return 430.841 | episodes 617.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 139/166 episodes, total num timesteps 84000000/100000000, FPS 14956.
+
+average episode rewards is 393.9309428627145
+unreached heading 0.020 | extreme state 0.020 | overload 0.000 | low altitude 0.000 | timeout 0.959 | episode length (s) 198.226 | targets reached 6.945 | return 437.173 | episodes 641.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 140/166 episodes, total num timesteps 84600000/100000000, FPS 14960.
+
+average episode rewards is 418.704181763285
+unreached heading 0.026 | extreme state 0.035 | overload 0.000 | low altitude 0.000 | timeout 0.939 | episode length (s) 197.855 | targets reached 6.940 | return 432.120 | episodes 621.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 141/166 episodes, total num timesteps 85200000/100000000, FPS 14965.
+
+average episode rewards is 442.607915959253
+unreached heading 0.034 | extreme state 0.022 | overload 0.000 | low altitude 0.000 | timeout 0.944 | episode length (s) 198.073 | targets reached 6.937 | return 436.684 | episodes 589.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 142/166 episodes, total num timesteps 85800000/100000000, FPS 14971.
+
+average episode rewards is 461.7730177642981
+unreached heading 0.012 | extreme state 0.026 | overload 0.000 | low altitude 0.000 | timeout 0.962 | episode length (s) 198.270 | targets reached 6.953 | return 430.485 | episodes 577.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 143/166 episodes, total num timesteps 86400000/100000000, FPS 14975.
+
+average episode rewards is 437.34123975409835
+unreached heading 0.031 | extreme state 0.031 | overload 0.000 | low altitude 0.000 | timeout 0.938 | episode length (s) 197.510 | targets reached 6.925 | return 428.463 | episodes 610.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 144/166 episodes, total num timesteps 87000000/100000000, FPS 14982.
+
+average episode rewards is 445.6148075331126
+unreached heading 0.035 | extreme state 0.030 | overload 0.000 | low altitude 0.000 | timeout 0.935 | episode length (s) 197.638 | targets reached 6.927 | return 426.451 | episodes 604.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 145/166 episodes, total num timesteps 87600000/100000000, FPS 14986.
+
+average episode rewards is 456.72033361486484
+unreached heading 0.032 | extreme state 0.020 | overload 0.000 | low altitude 0.000 | timeout 0.948 | episode length (s) 198.034 | targets reached 6.936 | return 435.236 | episodes 592.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 146/166 episodes, total num timesteps 88200000/100000000, FPS 14991.
+
+average episode rewards is 406.453789893617
+unreached heading 0.032 | extreme state 0.021 | overload 0.000 | low altitude 0.000 | timeout 0.947 | episode length (s) 198.020 | targets reached 6.936 | return 436.341 | episodes 658.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 147/166 episodes, total num timesteps 88800000/100000000, FPS 14994.
+
+average episode rewards is 451.4392035775128
+unreached heading 0.031 | extreme state 0.036 | overload 0.000 | low altitude 0.000 | timeout 0.934 | episode length (s) 197.453 | targets reached 6.925 | return 442.663 | episodes 587.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 148/166 episodes, total num timesteps 89400000/100000000, FPS 15001.
+
+average episode rewards is 438.58418203259004
+unreached heading 0.027 | extreme state 0.024 | overload 0.000 | low altitude 0.000 | timeout 0.949 | episode length (s) 198.027 | targets reached 6.938 | return 448.130 | episodes 583.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 149/166 episodes, total num timesteps 90000000/100000000, FPS 15009.
+
+average episode rewards is 423.14825274493245
+unreached heading 0.020 | extreme state 0.025 | overload 0.000 | low altitude 0.000 | timeout 0.954 | episode length (s) 198.128 | targets reached 6.946 | return 437.071 | episodes 592.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 150/166 episodes, total num timesteps 90600000/100000000, FPS 15015.
+
+average episode rewards is 394.7063411669368
+unreached heading 0.034 | extreme state 0.032 | overload 0.000 | low altitude 0.000 | timeout 0.934 | episode length (s) 197.440 | targets reached 6.922 | return 427.727 | episodes 617.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 151/166 episodes, total num timesteps 91200000/100000000, FPS 15022.
+
+average episode rewards is 414.23569214876034
+unreached heading 0.025 | extreme state 0.018 | overload 0.000 | low altitude 0.000 | timeout 0.957 | episode length (s) 198.650 | targets reached 6.957 | return 439.239 | episodes 605.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 152/166 episodes, total num timesteps 91800000/100000000, FPS 15028.
+
+average episode rewards is 406.9359936683006
+unreached heading 0.046 | extreme state 0.020 | overload 0.000 | low altitude 0.000 | timeout 0.935 | episode length (s) 198.009 | targets reached 6.930 | return 422.549 | episodes 612.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 153/166 episodes, total num timesteps 92400000/100000000, FPS 15033.
+
+average episode rewards is 373.19881636291603
+unreached heading 0.029 | extreme state 0.021 | overload 0.000 | low altitude 0.000 | timeout 0.951 | episode length (s) 198.185 | targets reached 6.941 | return 416.907 | episodes 631.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 154/166 episodes, total num timesteps 93000000/100000000, FPS 15040.
+
+average episode rewards is 367.58114259410803
+unreached heading 0.033 | extreme state 0.016 | overload 0.000 | low altitude 0.000 | timeout 0.951 | episode length (s) 198.193 | targets reached 6.938 | return 414.530 | episodes 611.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 155/166 episodes, total num timesteps 93600000/100000000, FPS 15047.
+
+average episode rewards is 415.8888392857143
+unreached heading 0.034 | extreme state 0.023 | overload 0.000 | low altitude 0.000 | timeout 0.943 | episode length (s) 197.438 | targets reached 6.916 | return 398.491 | episodes 560.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 156/166 episodes, total num timesteps 94200000/100000000, FPS 15052.
+
+average episode rewards is 393.4684244791667
+unreached heading 0.021 | extreme state 0.029 | overload 0.000 | low altitude 0.000 | timeout 0.950 | episode length (s) 198.192 | targets reached 6.950 | return 397.593 | episodes 624.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 157/166 episodes, total num timesteps 94800000/100000000, FPS 15059.
+
+average episode rewards is 410.0472579656863
+unreached heading 0.031 | extreme state 0.028 | overload 0.000 | low altitude 0.000 | timeout 0.941 | episode length (s) 197.842 | targets reached 6.933 | return 393.866 | episodes 612.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 158/166 episodes, total num timesteps 95400000/100000000, FPS 15065.
+
+average episode rewards is 419.12921951718494
+unreached heading 0.033 | extreme state 0.044 | overload 0.000 | low altitude 0.000 | timeout 0.923 | episode length (s) 196.651 | targets reached 6.902 | return 391.017 | episodes 611.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 159/166 episodes, total num timesteps 96000000/100000000, FPS 15071.
+
+average episode rewards is 410.32690585191085
+unreached heading 0.049 | extreme state 0.010 | overload 0.000 | low altitude 0.000 | timeout 0.941 | episode length (s) 198.360 | targets reached 6.935 | return 390.008 | episodes 628.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 160/166 episodes, total num timesteps 96600000/100000000, FPS 15077.
+
+average episode rewards is 438.0092933006536
+unreached heading 0.021 | extreme state 0.021 | overload 0.000 | low altitude 0.000 | timeout 0.958 | episode length (s) 198.630 | targets reached 6.959 | return 407.633 | episodes 612.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 161/166 episodes, total num timesteps 97200000/100000000, FPS 15082.
+
+average episode rewards is 461.91142278156997
+unreached heading 0.031 | extreme state 0.015 | overload 0.000 | low altitude 0.000 | timeout 0.954 | episode length (s) 198.594 | targets reached 6.952 | return 416.841 | episodes 586.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 162/166 episodes, total num timesteps 97800000/100000000, FPS 15089.
+
+average episode rewards is 463.31228559176674
+unreached heading 0.031 | extreme state 0.038 | overload 0.000 | low altitude 0.000 | timeout 0.931 | episode length (s) 197.887 | targets reached 6.942 | return 421.101 | episodes 583.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 163/166 episodes, total num timesteps 98400000/100000000, FPS 15095.
+
+average episode rewards is 449.19353341584156
+unreached heading 0.023 | extreme state 0.015 | overload 0.000 | low altitude 0.000 | timeout 0.962 | episode length (s) 198.746 | targets reached 6.959 | return 434.564 | episodes 606.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 164/166 episodes, total num timesteps 99000000/100000000, FPS 15101.
+
+average episode rewards is 442.83008768352363
+unreached heading 0.018 | extreme state 0.023 | overload 0.000 | low altitude 0.000 | timeout 0.959 | episode length (s) 198.417 | targets reached 6.954 | return 441.149 | episodes 613.000
+
+ Scenario lag_heading Algo ppo Exp lag_heading updates 165/166 episodes, total num timesteps 99600000/100000000, FPS 15108.
+
+average episode rewards is 450.2838326446281
+unreached heading 0.025 | extreme state 0.020 | overload 0.000 | low altitude 0.000 | timeout 0.955 | episode length (s) 198.122 | targets reached 6.940 | return 437.043 | episodes 605.000

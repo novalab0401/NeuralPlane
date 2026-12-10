@@ -1,0 +1,13 @@
+target                           dt      precision          LAG end         ours end   max pos diff (m)
+head-on, level                 0.20    float64 cpu    HIT @  13.0 s    HIT @  13.0 s          0.000e+00
+head-on, level                 0.20    float32 gpu    HIT @  13.0 s    HIT @  13.0 s          1.572e-03
+head-on, level                 0.02    float64 cpu    HIT @  12.5 s    HIT @  12.5 s          8.882e-16
+head-on, level                 0.02    float32 gpu    HIT @  12.5 s    HIT @  12.5 s          5.692e-03
+crossing, 6 g turn             0.20    float64 cpu    HIT @  14.2 s    HIT @  14.2 s          2.274e-13
+crossing, 6 g turn             0.20    float32 gpu    HIT @  14.2 s    HIT @  14.2 s          2.651e-03
+crossing, 6 g turn             0.02    float64 cpu    HIT @  13.6 s    HIT @  13.6 s          1.137e-13
+crossing, 6 g turn             0.02    float32 gpu    HIT @  13.6 s    HIT @  13.6 s          4.500e-03
+tail chase, out of reach       0.20    float64 cpu   MISS @  59.8 s   MISS @  59.8 s          7.105e-15
+tail chase, out of reach       0.20    float32 gpu   MISS @  59.8 s   MISS @  59.8 s          7.100e-03
+tail chase, out of reach       0.02    float64 cpu   MISS @  60.0 s   MISS @  60.0 s          5.841e-11
+tail chase, out of reach       0.02    float32 gpu   MISS @  60.0 s   MISS @  60.0 s          7.186e-02

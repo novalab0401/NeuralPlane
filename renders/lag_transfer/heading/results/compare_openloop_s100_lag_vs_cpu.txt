@@ -1,0 +1,41 @@
+results/openloop_lag_s100.npz vs results/openloop_np_cpu_s100.npz: 32 envs x 1500 decisions
+episode ends at the same decisions: 32 of 32 envs; episodes ended (LAG): [10, 9, 9, 7, 9, 10, 10, 8, 9, 8, 9, 9, 9, 10, 11, 9, 8, 9, 10, 9, 9, 11, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10], (NeuralPlane): [10, 9, 9, 7, 9, 10, 10, 8, 9, 8, 9, 9, 9, 10, 11, 9, 8, 9, 10, 9, 9, 11, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10]
+same actions: True
+decision | max |obs diff| | max |reward diff| | position ft (max) | angle deg (max) | target heading deg | sim time s
+      0 |    2.271e-12 |    0.000e+00 |    8.781e-09 |  2.544e-14 |  0.000e+00 |  0.00e+00
+      1 |    2.271e-12 |    1.286e-08 |    7.554e-09 |  3.248e-13 |  1.137e-13 |  0.00e+00
+      2 |    2.271e-12 |    5.285e-09 |    8.781e-09 |  4.675e-13 |  1.137e-13 |  0.00e+00
+      5 |    3.406e-12 |    3.457e-09 |    1.296e-08 |  9.764e-13 |  1.137e-13 |  0.00e+00
+     10 |    3.406e-12 |    6.797e-09 |    1.118e-08 |  2.023e-12 |  1.137e-13 |  0.00e+00
+     50 |    2.271e-12 |    8.801e-11 |    8.781e-09 |  1.600e-11 |  1.137e-13 |  0.00e+00
+    100 |    3.406e-12 |    5.377e-08 |    1.118e-08 |  1.137e-11 |  1.137e-13 |  0.00e+00
+    150 |    2.271e-12 |    5.545e-08 |    8.787e-09 |  5.964e-11 |  1.137e-13 |  0.00e+00
+    300 |    1.120e-11 |    5.364e-08 |    1.118e-08 |  5.376e-10 |  5.684e-14 |  0.00e+00
+    500 |    3.406e-12 |    2.472e-14 |    1.118e-08 |  1.944e-11 |  5.684e-14 |  0.00e+00
+    750 |    3.406e-12 |    4.137e-08 |     1.21e-08 |  9.631e-12 |  5.684e-14 |  0.00e+00
+   1000 |    3.407e-12 |    2.393e-08 |     1.21e-08 |  3.925e-11 |  5.684e-14 |  0.00e+00
+   1250 |    4.542e-12 |    5.254e-08 |    1.561e-08 |  1.447e-11 |  5.684e-14 |  0.00e+00
+   1500 |    3.406e-12 |    2.575e-08 |     1.21e-08 |  3.277e-11 |  0.000e+00 |  0.00e+00
+largest over all decisions: obs 1.279e-03, reward 1.010e-05, position 0.6516 ft, angle 7.328e-02 deg
+per observation entry, largest |diff|: 0:2.7e-05 1:1.3e-03 2:9.5e-05 3:5.3e-06 4:1.4e-04 5:7.2e-04 6:2.3e-04 7:1.6e-04 8:9.5e-05 9:1.3e-04 10:5.8e-04 11:8.1e-05
+  state lat_rad          max diff 2.510e-09
+  state lon_rad          max diff 6.128e-08
+  state h_ft             max diff 8.770e-02
+  state phi              max diff 7.294e-04
+  state theta            max diff 2.816e-04
+  state psi              max diff 1.279e-03
+  state u_fps            max diff 1.063e-01
+  state v_fps            max diff 1.470e-01
+  state w_fps            max diff 6.454e-01
+  state p                max diff 8.550e-03
+  state q                max diff 3.512e-03
+  state r                max diff 2.609e-03
+  state target_heading   max diff 1.137e-13
+  state target_alt_ft    max diff 3.638e-12
+  state target_u_mps     max diff 5.684e-14
+  state sim_time         max diff 0.000e+00
+  state elevator_pos_rad max diff 4.493e-04
+  state aileron_pos_rad  max diff 6.914e-04
+  state rudder_pos_rad   max diff 6.386e-03
+  state thrust_lbs       max diff 9.393e-01
+  state nz               max diff 5.087e-02

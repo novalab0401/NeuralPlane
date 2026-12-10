@@ -1,0 +1,13 @@
+bvr_dodge_cont, pilot bvr_dodge_cont/49, 40 fights, seed 3; NeuralPlane vs LAG; NeuralPlane overrides: {'aircraft_model': 'lag_f16'}
+same outcome (who won / draw): 100%
+launches: NeuralPlane 68, LAG 68; fired in both 68 of 68; launch-time difference median 0.0 s, 90th pct 1.0 s
+missiles fired in both with the same result (hit / miss): 100%
+aircraft position difference (km), median over aircraft still flying in both, at 30 s 0.00, 60 s 0.00, 90 s 0.02, 120 s 0.06, 180 s 0.35
+  90th percentile / largest over aircraft: 30 s 0.01 / 0.15, 60 s 0.57 / 2.27, 90 s 1.05 / 2.72, 120 s 0.72 / 2.61, 180 s 2.68 / 4.91
+
+     outcome  NeuralPlane    LAG
+    red wins            0      0
+   blue wins            1      1
+   both lost            0      0
+        draw           39     39
+   not ended            0      0

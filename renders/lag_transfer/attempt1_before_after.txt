@@ -1,0 +1,13 @@
+compare_flight 'hard' script, 120 s, same F16FlightControl on both aircraft
+   case              start | position gap at end  largest | alt diff at end | mean |speed diff|
+ before  600 ft/s  15000 ft |         0.551167 km  0.875772 km |        -1409 ft |           40 ft/s
+ before  700 ft/s  25000 ft |         0.420014 km  0.446939 km |         +299 ft |           19 ft/s
+ before  800 ft/s  32000 ft |         8.653021 km  8.653021 km |        +4929 ft |           79 ft/s
+  after  600 ft/s  15000 ft |         0.248737 km  0.328861 km |         +391 ft |            4 ft/s
+  after  700 ft/s  25000 ft |         0.376545 km  0.630871 km |         +322 ft |           14 ft/s
+  after  800 ft/s  32000 ft |         7.887632 km  7.887632 km |         +887 ft |           40 ft/s
+   port  600 ft/s  15000 ft |         0.000598 km  0.000618 km |           -0 ft |            0 ft/s
+   port  700 ft/s  25000 ft |         0.006893 km  0.006903 km |           -1 ft |            0 ft/s
+   port  800 ft/s  32000 ft |         0.013689 km  0.013689 km |           -1 ft |            0 ft/s
+before = {'engine_model': 'nlplant', 'aero_correction': None, 'lef_schedule': None}; after = the bvr_selfplay config (engine f100, aero_gear_up.json, lef lag); port = lag_f16 on the CPU
+800 ft/s start, before and after: the 180 deg reversal at 80 s is flown to the left by LAG and to the right by NeuralPlane (headings 17 deg apart when it is commanded), so the gap after 80 s is that choice, not the model.

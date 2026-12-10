@@ -5,6 +5,7 @@ from torchdiffeq import odeint_adjoint as odeint
 sys.path.append(os.path.dirname(os.path.realpath(__file__)))
 from model_base import BaseModel
 from F16.F16_dynamics import F16Dynamics
+from F16.F100_engine import F100Engine
 
 
 class F16Model(BaseModel):
@@ -35,6 +36,37 @@ class F16Model(BaseModel):
         self.u_rate = torch.tensor([10000.0, 60.0, 80.0, 120.0], device=self.device)  # per second
 
         self.dynamics = F16Dynamics(device)
+
+        # optional: fly like LAG's JSBSim F-16 (renders/lag_transfer). Off unless the config asks for it.
+        # engine_model: f100 = thrust from LAG's F100-PW-229 tables (idle to afterburner, lapse with altitude and
+        #   Mach, spool), with the thrust command read as a throttle fraction; otherwise thrust is commanded directly.
+        # aero_correction: a json of force-coefficient corrections fitted against JSBSim (envs/models/F16/lag_match/).
+        self.engine = None
+        # lef_schedule: lag = move the leading-edge flap the way LAG's JSBSim F-16 does (f16.xml, gear up): 25 deg above
+        # 15 deg AoA, 15 deg above 5 deg AoA, -2 (held at 0 here, the aero data's limit) above Mach 0.9, else 0, at the
+        # flap actuator's 16.7 deg/s. Otherwise the flap stays at 0 as before.
+        self.lef_schedule = getattr(self.config, 'lef_schedule', None)
+        self.lef = torch.zeros(n, device=self.device)
+        if getattr(self.config, 'engine_model', 'nlplant') == 'f100':
+            self.engine = F100Engine(n, device, throttle_max=getattr(self.config, 'throttle_max', 0.9))
+        correction = getattr(self.config, 'aero_correction', None)
+        if correction:
+            import json
+            path = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), correction)
+            with open(path) as f:
+                table = json.load(f)
+            self.dynamics.aero_delta = {k: torch.tensor(table[k], dtype=torch.float32, device=self.device)
+                                        for k in ('alpha', 'mach', 'dCx', 'dCz')}
+
+    def set_state(self, rows, s, u):
+        """Start the masked aircraft from states s (k, 12) and controls u (k, 5); the engine starts at idle."""
+        self.s[rows], self.u[rows] = s, u
+        self.lef[rows] = 0.0
+        if self.engine is not None:
+            self.engine.reset(rows)
+            mach = self.dynamics.atmos(s[:, 2], s[:, 6])[0]
+            self.u[rows, 0] = self.engine.limits(mach, s[:, 2])[0]
+        self.recent_s[rows], self.recent_u[rows] = self.s[rows], self.u[rows]
 
     def reset(self, env):
         done = env.is_done.bool()
@@ -69,6 +101,21 @@ class F16Model(BaseModel):
             self.u = torch.hstack((self.u, ail))
             self.u = torch.hstack((self.u, rud))
             self.u = torch.hstack((self.u, lef))
+        if self.engine is not None:
+            mach = self.dynamics.atmos(self.s[:, 2], self.s[:, 6])[0]
+            thrust = self.engine.step((action[:, 0] + 1) / 2, mach, self.s[:, 2], self.dt)
+            self.u = torch.cat((thrust[:, None], self.u[:, 1:]), dim=1)
+            # LAG's weight (20,630 lb at start, the model's own is 636.94 slug = 20,493 lb), lighter as the fuel burns
+            self.dynamics.mass_scale = self.engine.mass_ratio * (20630.0 / (636.94 * 32.174))
+        if self.lef_schedule == 'lag':
+            alpha = self.s[:, 7] * 180 / torch.pi
+            mach = self.dynamics.atmos(self.s[:, 2], self.s[:, 6])[0]
+            target = torch.where(alpha > 15.0, torch.full_like(alpha, 25.0),
+                                 torch.where(alpha > 5.0, torch.full_like(alpha, 15.0), torch.zeros_like(alpha)))
+            target = torch.where((alpha <= 5.0) & (mach > 0.9), torch.zeros_like(alpha), target)
+            step = 16.66 * self.dt
+            self.lef = self.lef + (target - self.lef).clamp(-step, step)
+            self.u = torch.cat((self.u[:, :4], self.lef[:, None]), dim=1)
         self.recent_s = self.s
         self.s = odeint(self.dynamics,
                         torch.hstack((self.s, self.u)),

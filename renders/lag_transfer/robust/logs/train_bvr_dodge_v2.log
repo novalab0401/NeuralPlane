@@ -1,0 +1,21 @@
+env is BVR, scenario is bvr_dodge_v2, model is F16, algo is ppo, exp is bvr_dodge_v2, seed is 0
+choose to use gpu...
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+
+ Scenario bvr_dodge_v2 Algo ppo Exp bvr_dodge_v2 updates 0/50 episodes, total num timesteps 600000/30000000, FPS 1961.
+
+average episode rewards is -220.59697211155378
+one side lost 0.922 | both lost 0.000 | draw, time ran out 0.000 | draw, missiles spent 0.078 | shot down 0.461 | flew out of limits 0.000 | fight length (s) 68.429 | launches per aircraft 1.000 | hits per launch 0.461 | launch range (km) 30.910 | over 9 g 0.000 | fights 6275.000
+
+ Scenario bvr_dodge_v2 Algo ppo Exp bvr_dodge_v2 updates 1/50 episodes, total num timesteps 1200000/30000000, FPS 2183.
+
+average episode rewards is -206.16130374018368
+one side lost 0.898 | both lost 0.000 | draw, time ran out 0.000 | draw, missiles spent 0.101 | shot down 0.449 | flew out of limits 0.000 | fight length (s) 77.420 | launches per aircraft 1.000 | hits per launch 0.449 | launch range (km) 30.750 | over 9 g 0.000 | fights 7513.000
+
+ Scenario bvr_dodge_v2 Algo ppo Exp bvr_dodge_v2 updates 2/50 episodes, total num timesteps 1800000/30000000, FPS 2333.
+
+average episode rewards is -196.57707318819823
+one side lost 0.856 | both lost 0.000 | draw, time ran out 0.001 | draw, missiles spent 0.143 | shot down 0.428 | flew out of limits 0.000 | fight length (s) 82.815 | launches per aircraft 1.000 | hits per launch 0.428 | launch range (km) 30.722 | over 9 g 0.000 | fights 6982.000
+Terminated
+exit 143

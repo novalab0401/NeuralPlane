@@ -17,6 +17,11 @@ class F16Dynamics(nn.Module):
         self.xcg = 0.30          # center of gravity, fraction of mean chord (reference xcgr = 0.35)
         self.mass_scale = 1.0    # scales mass and all moments of inertia together
         self.aero_scale = None
+        # optional additive corrections to the body-axis force coefficients, tables over angle of attack (deg) and Mach:
+        # dict(alpha=(A,), mach=(M,), dCx=(A, M), dCz=(A, M)) tensors. Used to make this F-16 fly like LAG's JSBSim F-16.
+        self.aero_delta = None
+        self.capture = False     # keep the last call's coefficients in self.last, for fitting the corrections
+        self.last = None
 
     def compute_extended_state(self, x):
         return self.nlplant(x)
@@ -40,6 +45,18 @@ class F16Dynamics(nn.Module):
 
         return (mach, qbar, ps)
     
+    @staticmethod
+    def _delta(d, alpha_deg, mach):
+        """Bilinear interpolation of the correction tables, held at the edges."""
+        def axis(grid, v):
+            v = v.clamp(grid[0], grid[-1])
+            i = (torch.searchsorted(grid, v.contiguous(), right=True) - 1).clamp(0, len(grid) - 2)
+            return i, (v - grid[i]) / (grid[i + 1] - grid[i])
+        i, a = axis(d['alpha'], alpha_deg)
+        j, b = axis(d['mach'], mach)
+        w = lambda T: (1 - a) * (1 - b) * T[i, j] + a * (1 - b) * T[i + 1, j] + (1 - a) * b * T[i, j + 1] + a * b * T[i + 1, j + 1]
+        return w(d['dCx']), w(d['dCz'])
+
     def nlplant(self, x):
         """
         model state(dim 12):
@@ -225,6 +242,12 @@ class F16Dynamics(nn.Module):
             k = self.aero_scale
             Cx_tot, Cy_tot, Cz_tot = Cx_tot * k[:, 0], Cy_tot * k[:, 1], Cz_tot * k[:, 2]
             Cl_tot, Cm_tot, Cn_tot = Cl_tot * k[:, 3], Cm_tot * k[:, 4], Cn_tot * k[:, 5]
+        if self.aero_delta is not None:
+            d = self.aero_delta
+            dCx, dCz = self._delta(d, x[:, 7] * 180 / torch.pi, mach)
+            Cx_tot, Cz_tot = Cx_tot + dCx, Cz_tot + dCz
+        if self.capture:
+            self.last = dict(Cx=Cx_tot.detach(), Cz=Cz_tot.detach(), alpha=x[:, 7].detach() * 180 / torch.pi, mach=mach.detach(), qbar=qbar.detach())
         Udot = R * V - Q * W - g * st + qbar * S * Cx_tot / m + T / m
         Vdot = P * W - R * U + g * ct * sphi + qbar * S * Cy_tot / m
         Wdot = Q * U - P * V + g * ct * cphi + qbar * S * Cz_tot / m

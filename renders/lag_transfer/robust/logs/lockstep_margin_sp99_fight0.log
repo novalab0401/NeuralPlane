@@ -1,0 +1,20 @@
+bvr_selfplay_robust bvr_selfplay_robust/99, 40 fights, fight 0: per decision, per aircraft (red, blue): |obs diff| max, gap m, margin best-2nd per head, chosen options lag_f16 / JSBSim
+t   0 s | R: obs 1.8e-16 gap    0.000 m margin 0.3092 0.1609 0.8977 1.0000 | B: obs 1.5e-16 gap    0.000 m margin 0.4513 0.0108 0.8451 1.0000
+t   1 s | R: obs 0.0e+00 gap    0.000 m margin 0.0168 0.1155 0.9083 1.0000 | B: obs 0.0e+00 gap    0.000 m margin 0.0423 0.1394 0.8879 1.0000
+t   2 s | R: obs 0.0e+00 gap    0.000 m margin 0.0306 0.1557 0.9084 1.0000 | B: obs 0.0e+00 gap    0.000 m margin 0.0549 0.1828 0.8328 1.0000
+t   3 s | R: obs 0.0e+00 gap    0.000 m margin 0.0671 0.1192 0.9004 1.0000 | B: obs 0.0e+00 gap    0.000 m margin 0.1617 0.1693 0.8520 1.0000
+t   4 s | R: obs 0.0e+00 gap    0.000 m margin 0.0376 0.1474 0.9042 1.0000 | B: obs 0.0e+00 gap    0.000 m margin 0.0957 0.2464 0.8338 1.0000
+t   5 s | R: obs 0.0e+00 gap    0.000 m margin 0.0583 0.1320 0.9010 1.0000 | B: obs 0.0e+00 gap    0.000 m margin 0.1568 0.1948 0.8428 1.0000
+t   6 s | R: obs 0.0e+00 gap    0.000 m margin 0.2879 0.1391 0.9036 1.0000 | B: obs 7.0e-10 gap    0.000 m margin 0.1277 0.2536 0.8375 1.0000
+t   7 s | R: obs 0.0e+00 gap    0.000 m margin 0.0574 0.1074 0.9019 1.0000 | B: obs 0.0e+00 gap    0.000 m margin 0.0144 0.3586 0.7848 1.0000
+t   8 s | R: obs 4.0e-07 gap    0.000 m margin 0.3052 0.1518 0.9009 1.0000 | B: obs 4.6e-06 gap    0.000 m margin 0.1273 0.2193 0.8280 1.0000
+t   9 s | R: obs 9.4e-06 gap    0.000 m margin 0.0543 0.1027 0.9026 1.0000 | B: obs 7.8e-05 gap    0.000 m margin 0.2423 0.1658 0.8561 1.0000
+t  10 s | R: obs 1.0e-05 gap    0.000 m margin 0.3092 0.1432 0.9023 1.0000 | B: obs 7.4e-05 gap    0.004 m margin 0.0226 0.3518 0.8344 1.0000
+t  11 s | R: obs 1.6e-05 gap    0.000 m margin 0.0410 0.0924 0.9034 1.0000 | B: obs 5.2e-05 gap    0.006 m margin 0.2576 0.0827 0.8606 1.0000
+t  12 s | R: obs 1.3e-04 gap    0.000 m margin 0.3123 0.1431 0.9021 1.0000 | B: obs 3.5e-04 gap    0.011 m margin 0.0451 0.2978 0.8699 1.0000
+t  13 s | R: obs 1.4e-04 gap    0.000 m margin 0.0392 0.0892 0.9033 1.0000 | B: obs 1.4e-04 gap    0.023 m margin 0.0026 0.0588 0.8383 1.0000
+t  14 s | R: obs 2.7e-04 gap    0.000 m margin 0.3191 0.1463 0.9005 1.0000 | B: obs 2.7e-04 gap    0.055 m margin 0.1069 0.1780 0.8928 1.0000
+t  15 s | R: obs 4.0e-04 gap    0.000 m margin 0.0293 0.0800 0.9025 1.0000 | B: obs 6.5e-04 gap    0.068 m margin 0.0002 0.2231 0.8869 1.0000  DIFF [2, 0, 2, 0] / [0, 0, 2, 0]
+t  16 s | R: obs 8.0e-03 gap    0.000 m margin 0.3259 0.1456 0.8991 1.0000 | B: obs 6.3e-01 gap    1.344 m margin 0.3027 0.1277 0.7760 1.0000  DIFF [1, 0, 2, 0] / [0, 0, 2, 0]
+t  17 s | R: obs 3.4e-02 gap    0.000 m margin 0.0307 0.0802 0.9020 1.0000 | B: obs 2.8e-01 gap    1.826 m margin 0.1573 0.2001 0.8878 1.0000
+t  18 s | R: obs 4.5e-02 gap    0.000 m margin 0.3273 0.1453 0.8969 1.0000 | B: obs 3.1e-01 gap    6.431 m margin 0.0267 0.2199 0.8874 1.0000  DIFF [2, 0, 2, 0] / [0, 0, 2, 0]

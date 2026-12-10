@@ -1,0 +1,40 @@
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+4 aircraft, 30 s, port on cuda
+  position/lat-geod-rad              2.220e-16   (1.047)
+  position/long-gc-rad               4.441e-16   (2.094)
+  position/h-sl-ft                   3.725e-09   (3.2e+04)
+  attitude/phi-rad                   2.811e-16   (4.04e-10)
+  attitude/theta-rad                 2.498e-16   (6.356e-07)
+  attitude/psi-rad                   1.057e-13   (5.236)
+  velocities/u-fps                   2.954e-10   (799.9)
+  velocities/v-fps                   5.826e-13   (0.001681)
+  velocities/w-fps                   5.400e-13   (0.4135)
+  velocities/p-rad_sec               4.668e-17   (2.748e-11)
+  velocities/q-rad_sec               3.777e-16   (0.002556)
+  velocities/r-rad_sec               4.075e-17   (5.975e-12)
+  aero/alpha-rad                     6.988e-16   (0.0008271)
+  aero/beta-rad                      8.333e-16   (2.11e-06)
+  velocities/mach                    2.995e-13   (0.8111)
+  aero/qbar-psf                      2.248e-10   (269.2)
+  fcs/elevator-pos-rad               6.939e-17   (0.02684)
+  fcs/aileron-pos-rad                5.551e-17   (0.375)
+  fcs/rudder-pos-rad                 4.657e-13   (0.03076)
+  fcs/lef-pos-rad                    0.000e+00   (0)
+  fcs/flaperon-mix-rad               1.776e-15   (0.09392)
+  propulsion/engine/thrust-lbs       1.306e-09   (6760)
+  forces/fbx-aero-lbs                2.962e-09   (2385)
+  forces/fbz-aero-lbs                9.277e-09   (1.084e+04)
+  moments/l-aero-lbsft               3.809e-08   (4.567e+04)
+  moments/m-aero-lbsft               1.401e-08   (2.065e+04)
+  moments/n-aero-lbsft               5.336e-08   (9887)
+  accelerations/n-pilot-z-norm       4.702e-14   (0.3342)
+  inertia/weight-lbs                 0.000e+00   (2.063e+04)
+  velocities/vc-kts                  2.503e-05   (295.7)
+drift over time (worst aircraft): t s | position ft | altitude ft | u ft/s | heading deg | pitch deg | roll deg
+           1 |  1.497e-05 |  1.457e-05 |  4.093e-05 |  2.725e-06 |  1.259e-05 |  6.935e-06
+           2 |  0.0003683 |  0.0003324 |   0.003604 |  0.0003344 |  0.0002983 |  0.0002631
+           5 |   0.003856 |   0.001674 |     0.0369 |   0.004716 |   0.002474 |   0.009272
+          10 |     0.5526 |     0.2232 |     0.1201 |    0.06678 |    0.09164 |    0.05615
+          20 |       5.29 |      3.853 |      0.519 |     0.5371 |    0.04778 |     0.3317
+          30 |      50.03 |      14.65 |      6.168 |      6.986 |      2.018 |      1.363

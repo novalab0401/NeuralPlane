@@ -1,0 +1,42 @@
+bvr_dodge_robust bvr_dodge_robust/19 stick=0.0: first differing red decision per fight (t s, gap m and bank diff deg just before), largest red gap m
+  fight  0: branch at   89.2 s, gap    4.50 m, bank diff   0.438 deg | largest gap   1963.3 m
+  fight 29: branch at   26.2 s, gap    8.77 m, bank diff   0.190 deg | largest gap   1583.1 m
+  fight  1: branch at    5.2 s, gap    0.14 m, bank diff   0.104 deg | largest gap   1062.8 m
+  fight 17: branch at   60.2 s, gap    3.86 m, bank diff   0.000 deg | largest gap    515.2 m
+  fight 28: branch at   50.2 s, gap    0.17 m, bank diff   0.132 deg | largest gap    412.9 m
+  fight 26: branch at   20.2 s, gap    0.21 m, bank diff   0.000 deg | largest gap    316.9 m
+  fight 21: branch at   94.2 s, gap    1.44 m, bank diff   0.095 deg | largest gap    208.9 m
+  fight 10: branch at   25.2 s, gap    7.60 m, bank diff   0.055 deg | largest gap    190.6 m
+  fight 13: no different decision | largest gap     61.1 m
+  fight 31: no different decision | largest gap     33.1 m
+  fight 23: branch at   55.2 s, gap   20.29 m, bank diff   0.043 deg | largest gap     31.9 m
+  fight  3: no different decision | largest gap     29.5 m
+  fight  8: branch at   19.2 s, gap   14.40 m, bank diff   0.005 deg | largest gap     23.4 m
+  fight 36: no different decision | largest gap     20.2 m
+  fight 24: branch at   93.2 s, gap   11.88 m, bank diff   0.003 deg | largest gap     18.3 m
+  fight 19: no different decision | largest gap      7.2 m
+  fight 35: no different decision | largest gap      3.8 m
+  fight 16: no different decision | largest gap      3.6 m
+  fight 33: no different decision | largest gap      3.4 m
+  fight 38: no different decision | largest gap      2.5 m
+  fight 12: no different decision | largest gap      2.2 m
+  fight  6: no different decision | largest gap      1.9 m
+  fight 11: no different decision | largest gap      1.8 m
+  fight 14: no different decision | largest gap      1.6 m
+  fight  4: no different decision | largest gap      1.5 m
+  fight  2: no different decision | largest gap      1.4 m
+  fight  7: no different decision | largest gap      1.3 m
+  fight 22: no different decision | largest gap      1.2 m
+  fight 39: no different decision | largest gap      1.0 m
+  fight 18: no different decision | largest gap      1.0 m
+  fight 32: no different decision | largest gap      0.6 m
+  fight 34: no different decision | largest gap      0.5 m
+  fight 27: no different decision | largest gap      0.4 m
+  fight 20: no different decision | largest gap      0.4 m
+  fight  5: no different decision | largest gap      0.3 m
+  fight 25: no different decision | largest gap      0.2 m
+  fight  9: no different decision | largest gap      0.1 m
+  fight 15: no different decision | largest gap      0.1 m
+  fight 30: no different decision | largest gap      0.1 m
+  fight 37: no different decision | largest gap      0.1 m
+fights with a differing decision: 11 of 40

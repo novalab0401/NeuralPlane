@@ -1,0 +1,7 @@
+t= 30s  range km median 34.4  in launch cone/lock 0.599  missiles used/aircraft 0.58  alive 1.000
+t= 60s  range km median 34.5  in launch cone/lock 0.132  missiles used/aircraft 0.91  alive 1.000
+t=120s  range km median 37.9  in launch cone/lock 0.031  missiles used/aircraft 0.99  alive 1.000
+t=200s  range km median 39.4  in launch cone/lock 0.004  missiles used/aircraft 1.03  alive 1.000
+t=290s  range km median 40.9  in launch cone/lock 0.000  missiles used/aircraft 1.03  alive 1.000
+bvr_attack_bt/25 {'one side lost': 0.005, 'both lost': 0.002, 'draw, time ran out': 0.993, 'draw, missiles spent': 0.0, 'shot down': 0.004, 'flew out of limits': 0.0, 'fight length (s)': 298.562, 'launches per aircraft': 1.034, 'hits per launch': 0.004, 'launch range (km)': 33.394, 'over 9 g': 0.001, 'fights': 2000.0}
+missiles used per aircraft at the end (fights still running): 0.01075000036507845

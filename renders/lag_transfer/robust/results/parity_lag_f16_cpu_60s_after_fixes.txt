@@ -1,0 +1,39 @@
+4 aircraft, 60 s, port on cpu
+  position/lat-geod-rad              0.000e+00   (1.047)
+  position/long-gc-rad               0.000e+00   (2.094)
+  position/h-sl-ft                   3.725e-09   (3.2e+04)
+  attitude/phi-rad                   7.204e-17   (4.04e-10)
+  attitude/theta-rad                 3.608e-16   (6.356e-07)
+  attitude/psi-rad                   1.057e-13   (5.236)
+  velocities/u-fps                   2.955e-10   (799.9)
+  velocities/v-fps                   3.055e-13   (0.001681)
+  velocities/w-fps                   5.684e-13   (0.4135)
+  velocities/p-rad_sec               5.886e-17   (2.748e-11)
+  velocities/q-rad_sec               9.541e-18   (0.002556)
+  velocities/r-rad_sec               5.455e-17   (5.975e-12)
+  aero/alpha-rad                     7.463e-16   (0.0008271)
+  aero/beta-rad                      5.652e-16   (2.11e-06)
+  velocities/mach                    3.133e-13   (0.8111)
+  aero/qbar-psf                      1.988e-10   (269.2)
+  fcs/elevator-pos-rad               4.163e-17   (0.02684)
+  fcs/aileron-pos-rad                0.000e+00   (0.375)
+  fcs/rudder-pos-rad                 4.657e-13   (0.03385)
+  fcs/lef-pos-rad                    0.000e+00   (0)
+  fcs/flaperon-mix-rad               6.939e-17   (0.09392)
+  propulsion/engine/thrust-lbs       1.558e-09   (9478)
+  forces/fbx-aero-lbs                3.254e-09   (2236)
+  forces/fbz-aero-lbs                7.043e-09   (9711)
+  moments/l-aero-lbsft               3.312e-08   (4.473e+04)
+  moments/m-aero-lbsft               1.513e-08   (2.056e+04)
+  moments/n-aero-lbsft               6.026e-08   (1.416e+04)
+  accelerations/n-pilot-z-norm       1.443e-15   (0.3342)
+  inertia/weight-lbs                 0.000e+00   (2.063e+04)
+  velocities/vc-kts                  1.132e-10   (295.7)
+drift over time (worst aircraft): t s | position ft | altitude ft | u ft/s | heading deg | pitch deg | roll deg
+           1 |  7.518e-06 |  7.197e-06 |  3.438e-06 |  3.835e-06 |  1.052e-05 |  6.722e-06
+           2 |  4.833e-05 |  3.073e-05 |  6.179e-05 |  4.482e-05 |  4.217e-05 |  1.136e-05
+           5 |   0.003991 |   0.002166 |   0.005498 |  0.0005186 |  0.0007114 |  0.0003487
+          10 |    0.02811 |   0.002024 |    0.00445 |  6.733e-05 |  0.0005747 |  0.0007688
+          20 |    0.09135 |    0.05202 |    0.01154 |    0.03635 |   0.006004 |    0.03518
+          30 |     0.3799 |     0.2738 |   0.006683 |   0.002287 |   0.004497 |    0.01443
+          60 |      10.14 |      3.939 |      2.123 |     0.5826 |     0.1627 |     0.7786

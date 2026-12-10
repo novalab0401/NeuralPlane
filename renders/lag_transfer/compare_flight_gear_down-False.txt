@@ -1,0 +1,7 @@
+config overrides: {'gear_down': False}
+mean |NeuralPlane - LAG| over the 100 s, and at the end
+             start |  heading   climb     speed   altitude      g    AoA | alt diff at end speed diff at end position diff at end
+ 600 ft/s  15000 ft |   14.7 d   0.3 d    14 f/s      28 ft  0.22   1.1d |         -103 ft           +11 ft/s              3.77 km
+ 700 ft/s  25000 ft |   17.3 d   0.4 d    16 f/s      33 ft  0.28   1.5d |         -127 ft            +7 ft/s              5.08 km
+ 800 ft/s  32000 ft |   20.1 d   0.5 d    19 f/s      49 ft  0.35   2.0d |           -3 ft           -17 ft/s              6.69 km
+signs: + = NeuralPlane higher. d = deg, f/s = ft/s.

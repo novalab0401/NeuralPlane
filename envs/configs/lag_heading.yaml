@@ -1,0 +1,41 @@
+# LAG's HeadingTask (LAG/envs/JSBSim/configs/1/heading.yaml + tasks/heading_task.py), reproduced on the GPU by
+# envs/lag_heading_env.py on the lag_f16 port of LAG's JSBSim F-16 (renders/lag_transfer/EXPERIMENT_PLAN.md, track T1).
+# Every value below is LAG's; the env reads nothing else. A policy trained here is meant to be run unchanged in LAG's
+# SingleControlEnv('1/heading').
+
+# simulation: JSBSim at 60 Hz, one decision every 12 runs (0.2 s)
+sim_freq: 60
+agent_interaction_steps: 12
+
+# termination
+max_steps: 1000             # decisions (200 s)
+altitude_limit: 2500        # m
+acceleration_limit_x: 10.0  # g
+acceleration_limit_y: 10.0
+acceleration_limit_z: 10.0
+
+# start (SingleControlEnv.reset_simulators): heading, altitude, body-x speed drawn uniformly; targets = the start
+init_heading_deg: [0.0, 180.0]
+init_altitude_ft: [14000.0, 30000.0]
+init_u_fps: [400.0, 1200.0]
+init_lon_deg: 120.0
+init_lat_deg: 60.0
+
+# targets (UnreachHeading): checked every check_interval s; a target missed by more than 10 deg ends the episode,
+# a reached one is replaced by a new one, increments growing 20%, 40%, ... 100% of these
+max_heading_increment: 180       # deg
+max_altitude_increment: 7000     # ft
+max_velocities_u_increment: 100  # m/s
+check_interval: 30               # s
+
+# reward (HeadingReward + AltitudeReward)
+AltitudeReward_safe_altitude: 4.0     # km
+AltitudeReward_danger_altitude: 3.5   # km
+AltitudeReward_Kv: 0.2                # mh
+
+# LAG's battle-field centre (lon, lat, alt), the origin of its NEU frame
+battle_field_center: [120.0, 60.0, 0.0]
+
+# random draws: 'torch' (training, a per-env stream on the device) or 'numpy' (one numpy Generator per env seeded as
+# LAG seeds its env, gymnasium.utils.seeding.np_random(seed + env index), for side-by-side runs with LAG)
+rng: torch

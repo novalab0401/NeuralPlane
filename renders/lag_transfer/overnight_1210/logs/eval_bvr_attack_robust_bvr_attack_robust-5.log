@@ -1,0 +1,5 @@
+bvr_attack_robust pilot=bvr_attack_robust/5 fights=1000 seed=11 stick=0.0
+all     : 1000 fights | red kills blue 0.584 | red shot down 0.006 | red out of limits 0.000 | red wins (blue lost, red alive) 0.582 | both lost 0.002 | red launches/fight 2.46 | red kills/launch 0.238 | blue launches/fight 1.48 | fight length 151 s
+straight: 499 fights | red kills blue 0.878 | red shot down 0.004 | red out of limits 0.000 | red wins (blue lost, red alive) 0.878 | both lost 0.000 | red launches/fight 1.88 | red kills/launch 0.466 | blue launches/fight 1.26 | fight length 92 s
+evading : 501 fights | red kills blue 0.291 | red shot down 0.008 | red out of limits 0.000 | red wins (blue lost, red alive) 0.287 | both lost 0.004 | red launches/fight 3.03 | red kills/launch 0.096 | blue launches/fight 1.70 | fight length 209 s
+red+blue launch range km: median 37.9, 10-90% 28.2-52.8

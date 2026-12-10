@@ -1,0 +1,4 @@
+n=4000 fights (8000 aircraft) eager: 1630 ms per decision, 2454 fight-decisions/s, peak GPU memory 0.05 GB
+n=4000 fights (8000 aircraft) graph: 960 ms per decision, 4167 fight-decisions/s, peak GPU memory 0.07 GB
+n=16000 fights (32000 aircraft) eager: 1653 ms per decision, 9681 fight-decisions/s, peak GPU memory 0.19 GB
+n=16000 fights (32000 aircraft) graph: 1124 ms per decision, 14239 fight-decisions/s, peak GPU memory 0.22 GB

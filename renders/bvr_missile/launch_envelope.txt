@@ -1,0 +1,25 @@
+AIM-120C-class missile model (envs/models/missile_model.py), dt 0.02 s
+launcher and target at 250 m/s, same altitude
+
+fly-out, level launch at Mach 0.9
+    altitude  peak Mach  flight time (s)  distance (km)
+      5000 m       3.45             59.7           33.5
+      8000 m       3.70             81.4           46.4
+     11000 m       3.94            110.2           64.8
+
+range sweep 1-120 km in 1 km steps; aspects with a gap inside the hit ranges: 0
+
+longest launch range that hits (km), target flies straight
+  aspect (deg)     0    15    30    45    60    75    90   105   120   135   150   165   180
+        5000 m    47    44    39    34    31    27    25    22    20    19    18    17    17
+        8000 m    65    61    54    48    43    39    35    32    29    27    26    25    25
+       11000 m    91    86    76    67    61    55    50    46    42    39    37    36    36
+
+longest launch range that hits (km), target turns away at 5 g
+  aspect (deg)     0    15    30    45    60    75    90   105   120   135   150   165   180
+        5000 m    21    20    19    19    18    18    18    17    17    17    17    17    17
+        8000 m    28    28    27    26    26    25    25    25    25    25    25    25    25
+       11000 m    40    39    38    38    37    37    37    36    36    36    36    36    36
+
+example shot from 20 km: HIT, flight 28.4 s
+example shot from 36 km: MISS, flight 80.4 s, closest approach 7088 m, missile fell below Mach 0.8

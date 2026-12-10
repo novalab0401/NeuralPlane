@@ -1,0 +1,9 @@
+  decision   0  steps 60  fights over 0/2  0 s
+  decision  20  steps 1260  fights over 0/2  6 s
+  decision  40  steps 2460  fights over 0/2  12 s
+  decision  60  steps 3660  fights over 0/2  18 s
+  decision  80  steps 4860  fights over 1/2  24 s
+  decision 100  steps 6060  fights over 1/2  30 s
+saved /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/video3d/rec60_bvr_dodge_robust_bvr_dodge_robust-19_lag_f16_seed3_n2.npz (32 s)
+fight  0: outcome +4  end  107.0 s  missile status [-1, -1, 2, 2]  cause red 0 blue 0
+fight  1: outcome +4  end   71.0 s  missile status [-1, -1, 2, 2]  cause red 0 blue 0

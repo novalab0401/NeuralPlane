@@ -1,0 +1,12 @@
+bvr_selfplay, pilot random, 40 fights, seed 3; twin test: jsbsim vs jsbsim started 0.001 ft/s faster
+same outcome (who won / draw): 95%
+launches: NeuralPlane 319, LAG 319; fired in both 319 of 319; launch-time difference median 0.0 s, 90th pct 0.0 s
+missiles fired in both with the same result (hit / miss): 100%
+aircraft position difference (km), median over aircraft still flying in both, at 30 s 0.00, 60 s 0.01, 90 s 0.03, 120 s 0.30, 180 s 0.55
+
+     outcome  NeuralPlane    LAG
+    red wins            7      7
+   blue wins           15     15
+   both lost           12     12
+        draw            6      6
+   not ended            0      0

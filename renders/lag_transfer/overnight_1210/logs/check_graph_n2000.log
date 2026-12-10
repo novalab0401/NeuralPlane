@@ -1,0 +1,19 @@
+decision 0: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 0; partial resets so far 0
+decision 10: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 0; partial resets so far 0
+decision 20: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 0; partial resets so far 0
+decision 30: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 31; partial resets so far 1
+decision 40: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 247; partial resets so far 11
+decision 50: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 286; partial resets so far 21
+decision 60: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 284; partial resets so far 31
+decision 70: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 259; partial resets so far 41
+decision 80: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 223; partial resets so far 51
+decision 90: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 164; partial resets so far 61
+decision 100: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 164; partial resets so far 71
+decision 110: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 189; partial resets so far 81
+decision 120: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 206; partial resets so far 91
+decision 130: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 195; partial resets so far 101
+decision 140: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 181; partial resets so far 111
+decision 149: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 168; partial resets so far 120
+RESULT IDENTICAL (n=2000, 150 decisions, config bvr_attack_robust)
+eager: 2489 ms per decision at 2000 fights
+graph: 1250 ms per decision at 2000 fights

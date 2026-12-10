@@ -1,0 +1,12 @@
+bvr_selfplay, pilot random, 40 fights, seed 3; twin test: lag_f16 vs lag_f16 started 0.001 ft/s faster
+same outcome (who won / draw): 95%
+launches: NeuralPlane 319, LAG 319; fired in both 319 of 319; launch-time difference median 0.0 s, 90th pct 0.0 s
+missiles fired in both with the same result (hit / miss): 98%
+aircraft position difference (km), median over aircraft still flying in both, at 30 s 0.00, 60 s 0.01, 90 s 0.04, 120 s 0.04, 180 s 0.33
+
+     outcome  NeuralPlane    LAG
+    red wins            8      8
+   blue wins           16     14
+   both lost           10     11
+        draw            6      7
+   not ended            0      0

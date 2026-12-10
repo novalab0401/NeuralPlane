@@ -1,0 +1,31 @@
+T1-3: 4 envs x 500 decisions; LAG = lag.npz; NeuralPlane = np_cpu.npz; floor = lag_pert.npz
+
+== LAG vs NeuralPlane
+envs with identical actions at every decision: 4 of 4; episode ends at the same decisions: 4 of 4
+  decision     1 (    0 s): position ft max 3.73e-09, median 1.86e-09, envs above 1 m: 0
+  decision    50 (   10 s): position ft max 5.96e-09, median 0, envs above 1 m: 0
+  decision   100 (   20 s): position ft max 8.78e-09, median 5.95e-09, envs above 1 m: 0
+  decision   250 (   50 s): position ft max 5.01e-08, median 1.14e-08, envs above 1 m: 0
+  decision   500 (  100 s): position ft max 6.57e-05, median 7.88e-06, envs above 1 m: 0
+  non-branched envs only: largest position difference 6.57e-05 ft
+
+== LAG vs LAG floor
+envs with identical actions at every decision: 4 of 4; episode ends at the same decisions: 4 of 4
+  decision     1 (    0 s): position ft max 0, median 0, envs above 1 m: 0
+  decision    50 (   10 s): position ft max 8.78e-09, median 4.84e-09, envs above 1 m: 0
+  decision   100 (   20 s): position ft max 3.44e-08, median 2.56e-08, envs above 1 m: 0
+  decision   250 (   50 s): position ft max 5.42e-06, median 3.03e-06, envs above 1 m: 0
+  decision   500 (  100 s): position ft max 0.00709, median 0.00142, envs above 1 m: 0
+  non-branched envs only: largest position difference 0.00709 ft
+
+== episode statistics (complete episodes: LAG 0, NeuralPlane 0, floor 0)
+  measure        |   LAG mean |    NP mean | floor mean | NP - LAG [95% CI]              | floor - LAG [95% CI]
+  ret            |        nan |        nan |        nan | +nan [+nan, +nan] | +nan [+nan, +nan]
+  length         |        nan |        nan |        nan | +nan [+nan, +nan] | +nan [+nan, +nan]
+  timeout        |        nan |        nan |        nan | +nan [+nan, +nan] | +nan [+nan, +nan]
+  reached        |        nan |        nan |        nan | +nan [+nan, +nan] | +nan [+nan, +nan]
+  ail            |        nan |        nan |        nan | +nan [+nan, +nan] | +nan [+nan, +nan]
+  ele            |        nan |        nan |        nan | +nan [+nan, +nan] | +nan [+nan, +nan]
+  rud            |        nan |        nan |        nan | +nan [+nan, +nan] | +nan [+nan, +nan]
+  thr            |        nan |        nan |        nan | +nan [+nan, +nan] | +nan [+nan, +nan]
+  act_change     |        nan |        nan |        nan | +nan [+nan, +nan] | +nan [+nan, +nan]

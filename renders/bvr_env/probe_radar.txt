@@ -1,0 +1,12 @@
+
+bvr_selfplay_radar: share of red's missiles that hit (300 fights per case)
+    red keeps radar on blue      blue flies straight in    100.0%   (fights finished 300)
+    red keeps radar on blue      blue turns 90 deg aside    74.7%   (fights finished 300)
+    red turns away after launch  blue flies straight in    100.0%   (fights finished 300)
+    red turns away after launch  blue turns 90 deg aside    59.3%   (fights finished 300)
+
+bvr_selfplay: share of red's missiles that hit (300 fights per case)
+    red keeps radar on blue      blue flies straight in    100.0%   (fights finished 300)
+    red keeps radar on blue      blue turns 90 deg aside    74.7%   (fights finished 300)
+    red turns away after launch  blue flies straight in    100.0%   (fights finished 300)
+    red turns away after launch  blue turns 90 deg aside    60.3%   (fights finished 300)

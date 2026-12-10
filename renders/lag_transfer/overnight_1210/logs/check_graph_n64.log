@@ -1,0 +1,10 @@
+decision 0: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 0
+decision 10: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 0
+decision 20: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 0
+decision 30: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 1
+decision 40: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 9
+decision 50: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 11
+decision 59: all 176 sim states, model read-out and obs bit-identical; graph captures 1; aircraft not alive now 16
+RESULT IDENTICAL (n=64, 60 decisions, config bvr_attack_robust)
+eager: 2849 ms per decision at 64 fights
+graph: 1088 ms per decision at 64 fights

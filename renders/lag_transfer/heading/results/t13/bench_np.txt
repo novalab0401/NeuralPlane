@@ -1,0 +1,6 @@
+LAGHeadingEnv cuda n=1: 150 decisions in 20.07 s = 7 decisions/s (133.8 ms per batched decision, resets included)
+LAGHeadingEnv cuda n=64: 9600 decisions in 21.51 s = 446 decisions/s (143.4 ms per batched decision, resets included)
+LAGHeadingEnv cuda n=512: 76800 decisions in 23.55 s = 3,261 decisions/s (157.0 ms per batched decision, resets included)
+LAGHeadingEnv cuda n=4000: 600000 decisions in 24.66 s = 24,327 decisions/s (164.4 ms per batched decision, resets included)
+LAGHeadingEnv cuda n=16000: 2400000 decisions in 29.04 s = 82,631 decisions/s (193.6 ms per batched decision, resets included)
+LAGHeadingEnv cuda n=32000: 4800000 decisions in 38.93 s = 123,299 decisions/s (259.5 ms per batched decision, resets included)

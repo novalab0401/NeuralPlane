@@ -1,0 +1,6 @@
+env is BVR, scenario is bvr_attack_radar_bt, model is F16, algo is ppo, exp is bvr_attack_radar_bt, seed is 0, from runs/2026-12-10_03-47-14_BVR_bvr_attack_radar_robust_F16_ppo_bvr_attack_radar_robust/episode_30
+Traceback (most recent call last):
+  File "/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/train/train_F16sim.py", line 6, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+python failed with exit status 1.

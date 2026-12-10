@@ -15,6 +15,8 @@ from runner.selfplay_F16sim_runner import SelfplayJSBSimRunner
 from envs.control_env import ControlEnv
 from envs.planning_env import PlanningEnv
 from envs.singlecombat_env import SingleCombatEnv
+from envs.bvr_env import BVREnv
+from envs.lag_heading_env import LAGHeadingEnv
 from envs.env_wrappers import GPUVecEnv
 import torch.utils.tensorboard as tb
 
@@ -29,6 +31,10 @@ def make_train_env(all_args):
                 env = PlanningEnv(num_envs=all_args.n_rollout_threads, config=all_args.scenario_name, model= all_args.model_name, random_seed=all_args.seed, device=all_args.device)
             elif all_args.env_name == "SingleCombat":
                 env = SingleCombatEnv(num_envs=all_args.n_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed, device=all_args.device)
+            elif all_args.env_name == "BVR":
+                env = BVREnv(num_envs=all_args.n_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed, device=all_args.device)
+            elif all_args.env_name == "LAGHeading":
+                env = LAGHeadingEnv(num_envs=all_args.n_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed, device=all_args.device)
             else:
                 logging.error("Can not support the " + all_args.env_name + "environment.")
                 raise NotImplementedError
@@ -46,6 +52,10 @@ def make_eval_env(all_args):
                 env = PlanningEnv(num_envs=all_args.n_rollout_threads, config=all_args.scenario_name, model= all_args.model_name, random_seed=all_args.seed, device=all_args.device)
             elif all_args.env_name == "SingleCombat":
                 env = SingleCombatEnv(num_envs=all_args.n_eval_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed * 50000, device=all_args.device)
+            elif all_args.env_name == "BVR":
+                env = BVREnv(num_envs=all_args.n_eval_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed * 50000, device=all_args.device)
+            elif all_args.env_name == "LAGHeading":
+                env = LAGHeadingEnv(num_envs=all_args.n_eval_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed * 50000, device=all_args.device)
             else:
                 logging.error("Can not support the " + all_args.env_name + "environment.")
                 raise NotImplementedError

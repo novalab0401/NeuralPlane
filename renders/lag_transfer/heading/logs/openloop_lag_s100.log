@@ -1,0 +1,752 @@
+
+
+     JSBSim Flight Dynamics Model v1.1.10 [GitHub build 631/commit 072ea48debe9134cd28d55f502a7989ecb137e41] Nov 12 2021 18:06:32
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 0: 10 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 1: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 2: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 3: 7 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 4: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 5: 10 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 6: 10 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 7: 8 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 8: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 9: 8 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 10: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 11: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 12: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 13: 10 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 14: 11 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 15: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 16: 8 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 17: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 18: 10 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 19: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 20: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 21: 11 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 22: 8 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 23: 8 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 24: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 25: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 26: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 27: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 28: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 29: 9 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 30: 10 episodes ended in 1500 decisions
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+env 31: 10 episodes ended in 1500 decisions
+saved /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/heading/results/openloop_lag_s100.npz

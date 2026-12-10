@@ -1,0 +1,7 @@
+config overrides: {'engine_model': 'f100', 'aero_correction': 'models/F16/lag_match/aero_gear_down.json'}
+mean |NeuralPlane - LAG| over the 100 s, and at the end
+             start |  heading   climb     speed   altitude      g    AoA | alt diff at end speed diff at end position diff at end
+ 600 ft/s  15000 ft |    0.8 d   0.3 d     1 f/s      35 ft  0.15   0.8d |           +8 ft            -0 ft/s              0.10 km
+ 700 ft/s  25000 ft |    1.0 d   0.3 d     3 f/s      16 ft  0.18   0.9d |          -41 ft            +1 ft/s              0.12 km
+ 800 ft/s  32000 ft |    1.5 d   0.3 d     7 f/s      17 ft  0.26   1.1d |          -31 ft           -11 ft/s              0.36 km
+signs: + = NeuralPlane higher. d = deg, f/s = ft/s.

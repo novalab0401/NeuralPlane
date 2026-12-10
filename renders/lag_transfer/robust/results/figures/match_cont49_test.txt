@@ -1,0 +1,16 @@
+연속 정책 cont/49 before: position gap (m) median / 90th pct / max over aircraft flying in both
+    30 s (80 aircraft):     0.7649 /   115.2095 /   872.8461
+    60 s (80 aircraft):    14.8711 /   695.0806 /  4525.7627
+    90 s (50 aircraft):    87.5031 /  1436.8540 /  5688.9429
+   120 s (30 aircraft):   370.1979 /  3210.8765 /  6444.8940
+   180 s (16 aircraft):  1146.7062 /  5496.2900 / 10181.9531
+   240 s (16 aircraft):  1220.7854 /  8165.1743 / 15095.7529
+   300 s (12 aircraft):  3507.6166 / 12068.3809 / 21269.6250
+연속 정책 cont/49 after: position gap (m) median / 90th pct / max over aircraft flying in both
+    30 s (80 aircraft):     0.0000 /     0.0000 /     0.0000
+    60 s (80 aircraft):     0.0000 /     0.0000 /     0.0976
+    90 s (50 aircraft):     0.0000 /     0.0001 /     0.7831
+   120 s (30 aircraft):     0.0000 /     0.2520 /    50.7639
+   180 s (16 aircraft):     0.0136 /    78.1773 /   331.9660
+   240 s (16 aircraft):     0.0598 /   319.4228 /   853.2969
+   300 s (12 aircraft):     6.0601 /   767.0213 /  1066.7219

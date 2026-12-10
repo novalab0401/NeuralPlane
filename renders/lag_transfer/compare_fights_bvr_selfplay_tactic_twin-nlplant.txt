@@ -1,0 +1,12 @@
+bvr_selfplay, pilot tactic, 40 fights, seed 3; twin test: nlplant vs nlplant started 0.5 ft/s faster
+same outcome (who won / draw): 100%
+launches: NeuralPlane 250, LAG 250; fired in both 250 of 250; launch-time difference median 0.0 s, 90th pct 0.0 s
+missiles fired in both with the same result (hit / miss): 100%
+aircraft position difference (km), median over aircraft still flying in both, at 30 s 0.00, 60 s 0.00, 90 s 0.00, 120 s 0.00, 180 s 0.00
+
+     outcome  NeuralPlane    LAG
+    red wins            5      5
+   blue wins            4      4
+   both lost           26     26
+        draw            5      5
+   not ended            0      0

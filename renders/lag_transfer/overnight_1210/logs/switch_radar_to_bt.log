@@ -1,0 +1,5 @@
+07:24 ep30 saved; stopping radar training PID 3633224
+3633228
+scripts/switch_radar_to_bt.sh: line 17: cd: ../../../scripts/runs/2026-12-10_03-47-14_BVR_bvr_attack_radar_robust_F16_ppo_bvr_attack_radar_robust/episode_30: No such file or directory
+07:24 started radar-vs-BT training from ../../../scripts/runs/2026-12-10_03-47-14_BVR_bvr_attack_radar_robust_F16_ppo_bvr_attack_radar_robust/episode_30
+07:36 done logs/eval_bvr_attack_radar_bt_bvr_attack_radar_robust-30.log
