@@ -1,0 +1,8 @@
+fuel check, 64 aircraft x 600 s closed loop, start 3,486 lb per tank (24,602 lb aircraft)
+  jsbsim       weight at 1 s 24601-24602 lb; fuel left at 600 s min/median/max 2134/3446/4552 lb; aircraft with zero thrust at any second 10
+  jsbsim_pert  weight at 1 s 24601-24602 lb; fuel left at 600 s min/median/max 2130/3453/4552 lb; aircraft with zero thrust at any second 10
+  cpu          weight at 1 s 24601-24602 lb; fuel left at 600 s min/median/max 2124/3444/4552 lb; aircraft with zero thrust at any second 10
+  cuda         weight at 1 s 24601-24602 lb; fuel left at 600 s min/median/max 2136/3446/4552 lb; aircraft with zero thrust at any second 10
+  weight |cpu - jsbsim| median/max at 300 s 0.00258/3.64 lb, at 600 s 1.14/10.4 lb
+  weight |cuda - jsbsim| median/max at 300 s 0.00338/7.02 lb, at 600 s 1.26/10.5 lb
+  weight |jsbsim_pert - jsbsim| median/max at 300 s 0.00273/6.25 lb, at 600 s 1.24/13.8 lb

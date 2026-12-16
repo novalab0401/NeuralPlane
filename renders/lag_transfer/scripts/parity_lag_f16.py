@@ -4,7 +4,9 @@ Does LAGF16 (envs/models/lag_f16.py, the PyTorch port) compute what JSBSim compu
 Several aircraft start from the same states in JSBSim (set up as LAG does, gear up, fbw-override on) and in the port,
 and get the same command sequences (elevator, aileron, rudder, throttle; smooth random signals). Reports the largest
 differences of the main properties after the first step, and the drift of the flight path over time.
-    python renders/lag_transfer/scripts/parity_lag_f16.py [seconds] [device]
+    python renders/lag_transfer/scripts/parity_lag_f16.py [seconds] [device] [fuel lb per tank, e.g. 3486,3486]
+The optional fuel sets the starting contents of the tanks on both (JSBSim: propulsion/tank[i]/contents-lbs before
+RunIC; port: LAGF16(tank_contents=...)); without it both use LAG's f16.xml (1,500 lb in each internal tank).
 """
 import math
 import os
@@ -20,6 +22,7 @@ import jsbsim  # noqa: E402
 
 SECONDS = float(sys.argv[1]) if len(sys.argv) > 1 else 20.0
 DEV = sys.argv[2] if len(sys.argv) > 2 else 'cpu'
+FUEL = [float(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 else None
 STARTS = [(15000.0, 600.0, 0.0), (25000.0, 700.0, 30.0), (32000.0, 800.0, 200.0), (20000.0, 500.0, 300.0)]   # alt ft, speed ft/s, heading deg
 CMD = ('fcs/elevator-cmd-norm', 'fcs/aileron-cmd-norm', 'fcs/rudder-cmd-norm', 'fcs/throttle-cmd-norm')
 PROPS = ['position/lat-geod-rad', 'position/long-gc-rad', 'position/h-sl-ft', 'attitude/phi-rad', 'attitude/theta-rad',
@@ -58,6 +61,8 @@ def jsb(alt, speed, psi):
                      'ic/u-fps': speed, 'ic/v-fps': 0.0, 'ic/w-fps': 0.0, 'ic/p-rad_sec': 0.0, 'ic/q-rad_sec': 0.0,
                      'ic/r-rad_sec': 0.0, 'ic/roc-fpm': 0.0, 'ic/terrain-elevation-ft': 0.0}.items():
         f[key] = val
+    for k, lbs in enumerate(FUEL or []):
+        f[f'propulsion/tank[{k}]/contents-lbs'] = lbs
     assert f.run_ic()
     p = f.get_propulsion()
     for k in range(p.get_num_engines()):
@@ -74,7 +79,7 @@ def main():
     steps = round(SECONDS * 60)
     cmd = commands(steps, k, 0)
     fdms = [jsb(*s) for s in STARTS]
-    port = LAGF16(k, DEV)
+    port = LAGF16(k, DEV, tank_contents=FUEL)
     st = {p: torch.tensor([f[p] for f in fdms], dtype=torch.float64) for p in
           ('position/lat-geod-rad', 'position/long-gc-rad', 'position/h-sl-ft', 'attitude/phi-rad', 'attitude/theta-rad',
            'attitude/psi-rad', 'velocities/u-fps', 'velocities/v-fps', 'velocities/w-fps', 'velocities/p-rad_sec',
@@ -119,7 +124,7 @@ def main():
                           np.abs(a['velocities/u-fps'] - b['velocities/u-fps']).max(), np.abs(dpsi).max(),
                           np.abs(np.degrees(a['attitude/theta-rad'] - b['attitude/theta-rad'])).max(),
                           np.abs(np.degrees(a['attitude/phi-rad'] - b['attitude/phi-rad'])).max()))
-    print(f'{k} aircraft, {SECONDS:.0f} s, port on {DEV}')
+    print(f'{k} aircraft, {SECONDS:.0f} s, port on {DEV}, fuel per tank {FUEL or "from f16.xml"}')
     print('after the first step: largest |port - JSBSim| (and the size of the value)')
     for p in PROPS:
         print(f'  {p:32s} {first[p]:11.3e}   ({first_scale[p]:.4g})')

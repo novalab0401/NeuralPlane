@@ -1065,3 +1065,18 @@ SL: 라벨 23,302(계속 증가), 명중률 vs pool 0.196, vs tree 0.431, BCE 0.
 - Numbers: open-loop lag_f16 CPU 64/64/60/52/21/0 at 120/180/240/300/420/600 s, first lost at 193 s (GPU 184 s, 0 at 600 s). Closed loop: 64 for all four sims, full 600 s.
 - Aircraft 54: open loop falls below 1,000 ft at 192 s. Closed loop: 4,805 ft position gap at 600 s, mean |alt−target| 3,965 ft for both JSBSim and lag_f16.
 - Inserted into the Notion "(수정본)" page in red, as 그림 9 plus two paragraphs, right after "…이탈하거나 발산한 기체가 0대였다."
+
+## 28. 연료를 내부 탱크 가득(3,486 lb × 2)으로 채웠을 때의 일치 확인 (2026-12-16, 사용자 요청, 브랜치 dev_2v2)
+- 이유: 2v2 연구 계획(노션)에서 교전 시간을 500 s로 정했다. LAG의 f16.xml은 내부 탱크 용량이 3,486 lb씩인데 1,500 lb씩만 채운다. 0.9 스로틀에서 초당 약 8 lb를 쓰므로 약 375 s에 연료가 바닥난다. 연료량은 비행 모델이 아니라 초기 조건이므로 실제 값(내부 연료 약 7,000 lb)에 맞추기로 했다.
+- 코드(기본값 꺼짐, 기존 설정은 비트 단위로 그대로):
+  - 설정 키 `fuel_tanks_lbs` (예: `[3486, 3486]`). `envs/models/lag_f16.py`: `LAGF16(tank_contents=...)`, `LAGF16Model`이 설정 키를 넘긴다. `envs/models/jsbsim_f16_model.py`: RunIC 전에 `propulsion/tank[i]/contents-lbs`를 설정한다.
+  - JSBSim에서 RunIC 전에 설정하면 반영됨을 확인했다: 무게 20,630 → 24,602 lb, CG x −191.9 → −189.1 in, Ixx 12,289 → 15,964 slug·ft².
+  - 시험 스크립트에 연료 인자: `scripts/parity_lag_f16.py ... 3486,3486`, `robust/scripts/parity_wide.py fuel=3486,3486`, `overnight_1210/scripts/parity_long_closed.py fuel=3486,3486`.
+- 극한 개방루프(`parity_lag_f16.py`, 4대 × 300 s, 무작위 조종면 명령): 탱크 가득 60 s 위치 차이 2.3e-8 ft(기존 연료 4.2e-4 ft). 두 연료 모두 90 s부터 갈라지고 240–300 s에 NaN이 된다. 연료와 무관한 이 시험의 성질(제어 불능 비행에서 반올림 증폭)이다. 출력: `../fuel_full/parity_300s_{default,full}_fuel.txt`.
+- **600 s 폐루프(64대, seed 0, 26–27절과 같은 조종사와 출발 조건)**: `results/parity_long_closed_64x600s_seed0_fbw0_fuel3486-3486.{pt,txt}`, 연료 확인 `..._fuel.txt`, 로그 `logs/parity_long_closed_64x600s_seed0_fuel3486.log`.
+  - 잃은 기체 0대(네 시뮬레이터 모두). 600 s 뒤 남은 연료 최소 2,124 lb, 중앙 3,446 lb: 500 s 교전에 충분하다.
+  - 1 ft를 처음 넘는 초(중앙값): cpu 287 s, cuda 286 s, cpu-cuda 286 s, 기준선 jsbsim_pert 285 s.
+  - 과제 지표 짝 차이 [90% bootstrap]: cpu 고도 −1.27 ft [−3.45, +0.88], Mach −0.00015; cuda −0.96 ft, −0.00031; 기준선 jsbsim_pert +1.18 ft [−1.75, +4.28], −0.00032.
+  - 무게 차이 600 s 중앙: cpu 1.14 lb, cuda 1.26 lb, 기준선 1.24 lb.
+  - 추력 ≤ 0인 1초 표본 10개(10대, 네 시뮬레이터 모두 같은 표본): 스로틀 0.33–0.5, Mach 0.54–0.75에서 F100 표가 음의 추력(최소 −1,484 lb)을 준다. 고갈 아님.
+- **결론: 탱크 가득에서도 lag_f16 = LAG JSBSim(같은 모델 섭동 기준선 수준). 2v2 설정에 `fuel_tanks_lbs: [3486, 3486]`을 쓴다.**

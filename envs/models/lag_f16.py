@@ -386,7 +386,7 @@ class LAGF16:
     fcs/throttle-cmd-norm, fcs/fbw-override. Each step() is one JSBSim run() of 1/60 s.
     """
 
-    def __init__(self, n, device='cuda:0', data_dir=LAG_DATA, aircraft='f16', atmosphere='formula'):
+    def __init__(self, n, device='cuda:0', data_dir=LAG_DATA, aircraft='f16', atmosphere='formula', tank_contents=None):
         self.n, self.device, self.dtype = n, torch.device(device), torch.float64
         self.dt = SIM_DT
         dev, dt = self.device, self.dtype
@@ -410,6 +410,12 @@ class LAGF16:
         self.thruster_loc = loc(eng.find('thruster').find('location'))
         self.tank_loc = torch.stack([loc(tk.find('location')) for tk in prop.findall('tank')])
         self.tank_init = t([float(tk.find('contents').text) for tk in prop.findall('tank')])
+        # tank_contents: starting fuel per tank in lb (None = the XML's <contents>; LAG's f16.xml fills the two internal
+        # tanks with 1,500 lb each of their 3,486 lb capacity). Same as setting propulsion/tank[i]/contents-lbs in
+        # JSBSim before RunIC (JSBSimF16Model does that with the same config key, fuel_tanks_lbs).
+        if tank_contents is not None:
+            for k, lbs in enumerate(tank_contents):
+                self.tank_init[k] = float(lbs)
         self._engine_tables(os.path.join(data_dir, 'engine', eng.get('file') + '.xml'))
 
         aero = root.find('aerodynamics')
@@ -966,7 +972,9 @@ class LAGF16Model:
         from models.jsbsim_f16_model import bridge_commands
         self._bridge = bridge_commands
         self.config, self.n, self.device = config, n, torch.device(device)
-        self.sim = LAGF16(n, device)
+        # fuel_tanks_lbs: starting fuel per tank, e.g. [3486, 3486] = the F-16's full internal fuel (6,972 lb) instead of
+        # LAG's 1,500 + 1,500. Off by default, so existing configs are unchanged.
+        self.sim = LAGF16(n, device, tank_contents=getattr(config, 'fuel_tanks_lbs', None))
         # cuda_graph: replay the whole sim step as one CUDA Graph (lag_f16_graph.py; same numbers, fewer launches)
         if getattr(config, 'cuda_graph', False) and self.device.type == 'cuda':    # (on the CPU there is nothing to capture)
             from .lag_f16_graph import GraphStep

@@ -9,7 +9,8 @@ in the port on the GPU. Every second it records each aircraft's state in all thr
 (worst and 90th percentile over aircraft still in the model's range) for port-CPU vs JSBSim, port-GPU vs JSBSim and
 port-CPU vs port-GPU, and which part of the envelope was flown (AoA, Mach, altitude, load factor).
 
-    python renders/lag_transfer/robust/scripts/parity_wide.py [aircraft=64] [seconds=300] [seed=0] [fbw=1] [out=<.pt>]
+    python renders/lag_transfer/robust/scripts/parity_wide.py [aircraft=64] [seconds=300] [seed=0] [fbw=1] [fuel=3486,3486] [out=<.pt>]
+fuel: starting fuel per tank (lb) on both sides (default: f16.xml, 1,500 lb in each internal tank).
 fbw=1: fcs/fbw-override 1 (commands go to the surfaces, as parity_lag_f16.py); fbw=0: through the F-16's flight
 control laws, as LAG's tasks fly (HeadingTask and the combat tasks leave fbw-override at 0).
 An aircraft is left out from the second JSBSim reports it below 1,000 ft or a NaN state.
@@ -31,6 +32,8 @@ import parity_lag_f16 as P  # noqa: E402
 sys.argv = _argv
 N, SECONDS, SEED = int(opts.get('aircraft', 64)), float(opts.get('seconds', 300)), int(opts.get('seed', 0))
 FBW_OVERRIDE = float(opts.get('fbw', 1))
+FUEL = [float(x) for x in opts['fuel'].split(',')] if 'fuel' in opts else None
+P.FUEL = FUEL                                     # P.jsb sets the JSBSim tanks from it before RunIC
 OUT = opts.get('out', os.path.join(HERE, '..', 'results', 'plan', 'E1',
                                    f'parity_wide_{N}x{SECONDS:.0f}s_seed{SEED}_fbw{FBW_OVERRIDE:.0f}.pt'))
 STATE = ('position/lat-geod-rad', 'position/long-gc-rad', 'position/h-sl-ft', 'attitude/phi-rad', 'attitude/theta-rad',
@@ -72,7 +75,7 @@ def port_state(port):
 
 def make_port(dev, fdms):
     k = len(fdms)
-    port = LAGF16(k, dev)
+    port = LAGF16(k, dev, tank_contents=P.FUEL)
     st = [torch.tensor([f[p] for f in fdms], dtype=torch.float64) for p in STATE]
     port.reset(torch.ones(k, dtype=torch.bool, device=dev), *st)
     port.bus['fcs/fbw-override'] = torch.full((k,), FBW_OVERRIDE, dtype=torch.float64, device=dev)

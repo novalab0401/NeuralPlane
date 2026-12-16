@@ -16,7 +16,8 @@ Reported: position gaps over time for jsbsim vs cpu / cuda / jsbsim_pert and cpu
 error of target altitude and bank, aircraft lost) of each simulator, with paired per-aircraft differences against
 jsbsim and their 90% bootstrap intervals.
 
-    python parity_long_closed.py [aircraft=64] [seconds=600] [seed=0] [perturb=1e-9] [out=<.pt>]
+    python parity_long_closed.py [aircraft=64] [seconds=600] [seed=0] [perturb=1e-9] [fuel=3486,3486] [out=<.pt>]
+fuel: starting fuel per tank (lb) on all four simulators (default: f16.xml, 1,500 + 1,500 lb, as LAG).
 """
 import os
 import sys
@@ -36,9 +37,12 @@ import parity_wide as PW  # noqa: E402
 sys.argv = _argv
 P = PW.P
 PW.FBW_OVERRIDE = 0.0
+FUEL = [float(x) for x in opts['fuel'].split(',')] if 'fuel' in opts else None
+P.FUEL = FUEL                                       # P.jsb and PW.make_port read it
 N, SECONDS, SEED = int(opts.get('aircraft', 64)), float(opts.get('seconds', 600)), int(opts.get('seed', 0))
 EPS = float(opts.get('perturb', 1e-9))
-OUT = opts.get('out', os.path.join(HERE, '..', 'results', f'parity_long_closed_{N}x{SECONDS:.0f}s_seed{SEED}_fbw0.pt'))
+_FTAG = '' if FUEL is None else '_fuel' + '-'.join(f'{x:g}' for x in FUEL)
+OUT = opts.get('out', os.path.join(HERE, '..', 'results', f'parity_long_closed_{N}x{SECONDS:.0f}s_seed{SEED}_fbw0{_FTAG}.pt'))
 OPEN = os.path.join(HERE, '..', 'results', f'parity_long_{N}x{SECONDS:.0f}s_seed{SEED}_fbw0.pt')
 WIND = ('atmosphere/wind-north-fps', 'atmosphere/wind-east-fps', 'atmosphere/wind-down-fps')
 PILOT_IN = ('position/h-sl-ft', 'attitude/theta-rad', 'attitude/phi-rad', 'velocities/q-rad_sec', 'velocities/p-rad_sec')
@@ -142,7 +146,9 @@ def main():
     lines = [f'parity_long_closed: {N} aircraft, {SECONDS:.0f} s, seed {SEED}, fbw-override 0, every simulator flown by '
              f'its own copy of the parity_long pilot (closed loop); jsbsim_pert = jsbsim with +-{EPS:g} ft/s wind '
              f'every 0.2 s; devices {list(ports)}']
-    if os.path.exists(OPEN):                                          # the JSBSim flight is the open-loop run's
+    if FUEL is not None:
+        lines.append(f'fuel per tank {FUEL} lb on all simulators (the open-loop run used f16.xml fuel; no identity check)')
+    elif os.path.exists(OPEN):                                        # the JSBSim flight is the open-loop run's
         J0 = torch.load(OPEN, weights_only=False)['rec']['jsbsim']
         d = np.abs(J0 - rec['jsbsim']).max()
         lines.append(f'check: this run\'s jsbsim vs parity_long open-loop jsbsim, largest state difference {d:.3g} '

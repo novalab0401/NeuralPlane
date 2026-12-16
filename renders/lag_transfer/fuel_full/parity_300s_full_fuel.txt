@@ -1,0 +1,59 @@
+/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/scripts/parity_lag_f16.py:21: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+  import jsbsim  # noqa: E402
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+Failed to untie property CDdHT
+JSBSim is not the owner of this property.
+4 aircraft, 300 s, port on cpu, fuel per tank [3486.0, 3486.0]
+after the first step: largest |port - JSBSim| (and the size of the value)
+  position/lat-geod-rad              0.000e+00   (1.047)
+  position/long-gc-rad               0.000e+00   (2.094)
+  position/h-sl-ft                   3.725e-09   (3.2e+04)
+  attitude/phi-rad                   6.592e-17   (4.04e-10)
+  attitude/theta-rad                 2.498e-16   (6.356e-07)
+  attitude/psi-rad                   1.057e-13   (5.236)
+  velocities/u-fps                   1.137e-13   (799.9)
+  velocities/v-fps                   2.558e-13   (0.001681)
+  velocities/w-fps                   1.137e-13   (0.4333)
+  velocities/p-rad_sec               4.089e-17   (2.867e-11)
+  velocities/q-rad_sec               2.602e-18   (0.002101)
+  velocities/r-rad_sec               2.795e-17   (5.125e-12)
+  aero/alpha-rad                     1.624e-16   (0.0008668)
+  aero/beta-rad                      3.655e-16   (2.11e-06)
+  velocities/mach                    1.366e-14   (0.8111)
+  aero/qbar-psf                      3.678e-11   (269.2)
+  fcs/elevator-pos-rad               3.469e-17   (0.02684)
+  fcs/aileron-pos-rad                0.000e+00   (0.375)
+  fcs/rudder-pos-rad                 1.388e-17   (0.03615)
+  fcs/lef-pos-rad                    0.000e+00   (0)
+  fcs/flaperon-mix-rad               6.939e-17   (0.09392)
+  propulsion/engine/thrust-lbs       5.903e-10   (7136)
+  forces/fbx-aero-lbs                1.855e-10   (1542)
+  forces/fbz-aero-lbs                8.677e-10   (6637)
+  moments/l-aero-lbsft               6.221e-09   (4.6e+04)
+  moments/m-aero-lbsft               2.688e-09   (1.937e+04)
+  moments/n-aero-lbsft               3.871e-09   (2.177e+04)
+  accelerations/n-pilot-z-norm       1.166e-15   (0.2797)
+  inertia/weight-lbs                 0.000e+00   (2.46e+04)
+  velocities/vc-kts                  1.887e-11   (295.7)
+drift over time (worst aircraft): t s | position ft | altitude ft | u ft/s | heading deg | pitch deg | roll deg
+           1 |  4.646e-09 |          0 |  3.524e-12 |  6.107e-13 |  1.848e-12 |  4.421e-13
+           2 |  4.646e-09 |          0 |  1.302e-11 |  2.023e-12 |  3.378e-12 |  1.024e-12
+           5 |  8.781e-09 |  7.451e-09 |  1.891e-10 |  1.399e-11 |  1.888e-11 |  1.421e-11
+          10 |  3.725e-09 |  3.725e-09 |  8.015e-12 |  3.715e-11 |  2.122e-11 |  4.318e-11
+          20 |  4.646e-09 |  3.725e-09 |   1.63e-10 |  3.279e-10 |  1.345e-11 |  3.093e-10
+          30 |  9.933e-09 |  7.451e-09 |  4.394e-11 |  1.205e-10 |  2.709e-11 |  6.645e-11
+          60 |  2.265e-08 |  1.118e-08 |  3.715e-08 |  9.731e-10 |  3.265e-09 |  1.392e-09
+          90 |       2226 |       2150 |      271.1 |      56.24 |      20.88 |      11.86
+         120 |  1.715e+04 |  1.247e+04 |      446.2 |      49.06 |      85.31 |        243
+         180 |  2.752e+04 |  2.019e+04 |      224.7 |      125.6 |      45.43 |      277.4
+         240 |        nan |        nan |        nan |        nan |        nan |        nan
+         300 |        nan |        nan |        nan |        nan |        nan |        nan

@@ -142,6 +142,10 @@ class JSBSimF16Model:
                   'ic/p-rad_sec': p, 'ic/q-rad_sec': q, 'ic/r-rad_sec': r, 'ic/roc-fpm': 0.0}
             for key, value in ic.items():
                 f[key] = float(value)
+            # fuel_tanks_lbs: starting fuel per tank (lb), set before RunIC so mass, CG and inertia start from it,
+            # as LAGF16(tank_contents=...) does. Off by default (LAG's f16.xml: 1,500 lb in each internal tank).
+            for k, lbs in enumerate(getattr(self.config, 'fuel_tanks_lbs', None) or []):
+                f[f'propulsion/tank[{k}]/contents-lbs'] = float(lbs)
             if not f.run_ic():
                 raise RuntimeError('JSBSim failed to init simulation conditions.')
             propulsion = f.get_propulsion()
