@@ -1,0 +1,212 @@
+{
+ "name": "r4-SL_bt7-40_vs_bt_seed23",
+ "red": "bvr_r4_slfire_bt7/40",
+ "blue": "bt",
+ "red_label": "r4-SL_bt7/40",
+ "blue_label": "bt",
+ "config": "bvr_attack_bt",
+ "overrides": {
+  "opponent": "self",
+  "missiles": [
+   4,
+   4
+  ]
+ },
+ "seed": 23,
+ "hz": 20.0,
+ "created": "2026-12-16T17:03:42",
+ "fights": [
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_00.json",
+   "fight": 0,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 206.0,
+   "start_range_km": 34.4,
+   "shots": {
+    "red": 2,
+    "blue": 3
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_01.json",
+   "fight": 1,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 197.0,
+   "start_range_km": 55.6,
+   "shots": {
+    "red": 2,
+    "blue": 1
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_02.json",
+   "fight": 2,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 182.0,
+   "start_range_km": 51.6,
+   "shots": {
+    "red": 2,
+    "blue": 0
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_03.json",
+   "fight": 3,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 196.0,
+   "start_range_km": 51.5,
+   "shots": {
+    "red": 2,
+    "blue": 4
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_04.json",
+   "fight": 4,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 56.0,
+   "start_range_km": 34.8,
+   "shots": {
+    "red": 1,
+    "blue": 0
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_05.json",
+   "fight": 5,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 64.0,
+   "start_range_km": 30.2,
+   "shots": {
+    "red": 1,
+    "blue": 2
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_06.json",
+   "fight": 6,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 189.0,
+   "start_range_km": 54.9,
+   "shots": {
+    "red": 2,
+    "blue": 2
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_07.json",
+   "fight": 7,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 38.0,
+   "start_range_km": 35.3,
+   "shots": {
+    "red": 1,
+    "blue": 0
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_08.json",
+   "fight": 8,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 165.0,
+   "start_range_km": 32.2,
+   "shots": {
+    "red": 2,
+    "blue": 2
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_09.json",
+   "fight": 9,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 79.0,
+   "start_range_km": 52.2,
+   "shots": {
+    "red": 1,
+    "blue": 0
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_10.json",
+   "fight": 10,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 87.0,
+   "start_range_km": 38.9,
+   "shots": {
+    "red": 1,
+    "blue": 1
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  },
+  {
+   "file": "r4-SL_bt7-40_vs_bt_seed23/fight_11.json",
+   "fight": 11,
+   "outcome": "red",
+   "end_text": "RED 승리",
+   "duration": 79.0,
+   "start_range_km": 36.7,
+   "shots": {
+    "red": 1,
+    "blue": 1
+   },
+   "hits": {
+    "red": 1,
+    "blue": 0
+   }
+  }
+ ]
+}

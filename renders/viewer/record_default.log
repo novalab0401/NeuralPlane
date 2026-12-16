@@ -1,0 +1,102 @@
+red: bvr_r4_slfire_bt7/40  /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_40/actor_latest.pt
+blue: bvr_attack_bt/49  /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_05-55-38_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt/episode_49/actor_latest.pt
+  t=  0 s  fights over 0/24  1 s
+  t= 30 s  fights over 0/24  13 s
+  t= 60 s  fights over 0/24  26 s
+  t= 90 s  fights over 1/24  39 s
+  t=120 s  fights over 3/24  51 s
+  t=150 s  fights over 4/24  64 s
+  t=180 s  fights over 4/24  77 s
+  t=210 s  fights over 4/24  89 s
+  t=240 s  fights over 4/24  102 s
+  t=270 s  fights over 5/24  114 s
+simulated in 127 s, writing JSON
+fight  0: 무승부 — 시간 초과         300.0 s  start 55.5 km  shots R1/B3  hits R0/B0
+fight  1: RED 승리               92.0 s  start 56.6 km  shots R2/B1  hits R1/B0
+fight  2: 무승부 — 시간 초과         300.0 s  start 41.2 km  shots R1/B4  hits R0/B0
+fight  3: 무승부 — 시간 초과         300.0 s  start 41.9 km  shots R1/B4  hits R0/B0
+fight  4: 무승부 — 시간 초과         300.0 s  start 34.7 km  shots R1/B4  hits R0/B0
+fight  5: 무승부 — 시간 초과         300.0 s  start 45.4 km  shots R1/B3  hits R0/B0
+fight  6: 무승부 — 시간 초과         300.0 s  start 41.8 km  shots R2/B4  hits R0/B0
+fight  7: 무승부 — 시간 초과         300.0 s  start 55.0 km  shots R1/B3  hits R0/B0
+fight  8: 무승부 — 시간 초과         300.0 s  start 55.8 km  shots R2/B4  hits R0/B0
+fight  9: 무승부 — 시간 초과         300.0 s  start 52.9 km  shots R1/B3  hits R0/B0
+fight 10: 무승부 — 시간 초과         300.0 s  start 50.8 km  shots R4/B2  hits R0/B0
+fight 11: 무승부 — 시간 초과         300.0 s  start 53.8 km  shots R1/B3  hits R0/B0
+fight 12: 무승부 — 시간 초과         300.0 s  start 43.5 km  shots R1/B4  hits R0/B0
+fight 13: 무승부 — 시간 초과         300.0 s  start 38.2 km  shots R1/B4  hits R0/B0
+fight 14: 무승부 — 시간 초과         300.0 s  start 51.1 km  shots R1/B3  hits R0/B0
+fight 15: RED 승리              295.0 s  start 43.1 km  shots R3/B4  hits R1/B0
+fight 16: 무승부 — 시간 초과         300.0 s  start 51.8 km  shots R1/B4  hits R0/B0
+fight 17: 무승부 — 시간 초과         300.0 s  start 31.6 km  shots R1/B4  hits R0/B0
+fight 18: RED 승리              126.0 s  start 32.7 km  shots R2/B2  hits R1/B0
+fight 19: 무승부 — 시간 초과         300.0 s  start 38.5 km  shots R1/B4  hits R0/B0
+fight 20: RED 승리               95.0 s  start 56.8 km  shots R2/B1  hits R1/B0
+fight 21: 무승부 — 시간 초과         300.0 s  start 56.2 km  shots R1/B3  hits R0/B0
+fight 22: RED 승리               68.0 s  start 31.1 km  shots R1/B0  hits R1/B0
+fight 23: RED 승리              265.0 s  start 42.6 km  shots R3/B3  hits R1/B0
+outcomes: {'draw': 18, 'red': 6}
+saved /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/viewer/fights/r4-SL_bt7-40_vs_attack_bt-49_seed23  (2 runs in fights/index.json)
+red: bvr_r4_slfire_bt7/40  /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_40/actor_latest.pt
+blue: bvr_r4_slfire_bt7/40  /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_40/actor_latest.pt
+  t=  0 s  fights over 0/24  1 s
+  t= 30 s  fights over 0/24  13 s
+  t= 60 s  fights over 0/24  26 s
+  t= 90 s  fights over 6/24  38 s
+  t=120 s  fights over 7/24  51 s
+  t=150 s  fights over 7/24  63 s
+  t=180 s  fights over 13/24  76 s
+  t=210 s  fights over 16/24  89 s
+  t=240 s  fights over 19/24  102 s
+  t=270 s  fights over 21/24  114 s
+simulated in 127 s, writing JSON
+fight  0: 양쪽 모두 격추            265.0 s  start 55.5 km  shots R2/B3  hits R1/B1
+fight  1: RED 승리               87.0 s  start 56.6 km  shots R1/B0  hits R1/B0
+fight  2: RED 승리              229.0 s  start 41.2 km  shots R4/B0  hits R1/B0
+fight  3: BLUE 승리             202.0 s  start 41.9 km  shots R0/B3  hits R0/B1
+fight  4: 무승부 — 시간 초과         300.0 s  start 34.7 km  shots R3/B1  hits R0/B0
+fight  5: RED 승리              224.0 s  start 45.4 km  shots R1/B3  hits R1/B0
+fight  6: BLUE 승리             194.0 s  start 41.8 km  shots R0/B3  hits R0/B1
+fight  7: 무승부 — 시간 초과         300.0 s  start 55.0 km  shots R0/B4  hits R0/B0
+fight  8: RED 승리               83.0 s  start 55.8 km  shots R1/B0  hits R1/B0
+fight  9: RED 승리              208.0 s  start 52.9 km  shots R2/B2  hits R1/B0
+fight 10: 무승부 — 시간 초과         300.0 s  start 50.8 km  shots R3/B3  hits R0/B0
+fight 11: BLUE 승리             169.0 s  start 53.8 km  shots R0/B3  hits R0/B1
+fight 12: BLUE 승리             168.0 s  start 43.5 km  shots R0/B2  hits R0/B1
+fight 13: RED 승리              166.0 s  start 38.2 km  shots R2/B0  hits R1/B0
+fight 14: BLUE 승리             180.0 s  start 51.1 km  shots R0/B3  hits R0/B1
+fight 15: BLUE 승리             250.0 s  start 43.1 km  shots R0/B4  hits R0/B1
+fight 16: BLUE 승리              91.0 s  start 51.8 km  shots R0/B1  hits R0/B1
+fight 17: BLUE 승리             163.0 s  start 31.6 km  shots R1/B2  hits R0/B1
+fight 18: RED 승리              178.0 s  start 32.7 km  shots R4/B0  hits R1/B0
+fight 19: RED 승리               88.0 s  start 38.5 km  shots R1/B0  hits R1/B0
+fight 20: RED 승리               83.0 s  start 56.8 km  shots R1/B0  hits R1/B0
+fight 21: BLUE 승리              91.0 s  start 56.2 km  shots R0/B1  hits R0/B1
+fight 22: BLUE 승리             226.0 s  start 31.1 km  shots R1/B4  hits R0/B1
+fight 23: RED 승리              106.0 s  start 42.6 km  shots R1/B0  hits R1/B0
+outcomes: {'both_lost': 1, 'red': 10, 'blue': 10, 'draw': 3}
+saved /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/viewer/fights/r4-SL_bt7-40_vs_r4-SL_bt7-40_seed23  (3 runs in fights/index.json)
+red: bvr_r4_slfire_bt7/40  /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_40/actor_latest.pt
+blue: bt
+  t=  0 s  fights over 0/12  1 s
+  t= 30 s  fights over 0/12  13 s
+  t= 60 s  fights over 2/12  26 s
+  t= 90 s  fights over 6/12  38 s
+  t=120 s  fights over 6/12  51 s
+  t=150 s  fights over 6/12  64 s
+  t=180 s  fights over 7/12  76 s
+simulated in 87 s, writing JSON
+fight  0: RED 승리              206.0 s  start 34.4 km  shots R2/B3  hits R1/B0
+fight  1: RED 승리              197.0 s  start 55.6 km  shots R2/B1  hits R1/B0
+fight  2: RED 승리              182.0 s  start 51.6 km  shots R2/B0  hits R1/B0
+fight  3: RED 승리              196.0 s  start 51.5 km  shots R2/B4  hits R1/B0
+fight  4: RED 승리               56.0 s  start 34.8 km  shots R1/B0  hits R1/B0
+fight  5: RED 승리               64.0 s  start 30.2 km  shots R1/B2  hits R1/B0
+fight  6: RED 승리              189.0 s  start 54.9 km  shots R2/B2  hits R1/B0
+fight  7: RED 승리               38.0 s  start 35.3 km  shots R1/B0  hits R1/B0
+fight  8: RED 승리              165.0 s  start 32.2 km  shots R2/B2  hits R1/B0
+fight  9: RED 승리               79.0 s  start 52.2 km  shots R1/B0  hits R1/B0
+fight 10: RED 승리               87.0 s  start 38.9 km  shots R1/B1  hits R1/B0
+fight 11: RED 승리               79.0 s  start 36.7 km  shots R1/B1  hits R1/B0
+outcomes: {'red': 12}
+saved /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/viewer/fights/r4-SL_bt7-40_vs_bt_seed23  (4 runs in fights/index.json)

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>BVR 교전 리플레이</title>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<style>
+  :root { --red:#ff5a5a; --blue:#4aa8ff; --panel:rgba(14,20,30,0.86); --line:#2a3646; --text:#dfe6ee; --dim:#8a97a6; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:#0b111a; color:var(--text); font:13px/1.45 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif; overflow:hidden; }
+  #view { position:absolute; inset:0; }
+  #labels { position:absolute; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .panel { position:absolute; z-index:2; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  #top { top:8px; left:8px; right:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:6px 10px; }
+  #top b.title { font-size:14px; margin-right:6px; }
+  select, button, input[type=file] { background:#1a2533; color:var(--text); border:1px solid #34445a; border-radius:5px; padding:3px 7px; font:inherit; }
+  button { cursor:pointer; }
+  button:hover { background:#24344a; }
+  button.on { background:#2f4d73; border-color:#5d88c0; }
+  #fightSel { min-width:420px; }
+  #left { z-index:2; top:52px; left:8px; width:300px; display:flex; flex-direction:column; gap:8px; background:none; border:none; padding:0; }
+  .ac { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 10px; border-left:4px solid; }
+  .ac.red { border-left-color:var(--red); } .ac.blue { border-left-color:var(--blue); }
+  .ac .hdr { display:flex; justify-content:space-between; font-weight:600; margin-bottom:4px; }
+  .ac .hdr .st { font-weight:400; font-size:12px; }
+  .grid2 { display:grid; grid-template-columns:auto 1fr auto 1fr; gap:1px 8px; font-size:12px; }
+  .grid2 span:nth-child(odd) { color:var(--dim); }
+  .ammo { letter-spacing:2px; font-size:14px; }
+  .flags { display:flex; flex-wrap:wrap; gap:4px; margin:5px 0 3px; }
+  .flag { font-size:11px; padding:0 6px; border-radius:9px; border:1px solid #3a4a5e; color:#6d7b8b; }
+  .flag.on { color:#111; background:#ffd34d; border-color:#ffd34d; }
+  .flag.on.warn { background:#ff7b4d; border-color:#ff7b4d; }
+  .flag.on.good { background:#6fdc8c; border-color:#6fdc8c; }
+  .dec { font-size:12px; border-top:1px solid var(--line); margin-top:5px; padding-top:4px; }
+  .dec .k { color:var(--dim); }
+  .geo { font-size:12px; border-top:1px solid var(--line); margin-top:5px; padding-top:4px; }
+  #center { top:52px; left:50%; transform:translateX(-50%); text-align:center; padding:5px 14px; }
+  #center .big { font-size:22px; font-weight:700; }
+  #center .sub { color:var(--dim); font-size:12px; }
+  #right { top:52px; right:8px; width:330px; bottom:218px; display:flex; flex-direction:column; }
+  #right h4 { margin:2px 0 6px; font-size:13px; }
+  #events { overflow-y:auto; flex:1; font-size:12px; margin:0; padding:0; list-style:none; }
+  #events li { padding:3px 5px; border-radius:4px; cursor:pointer; border-left:3px solid transparent; margin-bottom:1px; }
+  #events li:hover { background:#1d2a3a; }
+  #events li.future { opacity:0.38; }
+  #events li.red { border-left-color:var(--red); } #events li.blue { border-left-color:var(--blue); }
+  #events li.now { background:#26374d; }
+  #events li .t { color:var(--dim); display:inline-block; width:46px; }
+  #opts { border-top:1px solid var(--line); margin-top:6px; padding-top:6px; display:grid; grid-template-columns:auto 1fr; gap:4px 8px; font-size:12px; align-items:center; }
+  #bottom { left:8px; right:8px; bottom:8px; height:202px; padding:6px 10px; }
+  #chart { width:100%; height:124px; display:block; cursor:crosshair; }
+  #tlwrap { position:relative; margin-top:4px; height:16px; }
+  #timeline { width:100%; margin:0; }
+  #marks { position:absolute; left:0; right:0; top:-6px; height:6px; pointer-events:none; }
+  #marks i { position:absolute; width:2px; height:7px; }
+  #ctrl { display:flex; gap:6px; align-items:center; margin-top:6px; flex-wrap:wrap; }
+  #ctrl .time { font-variant-numeric:tabular-nums; min-width:120px; font-weight:600; }
+  #ctrl .sep { width:1px; height:18px; background:var(--line); margin:0 4px; }
+  .lbl { font-size:11px; line-height:1.25; padding:1px 4px 1px 10px; white-space:nowrap; text-shadow:0 0 3px #000,0 0 3px #000; }
+  .lbl.red { color:#ffb0b0; } .lbl.blue { color:#b8dcff; }
+  .lbl.m { font-size:10px; opacity:0.95; }
+  .lbl.m.red { color:#ffcf8a; } .lbl.m.blue { color:#a8fff0; }
+  .lbl.n { font-size:16px; font-weight:700; color:#cfd8e3; padding:0; }
+  #help { display:none; top:52px; left:50%; transform:translateX(-50%); width:560px; z-index:5; font-size:13px; }
+  #help table td { padding:2px 8px; } #help kbd { background:#26364a; border-radius:3px; padding:0 5px; }
+  #drop { display:none; position:absolute; inset:0; background:rgba(40,90,160,0.25); border:3px dashed #5d9be0; z-index:9;
+          align-items:center; justify-content:center; font-size:24px; }
+  #msg { top:50%; left:50%; transform:translate(-50%,-50%); display:none; z-index:6; max-width:600px; }
+  .legend { font-size:11px; color:var(--dim); }
+  .tabs { display:flex; gap:4px; margin-bottom:6px; } .tabs button { flex:1; }
+  #mtab { overflow-y:auto; flex:1; font-size:12px; display:none; }
+  .mc { border:1px solid var(--line); border-left:3px solid; border-radius:5px; padding:4px 6px; margin-bottom:5px; cursor:pointer; }
+  .mc:hover { background:#1d2a3a; } .mc.red { border-left-color:#ffa040; } .mc.blue { border-left-color:#40ffd8; }
+  .mc .r1 { display:flex; justify-content:space-between; font-weight:600; }
+  .mc .k { color:var(--dim); }
+  .res-hit { color:#ff6b6b; } .res-miss { color:#9aa7b5; } .res-flying { color:#ffd34d; }
+  .tac i { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 3px 0 6px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="labels"></div>
+
+<div id="top" class="panel">
+  <b class="title">BVR 교전 리플레이</b>
+  <select id="runSel" title="녹화 묶음"></select>
+  <select id="outSel" title="결과로 거르기">
+    <option value="">결과: 전체</option><option value="draw">무승부</option><option value="red">RED 승</option>
+    <option value="blue">BLUE 승</option><option value="both_lost">양쪽 격추</option>
+  </select>
+  <select id="fightSel" title="교전"></select>
+  <button id="prevFight" title="이전 교전">◀</button><button id="nextFight" title="다음 교전">▶</button>
+  <label><input type="file" id="fileIn" accept=".json" style="display:none"><button onclick="document.getElementById('fileIn').click()">파일 열기</button></label>
+  <span style="flex:1"></span>
+  <button id="helpBtn">도움말 (H)</button>
+</div>
+
+<div id="left" class="panel">
+  <div class="ac red" id="ac_red"></div>
+  <div class="ac blue" id="ac_blue"></div>
+</div>
+
+<div id="center" class="panel">
+  <div class="big" id="rangeTxt">—</div>
+  <div class="sub" id="rangeSub">두 기체 사이 거리</div>
+</div>
+
+<div id="right" class="panel">
+  <h4 id="endTxt">사건 목록</h4>
+  <div class="tabs"><button id="tabEv" class="on">사건 목록</button><button id="tabMs">미사일 표</button></div>
+  <ul id="events"></ul>
+  <div id="mtab"></div>
+  <div id="opts">
+    <span>기체 크기</span><span><input type="range" id="scaleIn" min="1" max="150" value="60" style="width:130px"> <b id="scaleTxt">×60</b></span>
+    <span>궤적 길이</span><span><select id="trailIn"><option value="15">15초</option><option value="30">30초</option><option value="60" selected>60초</option><option value="120">120초</option><option value="1e9">전체</option></select></span>
+    <span>고도 과장</span><span><select id="vexIn"><option value="1" selected>×1 (실제)</option><option value="2">×2</option><option value="3">×3</option><option value="5">×5</option></select></span>
+    <span>표시</span><span>
+      <label><input type="checkbox" id="showLbl" checked>이름표</label>
+      <label><input type="checkbox" id="showDrop" checked>수직선·그림자</label>
+      <label><input type="checkbox" id="showOld" checked>끝난 미사일</label></span>
+    <span class="legend" style="grid-column:1/3">격자 한 칸 = 10 km · 노란 선 = 미사일 탐색기가 표적을 잡음</span>
+  </div>
+</div>
+
+<div id="bottom" class="panel">
+  <canvas id="chart"></canvas>
+  <div id="tlwrap"><div id="marks"></div><input type="range" id="timeline" min="0" max="300" step="0.05" value="0"></div>
+  <div id="ctrl">
+    <button id="playBtn" style="min-width:64px">▶ 재생</button>
+    <span class="time" id="timeTxt">0.0 / 0.0 s</span>
+    <select id="speedSel"><option>0.25</option><option>0.5</option><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option></select><span class="legend">배속</span>
+    <span class="sep"></span>
+    <span class="legend">카메라</span>
+    <button data-cam="free" class="cam on">자유 (1)</button>
+    <button data-cam="red" class="cam">RED 따라가기 (2)</button>
+    <button data-cam="blue" class="cam">BLUE 따라가기 (3)</button>
+    <button data-cam="padR" class="cam">RED 뒤에서 적 보기 (4)</button>
+    <button data-cam="padB" class="cam">BLUE 뒤에서 적 보기 (5)</button>
+    <button data-cam="msl" class="cam">미사일 (6)</button>
+    <span class="sep"></span>
+    <button id="topBtn">위에서 (T)</button>
+    <button id="fitBtn">전체 보기 (F)</button>
+    <span class="sep"></span>
+    <span class="legend tac">그래프의 기수 띠:<i style="background:#f2994a"></i>접근 (0·30°)<i style="background:#f2c94c"></i>크랭크 (60°)<i style="background:#b39ddb"></i>빔 (90°)<i style="background:#6b7a8c"></i>이탈 (135·180°)</span>
+  </div>
+</div>
+
+<div id="help" class="panel">
+  <b>조작</b>
+  <table>
+    <tr><td>마우스 왼쪽 끌기</td><td>시점 회전</td></tr>
+    <tr><td>마우스 휠</td><td>확대 / 축소</td></tr>
+    <tr><td>마우스 오른쪽 끌기</td><td>시점 이동</td></tr>
+    <tr><td><kbd>Space</kbd></td><td>재생 / 멈춤</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>1초 뒤로 / 앞으로 (Shift: 10초)</td></tr>
+    <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>배속 낮추기 / 높이기</td></tr>
+    <tr><td><kbd>1</kbd>–<kbd>6</kbd></td><td>카메라: 자유, RED·BLUE 따라가기, RED·BLUE 뒤에서 적 보기, 미사일</td></tr>
+    <tr><td><kbd>T</kbd> <kbd>F</kbd></td><td>위에서 보기, 전체 보기</td></tr>
+    <tr><td><kbd>N</kbd> <kbd>P</kbd></td><td>다음 / 이전 교전</td></tr>
+  </table>
+  <p style="margin:6px 0 0">사건 목록이나 아래 그래프를 누르면 그 시각으로 갑니다. "따라가기" 중에도 마우스로 기체 주위를 돌려 볼 수 있습니다.
+  "뒤에서 적 보기"는 내 기체 뒤에서 적기 쪽을 바라보는 시점입니다 (Tacview의 padlock).</p>
+  <p class="legend" style="margin:6px 0 0">패널 용어 — 적 방향: 내 기수에서 적까지의 각도(0° = 정면). 적 기수: 적의 기수가 나를 향한 정도(0° = 나를 향해 날아옴, 180° = 등을 보임).
+  정책의 선택: 1초마다 고르는 기수 방향(적 방향 기준), 상승각, 속도, 발사.</p>
+</div>
+<div id="msg" class="panel"></div>
+<div id="drop">교전 JSON 파일을 놓으세요</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const $ = id => document.getElementById(id);
+const FT = 0.3048, rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+const COL = { red: 0xff5a5a, blue: 0x4aa8ff, redM: 0xffa040, blueM: 0x40ffd8 };
+const SIDES = ['red', 'blue'];
+const TAC_COL = ['#f2994a', '#f2c94c', '#b39ddb', '#6b7a8c'];
+const tacOf = h => { const a = Math.abs(h); return a <= 30 ? 0 : a <= 60 ? 1 : a <= 90 ? 2 : 3; };
+const NODE_KO = { last_ditch:'최후 회피', notch:'노치', drag:'드래그 (등 돌려 이탈)', shoot:'사격', support:'미사일 지원',
+  winchester_run:'탄 소진 → 이탈', winchester_press:'탄 소진 → 계속 접근', intercept:'요격 접근', skate:'스케이트 (발사 후 이탈)' };
+
+// ------------------------------------------------------------------ three.js scene
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+view.appendChild(renderer.domElement);
+const labelRenderer = new CSS2DRenderer({ element: $('labels') });
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0e1724);
+scene.fog = new THREE.Fog(0x0e1724, 250, 700);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.005, 3000);
+camera.position.set(0, 40, 60);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = true;
+scene.add(new THREE.HemisphereLight(0xcfe4ff, 0x203020, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(30, 80, 20); scene.add(sun);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshBasicMaterial({ color: 0x15241c }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; scene.add(ground);
+const grid = new THREE.GridHelper(600, 60, 0x3c5a48, 0x26392f); scene.add(grid);
+const northArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0.05, 0), 12, 0x8796a8, 2.0, 1.2);
+scene.add(northArrow);
+const nLabel = mkLabel('N', 'lbl n'); nLabel.position.set(0, 0.5, -14); scene.add(nLabel);
+
+function mkLabel(text, cls) {
+  const div = document.createElement('div'); div.className = cls; div.innerHTML = text;
+  const o = new CSS2DObject(div); o.center.set(0, 1); return o;
+}
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h); labelRenderer.setSize(w, h);
+  camera.aspect = w / h;
+  // put the projection centre in the middle of the area the panels leave free
+  const L = 316, R = w > 1200 ? 346 : 0, T = 52, B = 218;
+  const cx = (L + (w - R)) / 2, cy = (T + (h - B)) / 2;
+  camera.setViewOffset(w, h, -(cx - w / 2), -(cy - h / 2), w, h);
+  drawChartBase();
+}
+window.addEventListener('resize', resize);
+
+// ------------------------------------------------------------------ models
+function tri(pts) {      // flat list of [x,y,z] triangles -> double-sided geometry
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3));
+  g.computeVertexNormals(); return g;
+}
+function makeJet(color) {       // nose +x, up +y, right wing +z; about 1 unit long
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color, metalness: 0.25, roughness: 0.55, flatShading: true, side: THREE.DoubleSide });
+  const fus = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.75, 8), mat); fus.rotation.z = -Math.PI / 2; fus.position.x = -0.05;
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.28, 8), mat); nose.rotation.z = -Math.PI / 2; nose.position.x = 0.465;
+  const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshStandardMaterial({ color: 0x223344, metalness: 0.6, roughness: 0.2 }));
+  canopy.position.set(0.22, 0.045, 0); canopy.scale.set(2.2, 1, 1);
+  const wing = new THREE.Mesh(tri([[0.18, 0, 0.04], [-0.2, 0, 0.47], [-0.3, 0, 0.47], [0.18, 0, -0.04], [-0.2, 0, -0.47], [-0.3, 0, -0.47],
+    [0.18, 0, 0.04], [-0.3, 0, 0.47], [-0.3, 0, 0.04], [0.18, 0, -0.04], [-0.3, 0, -0.47], [-0.3, 0, -0.04]]), mat);
+  const htail = new THREE.Mesh(tri([[-0.3, 0, 0.04], [-0.44, 0, 0.2], [-0.43, 0, 0.04], [-0.3, 0, -0.04], [-0.44, 0, -0.2], [-0.43, 0, -0.04]]), mat);
+  const fin = new THREE.Mesh(tri([[-0.22, 0.04, 0], [-0.4, 0.27, 0], [-0.43, 0.04, 0], [-0.4, 0.27, 0], [-0.45, 0.27, 0], [-0.43, 0.04, 0]]), mat);
+  g.add(fus, nose, canopy, wing, htail, fin);
+  g.userData.mat = mat; return g;
+}
+function makeMissile(color) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.5, flatShading: true });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.8, 6), mat); body.rotation.z = -Math.PI / 2;
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.2, 6), mat); nose.rotation.z = -Math.PI / 2; nose.position.x = 0.5;
+  const fins = new THREE.Mesh(tri([[-0.3, 0, 0], [-0.4, 0.09, 0], [-0.4, -0.09, 0], [-0.3, 0, 0], [-0.4, 0, 0.09], [-0.4, 0, -0.09]]), new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide }));
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.5, 6), new THREE.MeshBasicMaterial({ color: 0xffcc55, transparent: true, opacity: 0.85 }));
+  flame.rotation.z = Math.PI / 2; flame.position.x = -0.65;
+  g.add(body, nose, fins, flame); g.userData.flame = flame; return g;
+}
+function mkLine(n, color, opacity) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(Math.max(n, 2) * 3), 3));
+  const l = new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity }));
+  l.frustumCulled = false; return l;
+}
+
+// ------------------------------------------------------------------ state
+const S = { fight: null, file: '', t: 0, T: 0, hz: 20, N: 1, playing: false, speed: 4, cam: 'free', mslIdx: 0,
+            vex: 1, scale: 60, trail: 60, origin: [0, 0], objs: [], ac: {}, ms: [], index: null, list: [] };
+
+function W(n, e, u) { return new THREE.Vector3((e - S.origin[1]) / 1000, u / 1000 * S.vex, -(n - S.origin[0]) / 1000); }
+function frac(t, N, t0 = 0) { let f = (t - t0) * S.hz; f = Math.min(Math.max(f, 0), N - 1); const i = Math.floor(f); return [i, Math.min(i + 1, N - 1), f - i]; }
+const lerp = (a, b, x) => a + (b - a) * x;
+const lerpA = (a, b, x) => a + ((((b - a) % 360) + 540) % 360 - 180) * x;
+function soundSpeed(u) { const T = u < 11000 ? 288.15 - 0.0065 * u : 216.65; return Math.sqrt(1.4 * 287.05 * T); }
+
+function clearFight() {
+  for (const o of S.objs) { scene.remove(o); o.traverse?.(c => { c.geometry?.dispose?.(); }); if (o.element) o.element.remove(); }
+  S.objs = []; S.ac = {}; S.ms = [];
+}
+function add(o) { scene.add(o); S.objs.push(o); return o; }
+
+function buildFight(F) {
+  clearFight();
+  S.fight = F; S.hz = F.meta.hz; S.N = F.meta.frames; S.T = F.meta.duration;
+  const R = F.aircraft.red, B = F.aircraft.blue;
+  S.origin = [(R.n[0] + B.n[0]) / 2, (R.e[0] + B.e[0]) / 2];
+  for (const s of SIDES) {
+    const d = F.aircraft[s];
+    const mesh = add(makeJet(COL[s]));
+    const trail = add(mkLine(S.N, COL[s], 0.95));
+    const shadow = add(mkLine(S.N, 0x000000, 0.35));
+    const drop = add(mkLine(2, COL[s], 0.35));
+    const label = mkLabel('', 'lbl ' + s); add(label);
+    S.ac[s] = { s, d, mesh, trail, shadow, drop, label };
+  }
+  F.missiles.forEach((m, i) => {
+    const c = m.side === 'red' ? COL.redM : COL.blueM;
+    const mesh = add(makeMissile(c));
+    const trail = add(mkLine(m.n.length, c, 0.9));
+    const seek = add(mkLine(2, 0xffe14d, 0.9));
+    const label = mkLabel('', 'lbl m ' + m.side); add(label);
+    const k = F.missiles.filter((x, j) => x.side === m.side && j <= i).length;
+    let boom = null;
+    if (m.result === 'hit') {
+      boom = add(new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffa030, transparent: true, opacity: 0.6 })));
+      boom.visible = false;
+    }
+    S.ms.push({ i, m, k, mesh, trail, seek, label, boom });
+  });
+  rebuildPaths();
+  buildEvents(); buildMarks(); drawChartBase(); buildMissileTable();
+  $('timeline').max = S.T; S.t = 0; S.mslIdx = 0;
+  $('endTxt').textContent = `결과: ${F.meta.end_text} (${S.T.toFixed(0)} s)`;
+  fitView(); update(true);
+  if (S.pending) {                 // #file&t=40&cam=padR&tab=ms opens a given moment
+    const P = S.pending; S.pending = null;
+    if (P.t) seek(+P.t);
+    if (P.cam) setCam(P.cam);
+    if (P.tab === 'ms') showTab(true);
+    if (P.speed) { S.speed = +P.speed; $('speedSel').value = P.speed; }
+    if (P.play) setPlaying(true);
+    update(true);
+  }
+}
+
+function rebuildPaths() {       // trail vertex buffers depend on the vertical exaggeration
+  for (const s of SIDES) {
+    const a = S.ac[s], d = a.d;
+    const p = a.trail.geometry.attributes.position, q = a.shadow.geometry.attributes.position;
+    for (let i = 0; i < S.N; i++) {
+      const v = W(d.n[i], d.e[i], d.u[i]);
+      p.setXYZ(i, v.x, v.y, v.z); q.setXYZ(i, v.x, 0.01, v.z);
+    }
+    p.needsUpdate = q.needsUpdate = true;
+  }
+  for (const o of S.ms) {
+    const p = o.trail.geometry.attributes.position, m = o.m;
+    for (let i = 0; i < m.n.length; i++) { const v = W(m.n[i], m.e[i], m.u[i]); p.setXYZ(i, v.x, v.y, v.z); }
+    p.needsUpdate = true;
+  }
+}
+
+// ------------------------------------------------------------------ per-frame state
+function acState(s, t) {
+  const d = S.ac[s].d;
+  const tt = d.lost_t != null ? Math.min(t, d.lost_t) : t;
+  const [i, j, x] = frac(tt, S.N);
+  return { n: lerp(d.n[i], d.n[j], x), e: lerp(d.e[i], d.e[j], x), u: lerp(d.u[i], d.u[j], x),
+           roll: lerpA(d.roll[i], d.roll[j], x), pitch: lerp(d.pitch[i], d.pitch[j], x), yaw: lerpA(d.yaw[i], d.yaw[j], x),
+           spd: lerp(d.spd[i], d.spd[j], x), aoa: lerp(d.aoa[i], d.aoa[j], x), nz: lerp(d.nz[i], d.nz[j], x),
+           lost: d.lost_t != null && t >= d.lost_t, idx: i };
+}
+const _m4 = new THREE.Matrix4();
+function attitude(obj, rollD, pitchD, yawD) {
+  const ph = rad(rollD), th = rad(pitchD), ps = rad(yawD);
+  const cph = Math.cos(ph), sph = Math.sin(ph), cth = Math.cos(th), sth = Math.sin(th), cps = Math.cos(ps), sps = Math.sin(ps);
+  const T = (n, e, d) => new THREE.Vector3(e, -d, -n);       // NED -> scene (x east, y up, z south)
+  const fwd = T(cth * cps, cth * sps, -sth);
+  const right = T(sph * sth * cps - cph * sps, sph * sth * sps + cph * cps, sph * cth);
+  const up = T(cph * sth * cps + sph * sps, cph * sth * sps - sph * cps, cph * cth).negate();
+  _m4.makeBasis(fwd, up, right); obj.quaternion.setFromRotationMatrix(_m4);
+  return { fwd, up };
+}
+function fwdNEU(st) { const th = rad(st.pitch), ps = rad(st.yaw); return [Math.cos(th) * Math.cos(ps), Math.cos(th) * Math.sin(ps), Math.sin(th)]; }
+function angleBetween(a, b) { const na = Math.hypot(...a), nb = Math.hypot(...b); return deg(Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (na * nb || 1))))); }
+
+function mslState(o, t) {
+  const m = o.m;
+  if (t < m.launch_t || t > m.end_t + 1e-6) return null;
+  const L = m.n.length, [i, j, x] = frac(t, L, m.launch_t);
+  const i2 = Math.min(i + 1, L - 1), i1 = Math.max(i2 - 1, 0);
+  return { n: lerp(m.n[i], m.n[j], x), e: lerp(m.e[i], m.e[j], x), u: lerp(m.u[i], m.u[j], x), spd: lerp(m.spd[i], m.spd[j], x),
+           seek: m.seek[i] > 0, idx: i, age: t - m.launch_t,
+           dir: W(m.n[i2], m.e[i2], m.u[i2]).sub(W(m.n[i1], m.e[i1], m.u[i1])) };
+}
+
+function decisionAt(t) {
+  const D = S.fight.decisions; if (!D.length) return null;
+  let lo = 0, hi = D.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (D[mid].t <= t + 1e-6) lo = mid; else hi = mid - 1; }
+  return D[lo];
+}
+function hdgText(h) {
+  const a = Math.abs(h), sign = h > 0 ? '+' : h < 0 ? '−' : '';
+  const what = a === 0 ? '적에게 정면 접근' : a === 30 ? '적 쪽으로 비스듬히' : a === 60 ? '크랭크 (적을 옆에 두고)' :
+    a === 90 ? '빔 (적과 직각)' : a === 135 ? '반쯤 등 돌림' : '등 돌려 이탈 (드래그)';
+  return `${sign}${a}° · ${what}`;
+}
+function aspectWord(a) { return a < 45 ? '나를 향해 옴' : a < 120 ? '옆으로 비행' : '등을 보임'; }
+
+// ------------------------------------------------------------------ update
+const _X = new THREE.Vector3(1, 0, 0);
+function update(force) {
+  if (!S.fight) return;
+  const t = S.t, F = S.fight, sc = S.scale;
+  const st = { red: acState('red', t), blue: acState('blue', t) };
+  const pos = {};
+  for (const s of SIDES) {
+    const a = S.ac[s], x = st[s];
+    pos[s] = W(x.n, x.e, x.u);
+    a.mesh.position.copy(pos[s]);
+    const ax = attitude(a.mesh, x.roll, x.pitch, x.yaw); a.fwd = ax.fwd; a.up = ax.up;
+    a.mesh.scale.setScalar(0.015 * sc);
+    a.mesh.userData.mat.color.setHex(x.lost ? 0x555555 : COL[s]);
+    const i1 = x.idx, i0 = Math.max(0, i1 - Math.round(S.trail * S.hz));
+    a.trail.geometry.setDrawRange(i0, i1 - i0 + 1);
+    a.shadow.geometry.setDrawRange(i0, i1 - i0 + 1);
+    const dp = a.drop.geometry.attributes.position;
+    dp.setXYZ(0, pos[s].x, pos[s].y, pos[s].z); dp.setXYZ(1, pos[s].x, 0, pos[s].z); dp.needsUpdate = true;
+    a.drop.visible = a.shadow.visible = $('showDrop').checked;
+    a.label.visible = $('showLbl').checked;
+    a.label.position.copy(pos[s]);
+    const mach = x.spd / soundSpeed(x.u);
+    a.label.element.innerHTML = `<b>${s.toUpperCase()}</b> ${(x.u / FT / 1000).toFixed(1)}k ft · M${mach.toFixed(2)}` + (x.lost ? ` · <b>${F.aircraft[s].lost_cause === 'flight_limits' ? '비행 한계 이탈' : '격추'}</b>` : '');
+  }
+  // missiles
+  let active = [];
+  for (const o of S.ms) {
+    const x = mslState(o, t), m = o.m;
+    const started = t >= m.launch_t;
+    o.mesh.visible = !!x && !(m.result !== 'flying' && t >= m.end_t);
+    o.trail.visible = started && (x || $('showOld').checked);
+    o.trail.material.opacity = x ? 0.9 : 0.25;
+    if (started) o.trail.geometry.setDrawRange(0, x ? x.idx + 1 : m.n.length);
+    o.label.visible = !!x && o.mesh.visible && $('showLbl').checked;
+    o.seek.visible = false;
+    if (o.boom) {
+      const dt = t - m.end_t; o.boom.visible = dt >= 0 && dt < 2.5;
+      if (o.boom.visible) { const p = W(m.n[m.n.length - 1], m.e[m.e.length - 1], m.u[m.u.length - 1]); o.boom.position.copy(p);
+        o.boom.scale.setScalar(0.02 * sc * (0.3 + dt)); o.boom.material.opacity = 0.7 * (1 - dt / 2.5); }
+    }
+    if (!x || !o.mesh.visible) continue;
+    active.push(o);
+    const p = W(x.n, x.e, x.u); o.mesh.position.copy(p); o.pos = p;
+    if (x.dir.lengthSq() > 1e-12) o.mesh.quaternion.setFromUnitVectors(_X, x.dir.normalize());
+    o.mesh.scale.setScalar(0.0037 * sc * 2);
+    o.mesh.userData.flame.visible = x.age < F.meta.t_thrust;
+    const mach = x.spd / soundSpeed(x.u);
+    const tgt = pos[m.target];
+    const dist = p.distanceTo(new THREE.Vector3(tgt.x, tgt.y / S.vex, tgt.z).setY(tgt.y)) ;
+    const tn = st[m.target], dkm = Math.hypot(x.n - tn.n, x.e - tn.e, x.u - tn.u) / 1000;
+    o.label.position.copy(p);
+    o.label.element.innerHTML = `${m.side[0].toUpperCase()}${o.k} · ${x.age.toFixed(0)}s · M${mach.toFixed(1)} · 표적 ${dkm.toFixed(1)} km${x.seek ? ' · <b>탐색기 ON</b>' : ''}`;
+    if (x.seek) {
+      const sp = o.seek.geometry.attributes.position; sp.setXYZ(0, p.x, p.y, p.z); sp.setXYZ(1, tgt.x, tgt.y, tgt.z);
+      sp.needsUpdate = true; o.seek.visible = true;
+    }
+  }
+  S.active = active;
+  updateCamera(pos);
+  updatePanels(st, pos);
+  // time ui
+  $('timeTxt').textContent = `${t.toFixed(1)} / ${S.T.toFixed(1)} s`;
+  if (force || document.activeElement !== $('timeline')) $('timeline').value = t;
+  drawChartCursor();
+  updateEventHighlight();
+}
+
+function updatePanels(st) {
+  const F = S.fight, D = decisionAt(S.t);
+  const rel = (a, b) => [st[b].n - st[a].n, st[b].e - st[a].e, st[b].u - st[a].u];
+  const rng = Math.hypot(...rel('red', 'blue')) / 1000;
+  const st2 = { red: acState('red', S.t + 0.5), blue: acState('blue', S.t + 0.5) };
+  const st1 = { red: acState('red', Math.max(0, S.t - 0.5)), blue: acState('blue', Math.max(0, S.t - 0.5)) };
+  const rng2 = Math.hypot(st2.blue.n - st2.red.n, st2.blue.e - st2.red.e, st2.blue.u - st2.red.u) / 1000;
+  const rng1 = Math.hypot(st1.blue.n - st1.red.n, st1.blue.e - st1.red.e, st1.blue.u - st1.red.u) / 1000;
+  const dtc = (S.t + 0.5 > S.T ? S.T : S.t + 0.5) - Math.max(0, S.t - 0.5);
+  const closing = dtc > 0 ? -(rng2 - rng1) * 1000 / dtc : 0;
+  $('rangeTxt').textContent = `${rng.toFixed(1)} km`;
+  $('rangeSub').textContent = `두 기체 사이 거리 · ${closing >= 0 ? '좁혀지는' : '벌어지는'} 속도 ${Math.abs(closing).toFixed(0)} m/s`;
+  for (const s of SIDES) {
+    const o = s === 'red' ? 'blue' : 'red', x = st[s], d = F.aircraft[s];
+    const mach = x.spd / soundSpeed(x.u);
+    const launched = F.missiles.filter(m => m.side === s && m.launch_t <= S.t).length;
+    const total = F.meta.missiles[s === 'red' ? 0 : 1];
+    const ammo = '●'.repeat(Math.max(total - launched, 0)) + '○'.repeat(Math.min(launched, total));
+    const ata = angleBetween(fwdNEU(x), rel(s, o));
+    const aa = angleBetween(fwdNEU(st[o]), rel(o, s));
+    const myFlying = F.missiles.filter(m => m.side === s && m.launch_t <= S.t && S.t <= m.end_t && m.result !== undefined && !(m.result !== 'flying' && S.t >= m.end_t)).length;
+    const dd = D ? D[s] : null;
+    const lostWord = d.lost_cause === 'shot_down' ? '격추됨' : d.lost_cause === 'flight_limits' ? '비행 한계 이탈' : '손실';
+    let status = x.lost ? `<span style="color:#ff8080" title="${d.lost_detail || ''}">${lostWord}</span>` : '비행 중';
+    const flag = (on, txt, cls = '') => `<span class="flag ${on ? 'on ' + cls : ''}">${txt}</span>`;
+    let decHtml = '<div class="dec"><span class="k">정책의 선택</span> —</div>';
+    if (dd) {
+      decHtml = `<div class="dec"><span class="k">정책의 선택 (t=${D.t.toFixed(0)} s)</span>` +
+        (dd.node ? ` · 행동 트리: <b>${NODE_KO[dd.node] || dd.node}</b>` : '') +
+        `<br><span class="k">기수</span> ${hdgText(dd.hdg)}<br><span class="k">상승각</span> ${dd.climb > 0 ? '+' : ''}${dd.climb}° · <span class="k">목표 속도</span> ${dd.spd} ft/s` +
+        ` · <span class="k">발사</span> ${dd.fire ? (dd.can_launch ? '<b style="color:#ffd34d">예</b>' : '요청 (조건 안 됨)') : '아니오'}</div>`;
+    }
+    $('ac_' + s).innerHTML =
+      `<div class="hdr"><span>${s.toUpperCase()} · ${d.label}</span><span class="st">${status}</span></div>
+       <div class="grid2"><span>고도</span><span>${(x.u / FT).toLocaleString('en-US', { maximumFractionDigits: 0 })} ft</span>
+       <span>속도</span><span>M${mach.toFixed(2)} · ${(x.spd / FT).toFixed(0)} ft/s</span>
+       <span>하중</span><span>${x.nz.toFixed(1)} g</span><span>받음각</span><span>${x.aoa.toFixed(1)}°</span>
+       <span>미사일</span><span class="ammo">${ammo}</span><span>비행 중</span><span>${myFlying}발</span></div>
+       <div class="flags">${flag(dd && dd.warned, '미사일 경보', 'warn')}${flag(dd && dd.guiding, '내 미사일 비행 중', 'good')}
+         ${flag(dd && dd.lock, '적이 내 레이더 범위 안')}${flag(dd && dd.can_launch, '발사 가능', 'good')}</div>
+       <div class="geo"><span class="k">적 방향</span> 내 기수에서 <b>${ata.toFixed(0)}°</b> · <span class="k">적 기수</span> ${aa.toFixed(0)}° (${aspectWord(aa)})</div>
+       ${decHtml}`;
+  }
+}
+
+// ------------------------------------------------------------------ camera
+function setCam(mode) {
+  S.cam = mode;
+  document.querySelectorAll('button.cam').forEach(b => b.classList.toggle('on', b.dataset.cam === mode));
+  controls.enabled = !mode.startsWith('pad');
+  if (mode === 'red' || mode === 'blue') {
+    const p = S.ac[mode].mesh.position.clone();
+    const off = camera.position.clone().sub(controls.target);
+    const len = Math.min(Math.max(off.length(), 2), 12);
+    off.setLength(len); controls.target.copy(p); camera.position.copy(p).add(off);
+  }
+  if (mode === 'msl') {
+    const act = S.active || [];
+    if (!act.length) { flash('지금 날아가는 미사일이 없습니다'); setCam('free'); return; }
+    S.mslIdx = (S.mslIdx) % act.length;
+    const o = act[S.mslIdx]; S.mslTarget = o.i;
+    const p = o.mesh.position.clone(); const off = new THREE.Vector3(1.5, 1.0, 1.5);
+    controls.target.copy(p); camera.position.copy(p).add(off);
+  }
+  if (mode === 'free') { /* keep the current view */ }
+}
+function updateCamera(pos) {
+  const m = S.cam;
+  if (m === 'red' || m === 'blue' || m === 'msl') {
+    let p = null;
+    if (m === 'msl') { const o = S.ms[S.mslTarget]; if (o && o.mesh.visible) p = o.mesh.position; }
+    else p = pos[m];
+    if (p) { const d = p.clone().sub(controls.target); controls.target.add(d); camera.position.add(d); }
+  } else if (m === 'padR' || m === 'padB') {
+    const me = m === 'padR' ? 'red' : 'blue', en = me === 'red' ? 'blue' : 'red';
+    const a = pos[me], b = pos[en];
+    const back = a.clone().sub(b).normalize();
+    const dist = Math.max(0.015 * S.scale * 9, 0.6);
+    const camPos = a.clone().add(back.multiplyScalar(dist)).add(new THREE.Vector3(0, dist * 0.22, 0));
+    camera.position.copy(camPos); camera.lookAt(b);
+    controls.target.copy(b);
+  }
+}
+function fitView() {
+  if (!S.fight) return;
+  const box = new THREE.Box3();
+  for (const s of SIDES) { const d = S.ac[s].d; for (let i = 0; i < S.N; i += 20) box.expandByPoint(W(d.n[i], d.e[i], d.u[i])); }
+  const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()).length();
+  controls.target.copy(c);
+  camera.position.copy(c).add(new THREE.Vector3(size * 0.15, size * 0.55, size * 0.75));
+  setCam('free');
+}
+function topView() {
+  if (!S.fight) return;
+  const c = controls.target.clone(); const h = Math.max(camera.position.distanceTo(c), 20);
+  camera.position.set(c.x, c.y + h, c.z + 0.001); setCam('free');
+}
+
+// ------------------------------------------------------------------ events, timeline marks, chart
+const EVCOL = { launch: '#ffd34d', hit: '#ff4040', miss: '#9aa7b5', lost: '#ff4040', seeker: '#ffe98a', warning: '#ff9a4d', end: '#ffffff' };
+function buildEvents() {
+  const ul = $('events'); ul.innerHTML = '';
+  S.fight.events.forEach((e, i) => {
+    const li = document.createElement('li');
+    li.className = e.side || '';
+    li.innerHTML = `<span class="t">${e.t.toFixed(1)}s</span>${e.text}`;
+    li.onclick = () => { seek(Math.max(0, e.t - (e.kind === 'end' ? 0 : 3))); };
+    e._li = li; ul.appendChild(li);
+  });
+}
+function showTab(ms) {
+  $('tabEv').classList.toggle('on', !ms); $('tabMs').classList.toggle('on', ms);
+  $('events').style.display = ms ? 'none' : 'block'; $('mtab').style.display = ms ? 'block' : 'none';
+}
+$('tabEv').onclick = () => showTab(false); $('tabMs').onclick = () => showTab(true);
+const REASON_SHORT = { '': '' };
+function missileRows() {
+  // per-missile summary computed from the recorded tracks
+  const F = S.fight, rows = [];
+  for (const o of S.ms) {
+    const m = o.m, sh = m.side, tg = m.target;
+    const a0 = acState(sh, m.launch_t), b0 = acState(tg, m.launch_t);
+    const rng = Math.hypot(a0.n - b0.n, a0.e - b0.e, a0.u - b0.u) / 1000;
+    const aspect0 = angleBetween(fwdNEU(b0), [a0.n - b0.n, a0.e - b0.e, a0.u - b0.u]);
+    let seekT = null, seekR = null, coldT = null, mmax = 0;
+    for (let i = 0; i < m.n.length; i++) {
+      const t = m.launch_t + i / S.hz, b = acState(tg, t);
+      mmax = Math.max(mmax, m.spd[i] / soundSpeed(m.u[i]));
+      if (seekT == null && m.seek[i] > 0) { seekT = t - m.launch_t; seekR = Math.hypot(m.n[i] - b.n, m.e[i] - b.e, m.u[i] - b.u) / 1000; }
+      // target "turns cold" on the missile: the missile is more than 90 deg off the target's nose
+      if (coldT == null && !b.lost && angleBetween(fwdNEU(b), [m.n[i] - b.n, m.e[i] - b.e, m.u[i] - b.u]) > 90) coldT = t - m.launch_t;
+    }
+    const L = m.n.length - 1, mend = m.spd[L] / soundSpeed(m.u[L]);
+    rows.push({ o, m, k: o.k, rng, alt: a0.u / FT, mach0: a0.spd / soundSpeed(a0.u), aspect0, seekT, seekR, coldT, mmax, mend, tof: m.end_t - m.launch_t });
+  }
+  return rows;
+}
+function buildMissileTable() {
+  const box = $('mtab'); box.innerHTML = '';
+  const rows = missileRows();
+  if (!rows.length) { box.innerHTML = '<p class="legend">이 교전에서는 미사일을 쏘지 않았습니다.</p>'; return; }
+  const resTxt = m => m.result === 'hit' ? '<span class="res-hit">명중</span>' : m.result === 'miss' ? `<span class="res-miss">빗나감 · ${m.reason || ''}</span>` : '<span class="res-flying">교전 끝날 때 비행 중</span>';
+  for (const r of rows) {
+    const d = document.createElement('div'); d.className = 'mc ' + r.m.side;
+    d.innerHTML = `<div class="r1"><span>${r.m.side.toUpperCase()} ${r.k}번 → ${r.m.target.toUpperCase()}</span><span>${resTxt(r.m)}</span></div>
+      <div><span class="k">발사</span> ${r.m.launch_t.toFixed(1)} s · 거리 <b>${r.rng.toFixed(1)} km</b> · ${(r.alt / 1000).toFixed(1)}k ft · M${r.mach0.toFixed(2)}</div>
+      <div><span class="k">발사 때 표적 기수</span> ${r.aspect0.toFixed(0)}° (${aspectWord(r.aspect0)})</div>
+      <div><span class="k">탐색기 ON</span> ${r.seekT == null ? '없음' : `+${r.seekT.toFixed(1)} s (표적까지 ${r.seekR.toFixed(1)} km)`}</div>
+      <div><span class="k">표적이 등 돌림</span> ${r.coldT == null ? '안 함' : r.coldT < 0.05 ? '발사 때 이미' : `+${r.coldT.toFixed(1)} s`}</div>
+      <div><span class="k">속도</span> 최대 M${r.mmax.toFixed(2)} → 끝 M${r.mend.toFixed(2)} · <span class="k">비행</span> ${r.tof.toFixed(1)} s</div>`;
+    d.onclick = () => { seek(Math.max(0, r.m.launch_t - 2)); };
+    box.appendChild(d);
+  }
+}
+function updateEventHighlight() {
+  let last = null;
+  for (const e of S.fight.events) { const past = e.t <= S.t + 1e-6; e._li.classList.toggle('future', !past); e._li.classList.remove('now'); if (past) last = e; }
+  if (last) last._li.classList.add('now');
+}
+function buildMarks() {
+  const mk = $('marks'); mk.innerHTML = '';
+  for (const e of S.fight.events) {
+    if (!['launch', 'hit', 'miss', 'lost'].includes(e.kind)) continue;
+    const i = document.createElement('i'); i.style.left = `calc(${(e.t / S.T) * 100}% - 1px)`;
+    i.style.background = e.kind === 'launch' ? (e.side === 'red' ? '#ff5a5a' : '#4aa8ff') : EVCOL[e.kind];
+    i.title = `${e.t.toFixed(1)} s ${e.text}`; mk.appendChild(i);
+  }
+}
+const chart = $('chart'); const cctx = chart.getContext('2d'); let chartBase = null;
+function drawChartBase() {
+  const dpr = window.devicePixelRatio || 1, w = chart.clientWidth, h = chart.clientHeight;
+  if (!w || !h) return;
+  chart.width = w * dpr; chart.height = h * dpr;
+  const g = document.createElement('canvas'); g.width = chart.width; g.height = chart.height;
+  const c = g.getContext('2d'); c.scale(dpr, dpr);
+  c.fillStyle = '#0f1824'; c.fillRect(0, 0, w, h);
+  if (!S.fight) { chartBase = g; drawChartCursor(); return; }
+  const F = S.fight, R = F.aircraft.red, B = F.aircraft.blue, N = S.N, pad = 48;
+  const X = t => pad + (w - 2 * pad) * t / S.T;
+  let rmax = 0; const rr = new Float32Array(N);
+  for (let i = 0; i < N; i++) { rr[i] = Math.hypot(R.n[i] - B.n[i], R.e[i] - B.e[i], R.u[i] - B.u[i]) / 1000; rmax = Math.max(rmax, rr[i]); }
+  rmax = Math.ceil(rmax / 10) * 10 || 10;
+  const amax = 45;                                     // kft
+  // rows: missile bars (0-16), lines (18 .. h-40), tactic strips (h-36 .. h-14), time axis (h-2)
+  const y0 = 18, y1 = h - 40;
+  const Yr = v => y1 - (y1 - y0) * v / rmax, Ya = v => y1 - (y1 - y0) * v / amax;
+  c.lineWidth = 1; c.font = '10px sans-serif';
+  for (let v = 0; v <= rmax; v += 10) { c.strokeStyle = '#1f2d3d'; c.beginPath(); c.moveTo(pad, Yr(v)); c.lineTo(w - pad, Yr(v)); c.stroke();
+    c.fillStyle = '#c9d3dd'; c.fillText(`${v} km`, 2, Yr(v) + 3); }
+  c.fillStyle = '#7f8c9b';
+  for (let v = 0; v <= amax; v += 15) c.fillText(`${v}k ft`, w - pad + 4, Ya(v) + 3);
+  const tstep = S.T <= 100 ? 10 : 30;
+  for (let t = 0; t <= S.T; t += tstep) c.fillText(`${t}s`, X(t) - 8, h - 1);
+  const plot = (arr, Y, col) => { c.strokeStyle = col; c.lineWidth = 1.4; c.beginPath();
+    for (let i = 0; i < N; i += 2) { const t = i / S.hz, v = arr(i); if (i === 0) c.moveTo(X(t), Y(v)); else c.lineTo(X(t), Y(v)); } c.stroke(); };
+  plot(i => R.u[i] / FT / 1000, Ya, 'rgba(255,90,90,0.7)');
+  plot(i => B.u[i] / FT / 1000, Ya, 'rgba(74,168,255,0.7)');
+  plot(i => rr[i], Yr, '#f2f6fa');
+  for (const m of F.missiles) {                       // missile flights as bars, hits in red
+    const y = m.side === 'red' ? 2 : 9;
+    c.fillStyle = m.side === 'red' ? 'rgba(255,160,64,0.85)' : 'rgba(64,255,216,0.85)';
+    c.fillRect(X(m.launch_t), y, Math.max(X(m.end_t) - X(m.launch_t), 2), 5);
+    if (m.result === 'hit') { c.fillStyle = '#ff3030'; c.fillRect(X(m.end_t) - 3, y - 1, 6, 7); }
+  }
+  c.fillStyle = '#7f8c9b'; c.fillText('미사일', 2, 10);
+  // tactic strips: the heading each side chose every second, grouped like a BVR pilot would name it
+  const D = F.decisions;
+  [['red', h - 36], ['blue', h - 25]].forEach(([s, y]) => {
+    c.fillStyle = s === 'red' ? '#ff9a9a' : '#9ccfff'; c.fillText(s === 'red' ? 'RED' : 'BLUE', 2, y + 8);
+    for (let i = 0; i < D.length; i++) {
+      const t0 = D[i].t, t1 = i + 1 < D.length ? D[i + 1].t : S.T;
+      c.fillStyle = TAC_COL[tacOf(D[i][s].hdg)];
+      if (F.aircraft[s].lost_t != null && t0 >= F.aircraft[s].lost_t) c.fillStyle = '#333';
+      c.fillRect(X(t0), y, Math.max(X(t1) - X(t0), 1), 9);
+    }
+  });
+  for (const s of SIDES) { const lt = F.aircraft[s].lost_t; if (lt != null) { c.strokeStyle = '#ff4040'; c.beginPath(); c.moveTo(X(lt), 0); c.lineTo(X(lt), h); c.stroke(); } }
+  chartBase = g; chart._X = X; chart._pad = pad; drawChartCursor();
+}
+function drawChartCursor() {
+  if (!chartBase) return;
+  const dpr = window.devicePixelRatio || 1;
+  cctx.setTransform(1, 0, 0, 1, 0, 0); cctx.drawImage(chartBase, 0, 0);
+  if (!S.fight || !chart._X) return;
+  cctx.scale(dpr, dpr);
+  const x = chart._X(S.t); cctx.strokeStyle = '#ffd34d'; cctx.lineWidth = 1.5;
+  cctx.beginPath(); cctx.moveTo(x, 0); cctx.lineTo(x, chart.clientHeight); cctx.stroke();
+}
+chart.addEventListener('mousedown', ev => {
+  if (!S.fight) return;
+  const r = chart.getBoundingClientRect(), pad = chart._pad || 34;
+  seek(S.T * Math.min(Math.max((ev.clientX - r.left - pad) / (r.width - 2 * pad), 0), 1));
+});
+
+// ------------------------------------------------------------------ loading
+function flash(text, ms = 2500) { const m = $('msg'); m.innerHTML = text; m.style.display = 'block'; clearTimeout(flash._t); if (ms) flash._t = setTimeout(() => m.style.display = 'none', ms); }
+async function loadIndex() {
+  try {
+    const r = await fetch('fights/index.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    S.index = await r.json();
+  } catch (e) {
+    flash('fights/index.json 을 읽지 못했습니다. <br>저장소 루트에서 <code>python renders/viewer/serve.py</code> 로 열었는지 확인하세요.<br>' +
+          '또는 "파일 열기"로 교전 JSON을 직접 여세요.', 0); return;
+  }
+  const rs = $('runSel'); rs.innerHTML = '';
+  S.index.runs.forEach((run, i) => { const o = document.createElement('option'); o.value = i;
+    o.textContent = `${run.red_label} vs ${run.blue_label} (seed ${run.seed}, ${run.fights.length}판)`; rs.appendChild(o); });
+  const parts = location.hash.slice(1).split('&');
+  const want = decodeURIComponent(parts[0] || '');
+  S.pending = {}; for (const p of parts.slice(1)) { const [k, v] = p.split('='); S.pending[k] = decodeURIComponent(v || ''); }
+  let ri = 0; if (want) S.index.runs.forEach((run, i) => { if (run.fights.some(f => f.file === want)) ri = i; });
+  rs.value = ri; fillFights(want);
+}
+function fillFights(want) {
+  const run = S.index.runs[+$('runSel').value]; if (!run) return;
+  const filt = $('outSel').value, fs = $('fightSel'); fs.innerHTML = '';
+  S.list = run.fights.filter(f => !filt || f.outcome === filt);
+  const cnt = {}; run.fights.forEach(f => cnt[f.outcome] = (cnt[f.outcome] || 0) + 1);
+  S.list.forEach(f => { const o = document.createElement('option'); o.value = f.file;
+    o.textContent = `#${String(f.fight).padStart(2, '0')} ${f.end_text} · ${f.duration.toFixed(0)}s · 출발 ${f.start_range_km} km · 발사 R${f.shots.red}/B${f.shots.blue} · 명중 R${f.hits.red}/B${f.hits.blue}`;
+    fs.appendChild(o); });
+  $('outSel').options[0].textContent = `결과: 전체 (${run.fights.length})`;
+  [['draw', '무승부'], ['red', 'RED 승'], ['blue', 'BLUE 승'], ['both_lost', '양쪽 격추']].forEach(([k, n], i) => $('outSel').options[i + 1].textContent = `${n} (${cnt[k] || 0})`);
+  if (!S.list.length) { flash('이 결과의 교전이 없습니다'); return; }
+  const pick = S.list.find(f => f.file === want) ? want : S.list[0].file;
+  fs.value = pick; loadFight(pick);
+}
+async function loadFight(file) {
+  flash('불러오는 중…', 0);
+  const r = await fetch('fights/' + file); const F = await r.json();
+  $('msg').style.display = 'none'; S.file = file; history.replaceState(null, '', '#' + encodeURIComponent(file));
+  buildFight(F);
+}
+function stepFight(d) {
+  const fs = $('fightSel'); const i = fs.selectedIndex + d;
+  if (i >= 0 && i < fs.options.length) { fs.selectedIndex = i; loadFight(fs.value); }
+}
+$('runSel').onchange = () => fillFights();
+$('outSel').onchange = () => fillFights();
+$('fightSel').onchange = () => loadFight($('fightSel').value);
+$('prevFight').onclick = () => stepFight(-1); $('nextFight').onclick = () => stepFight(1);
+async function readFile(f) { const F = JSON.parse(await f.text()); S.file = f.name; buildFight(F); }
+$('fileIn').onchange = ev => { if (ev.target.files[0]) readFile(ev.target.files[0]); };
+window.addEventListener('dragover', e => { e.preventDefault(); $('drop').style.display = 'flex'; });
+window.addEventListener('dragleave', e => { if (e.target === $('drop')) $('drop').style.display = 'none'; });
+window.addEventListener('drop', e => { e.preventDefault(); $('drop').style.display = 'none'; if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+
+// ------------------------------------------------------------------ controls
+function seek(t) { S.t = Math.min(Math.max(t, 0), S.T); update(true); }
+function setPlaying(p) { S.playing = p && S.fight; if (S.playing && S.t >= S.T - 1e-6) S.t = 0; $('playBtn').textContent = S.playing ? '❚❚ 멈춤' : '▶ 재생'; }
+$('playBtn').onclick = () => setPlaying(!S.playing);
+$('timeline').oninput = e => seek(+e.target.value);
+$('speedSel').onchange = e => S.speed = +e.target.value;
+document.querySelectorAll('button.cam').forEach(b => b.onclick = () => { if (b.dataset.cam === 'msl' && S.cam === 'msl') S.mslIdx++; setCam(b.dataset.cam); });
+$('topBtn').onclick = topView; $('fitBtn').onclick = fitView;
+$('helpBtn').onclick = () => { const h = $('help'); h.style.display = h.style.display === 'block' ? 'none' : 'block'; };
+$('scaleIn').oninput = e => { S.scale = +e.target.value; $('scaleTxt').textContent = '×' + S.scale; update(); };
+$('trailIn').onchange = e => { S.trail = +e.target.value; update(); };
+$('vexIn').onchange = e => { const old = S.vex; S.vex = +e.target.value; if (S.fight) { rebuildPaths(); controls.target.y *= S.vex / old; camera.position.y *= S.vex / old; update(); } };
+['showLbl', 'showDrop', 'showOld'].forEach(id => $(id).onchange = () => update());
+function nudgeSpeed(d) { const sel = $('speedSel'); sel.selectedIndex = Math.min(Math.max(sel.selectedIndex + d, 0), sel.options.length - 1); S.speed = +sel.value; flash(`배속 ×${S.speed}`, 700); }
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+  const k = e.key;
+  if (k === ' ') { setPlaying(!S.playing); e.preventDefault(); }
+  else if (k === 'ArrowRight') { seek(S.t + (e.shiftKey ? 10 : 1)); e.preventDefault(); }
+  else if (k === 'ArrowLeft') { seek(S.t - (e.shiftKey ? 10 : 1)); e.preventDefault(); }
+  else if (k === ']') nudgeSpeed(1); else if (k === '[') nudgeSpeed(-1);
+  else if (k >= '1' && k <= '6') { const m = ['free', 'red', 'blue', 'padR', 'padB', 'msl'][+k - 1]; if (m === 'msl' && S.cam === 'msl') S.mslIdx++; setCam(m); }
+  else if (k === 't' || k === 'T') topView(); else if (k === 'f' || k === 'F') fitView();
+  else if (k === 'h' || k === 'H') $('helpBtn').click();
+  else if (k === 'n' || k === 'N') stepFight(1); else if (k === 'p' || k === 'P') stepFight(-1);
+});
+
+// ------------------------------------------------------------------ loop
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  if (S.playing && S.fight) { S.t += dt * S.speed; if (S.t >= S.T) { S.t = S.T; setPlaying(false); } update(); }
+  else if (S.fight && (S.cam !== 'free')) update();
+  controls.update();
+  renderer.render(scene, camera); labelRenderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+resize();
+loadIndex();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
