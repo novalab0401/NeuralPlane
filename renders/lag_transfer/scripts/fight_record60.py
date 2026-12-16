@@ -9,9 +9,14 @@ and keeps, after every step, for every aircraft and missile:
     nz           load factor [g] (JSBSim n-pilot-z, sign flipped: +1 in level flight); nan if the model has none
     alive, missile pos/vel [m, north-east-up], status, time since launch
 Fights are numbered as in compare_fights.py (same --fights and --seed give the same starts).
+With the behaviour-tree opponent (config scripted_pilot: bt; pilot 'bt' = the tree flies BOTH aircraft) it also keeps
+the active tree leaf of every aircraft at every step (btnode, names in btnodes), each pilot's drawn traits (bt_*), and
+the observation at every decision (dobs, dstep), so fight_video3d.py can show what the tree decided and why
+(2026-12-10, overnight_1210/WORKLOG.md section 21).
 
 usage:
     python fight_record60.py bvr_dodge_robust bvr_dodge_robust/19 [--fights 40] [--seed 3] [--sim lag_f16|jsbsim]
+    python fight_record60.py bvr_attack_bt bt --fights 40 --set missiles=[4,4]      # tree vs tree
 output: renders/lag_transfer/video3d/rec60_<config>_<pilot>_<sim>_seed<seed>_n<fights>.npz (never overwritten)
 """
 import argparse
@@ -40,26 +45,37 @@ def main():
     p.add_argument('--seed', type=int, default=3)
     p.add_argument('--sim', default='lag_f16', help='lag_f16 (NeuralPlane GPU port) or jsbsim (LAG)')
     p.add_argument('--device', default='cpu')
+    p.add_argument('--set', nargs='*', default=[], help='config overrides key=value (YAML values)')
     args = p.parse_args()
+    import yaml
+    sets = {k: yaml.safe_load(v) for k, v in (a.split('=', 1) for a in args.set)}
 
     os.makedirs(OUT_DIR, exist_ok=True)
     tag = f"{args.config}_{args.pilot.replace('/', '-')}_{args.sim}_seed{args.seed}_n{args.fights}"
+    if sets:
+        tag += '_' + '_'.join(f"{k}{str(v).replace(' ', '').replace(',', '-').strip('[]')}" for k, v in sets.items())
     out = os.path.join(OUT_DIR, f'rec60_{tag}.npz')
     if os.path.exists(out):
         print('already recorded:', out)
         return
 
-    o = dict(aircraft_model=args.sim, controller='fcs')
+    o = dict(aircraft_model=args.sim, controller='fcs', **sets)
     if '/' not in args.pilot:
         o['opponent'] = 'self'
     env = BVREnv(num_envs=args.fights, config=args.config, random_seed=args.seed, device=args.device, overrides=o)
     env.reset()
-    pilot = make_pilot(args.pilot, env, args.seed)
+    pilot = make_pilot('rule' if args.pilot == 'bt' else args.pilot, env, args.seed)   # 'rule' = env.scripted_action() = the tree
+    bt = env.bt
+    traits = {}
+    if bt is not None:                   # the pilots drawn for the first fight of every env (the only one recorded)
+        for k_ in ('launch_m', 'defend_m', 'last_m', 'alt_ft', 'beamer', 'crank60', 'double', 'runner', 'skater', 'mar_m'):
+            traits['bt_' + k_] = getattr(bt, k_).detach().cpu().numpy().copy()
     E, M, n = args.fights, env.M, env.n
     m, ms = env.model, env.missiles
     bus = getattr(getattr(m, 'sim', None), 'bus', None)
 
-    buf = {k: [] for k in ('s', 'u', 'cmd', 'nz', 'alive', 'mpos', 'mvel', 'mstat', 'mt', 'act')}
+    buf = {k: [] for k in ('s', 'u', 'cmd', 'nz', 'alive', 'mpos', 'mvel', 'mstat', 'mt', 'act', 'btnode')}
+    dobs, dstep = [], []
     orig = env._sim_step
 
     def sim_step(a):
@@ -80,6 +96,7 @@ def main():
         buf['mt'].append(ms.t.detach().float().cpu().numpy())
         buf['act'].append(env.action.detach().cpu().numpy().astype(np.int16)[:, :3] if getattr(env, 'action', None) is not None
                           else np.zeros((n, 3), np.int16))
+        buf['btnode'].append(bt.node.detach().cpu().numpy().astype(np.int8) if bt is not None else np.full(n, -1, np.int8))
     env._sim_step = sim_step
 
     done = np.zeros(E, bool)
@@ -90,7 +107,9 @@ def main():
     for t in range(int(env.config.max_time) + 1):
         if done.all():
             break
-        obs = env._obs()[env.learner].cpu()
+        full_obs = env._obs()
+        dobs.append(full_obs.detach().float().cpu().numpy()); dstep.append(len(buf['s']))
+        obs = full_obs[env.learner].cpu()
         env.step(pilot(obs, t).to(env.device))
         oc = env.outcome.cpu().numpy()
         ended = (oc != 0) & ~done
@@ -113,6 +132,8 @@ def main():
                         climb_angles_deg=np.array(env.config.climb_angles_deg),
                         speeds_fps=np.array(env.config.speeds_fps),
                         t_thrust=float(ms.p['t_thrust']) if hasattr(ms, 'p') else 8.0,
+                        dobs=np.stack(dobs).astype(np.float32), dstep=np.array(dstep), **traits,
+                        btnodes=np.array(__import__('envs.bvr_bt', fromlist=['NODES']).NODES if bt is not None else []),
                         info=np.array(f'{args.config} pilot={args.pilot} sim={args.sim} seed={args.seed} fights={E}'))
     print('saved', out, f'({time.time() - t0:.0f} s)')
     for k in range(E):

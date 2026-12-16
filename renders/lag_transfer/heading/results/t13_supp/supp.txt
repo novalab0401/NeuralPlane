@@ -1,0 +1,36 @@
+== A. perturbation sweep, seeds 1000-1199 (200 envs x 1000 decisions); pairs against the same LAG run
+  pair                         | branched envs | earliest | median first | identical @100 s | @150 s
+  LAG vs LAG wind 1e-9 (floor) |  83 of 200 |   76.0 s |    150.6 s | 0.985 | 0.795
+  LAG vs LAG wind 1e-10        |  62 of 200 |   86.2 s |    167.3 s | 0.995 | 0.900
+  LAG vs LAG wind 1e-11        |  40 of 200 |  114.2 s |    172.5 s | 1.000 | 0.980
+  LAG vs LAG wind 1e-12        |  27 of 200 |   72.4 s |    183.8 s | 0.995 | 0.990
+  LAG vs LAG wind 1e-13        |  26 of 200 |   72.4 s |    185.7 s | 0.995 | 0.990
+  LAG vs NeuralPlane GPU       |  43 of 200 |  112.8 s |    171.0 s | 1.000 | 0.970
+  LAG vs NeuralPlane CPU       |  41 of 200 |  114.2 s |    174.6 s | 1.000 | 0.975
+
+== B. same code, CPU vs GPU (NeuralPlane CPU vs NeuralPlane GPU, seeds 1000-1199): branched 35 of 200, first at 112.8 s, median 173.6 s
+  largest state difference at decision 1: 7.45e-09; at decision 50: 7.45e-09
+
+== C. independent repeat, seeds 2000-2199
+  LAG vs NeuralPlane GPU  : branched 49 of 200, earliest 130.2 s, median 171.0 s; episode ends at the same decisions 197 of 200
+  LAG vs LAG floor 1e-9   : branched 93 of 200, earliest 77.8 s, median 140.8 s; episode ends at the same decisions 197 of 200
+
+== D. paired equivalence (TOST, 90% paired bootstrap interval of NeuralPlane - LAG per env)
+  seeds 1000-1199
+    measure  | LAG mean/env | NP - LAG [90% CI]          | margin  | equivalent | floor - LAG [90% CI]
+    ret      |          477 | +0.0227 [-0.151, +0.221] | +-4.77 | yes | -0.000557 [-0.254, +0.254]
+    reached  |         5.96 | +0 [+0, +0] | +-0.1 | yes | +0 [+0, +0]
+    episodes |            1 | +0 [+0, +0] | +-0.05 | yes | +0 [+0, +0]
+    ail      |        19.61 | +0.00137 [-0.000565, +0.00373] | +-0.1 | yes | -0.000935 [-0.00423, +0.00222]
+    ele      |        15.95 | +0.00194 [-0.00116, +0.00507] | +-0.1 | yes | -0.000435 [-0.00593, +0.0048]
+    rud      |        13.27 | -0.00608 [-0.0163, +0.00313] | +-0.1 | yes | +0.0227 [+0.0078, +0.0384]
+    thr      |        8.621 | -0.00306 [-0.00596, -0.000425] | +-0.1 | yes | -0.00238 [-0.0069, +0.00213]
+  seeds 2000-2199
+    measure  | LAG mean/env | NP - LAG [90% CI]          | margin  | equivalent | floor - LAG [90% CI]
+    ret      |        474.2 | +0.215 [-0.0567, +0.542] | +-4.74 | yes | -0.282 [-1.02, +0.268]
+    reached  |        5.965 | +0 [+0, +0] | +-0.1 | yes | +0.005 [+0, +0.015]
+    episodes |            1 | +0 [+0, +0] | +-0.05 | yes | +0 [+0, +0]
+    ail      |        19.68 | +0.0006 [-0.00096, +0.0022] | +-0.1 | yes | +0.00169 [-0.00144, +0.00493]
+    ele      |        16.03 | +0.00327 [-0.00192, +0.0111] | +-0.1 | yes | -0.00585 [-0.0145, +0.00155]
+    rud      |        14.01 | -0.00839 [-0.019, +0.00177] | +-0.1 | yes | +0.00244 [-0.0206, +0.0284]
+    thr      |        9.512 | -0.0128 [-0.0317, -0.000355] | +-0.1 | yes | +0.0147 [-0.00237, +0.0435]

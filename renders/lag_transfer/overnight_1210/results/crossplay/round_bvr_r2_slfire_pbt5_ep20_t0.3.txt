@@ -1,0 +1,26 @@
+bvr_attack_bt overrides={'opponent': 'self', 'missiles': [4, 4]} fights=12800 (200 per ordered pair) seed=11 time 655 s
+outcome over all fights: red wins 0.292, blue wins 0.290, both lost 0.130, draw 0.288
+seat check (mirror fights only, red wins - blue wins): -0.021
+
+NET SCORE row vs column = P(row wins) - P(column wins), both seats pooled (400 fights per cell; standard error about 0.019)
+                        0      1      2      3      4      5      6      7
+r2_slfire_pbt5/20       .  +0.63  +0.08  +0.54  +0.63  +0.86  +0.94  +0.94   [0] mean +0.659
+dodgeR/19           -0.63      .  -0.01  -0.01  -0.63  +0.18  +0.01  +0.84   [1] mean -0.034
+attack_bt/49        -0.08  +0.01      .  -0.24  -0.06  +0.91  +0.81  +0.83   [2] mean +0.311
+league/49           -0.54  +0.01  +0.24      .  +0.59  +0.98  +0.99  +0.91   [3] mean +0.457
+league_slfire/49    -0.63  +0.63  +0.06  -0.59      .  +0.52  +0.92  +0.87   [4] mean +0.253
+selfplayR/99        -0.86  -0.18  -0.91  -0.98  -0.52      .  -0.15  +0.01   [5] mean -0.515
+bt                  -0.94  -0.01  -0.81  -0.99  -0.92  +0.15      .  +0.14   [6] mean -0.483
+rule                -0.94  -0.84  -0.83  -0.91  -0.87  -0.01  -0.14      .   [7] mean -0.647
+
+DRAW share (both alive at the end)
+r2_slfire_pbt5/20    0.12   0.36   0.90   0.26   0.10   0.03   0.01   0.00
+dodgeR/19            0.36   0.99   0.97   0.98   0.35   0.81   0.74   0.12
+attack_bt/49         0.90   0.97   0.86   0.72   0.69   0.01   0.01   0.00
+league/49            0.26   0.98   0.72   0.61   0.17   0.01   0.00   0.00
+league_slfire/49     0.10   0.35   0.69   0.17   0.01   0.02   0.04   0.00
+selfplayR/99         0.03   0.81   0.01   0.01   0.02   1.00   0.01   0.01
+bt                   0.01   0.74   0.01   0.00   0.04   0.01   0.17   0.00
+rule                 0.00   0.12   0.00   0.00   0.00   0.01   0.00   0.00
+
+non-transitive triples (A>B>C>A, every margin > 2 SE and > 0.05): 0

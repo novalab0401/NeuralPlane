@@ -111,6 +111,13 @@ class BVREnv(gym.Env):
         self.opponent = cfg.opponent
         self.num_agents = 2 if self.opponent == 'self' else 1
         self.learner = rows if self.opponent == 'self' else rows[::2]
+        # supervised fire control (algorithms/utils/sl_memory.py): with sl_track on (the runner sets it for --sl-fire),
+        # each step leaves in sl_events the learner's launches (missile slot, index into the learner's observations)
+        # and the missiles that hit or failed (slot, hit), read before finished fights restart
+        self.sl_track = False
+        self.sl_events = None
+        self.row_to_learner = torch.full((n,), -1, dtype=torch.long, device=dev)
+        self.row_to_learner[self.learner] = torch.arange(len(self.learner), device=dev)
         rad = lambda x: torch.deg2rad(torch.tensor(x, dtype=torch.float32, device=dev))
         self.heading_offsets = rad(cfg.heading_offsets_deg)
         self.climb_angles = rad(cfg.climb_angles_deg)
@@ -302,6 +309,8 @@ class BVREnv(gym.Env):
             full[self.learner] = action
             action = full
         self._rew = torch.zeros(self.n, device=self.device)
+        if self.sl_track:
+            sl_st0 = self.missiles.status.clone()
         # reward_switch (config, default 0, e.g. -0.2): for each of the heading / climb / speed options changed from the
         # last decision, so between options that are about equally good the policy keeps the one it has
         rs = getattr(self.config, 'reward_switch', 0.0)
@@ -341,6 +350,16 @@ class BVREnv(gym.Env):
             for key, value in zip(('launches', 'hits', 'launch km'), self.tally[end].sum(dim=0)):
                 self._count(key, value)
         reward = self._rew
+        if self.sl_track:
+            st, MM = self.missiles.status, MissileModel
+            mine = self.row_to_learner[self.slot_owner] >= 0
+            new = mine & (sl_st0 == MM.INACTIVE) & (st != MM.INACTIVE)
+            fin = (st == MM.HIT) | (st == MM.MISS)
+            resolved = mine & fin & (sl_st0 != MM.HIT) & (sl_st0 != MM.MISS)
+            ns, rs = new.nonzero().squeeze(-1), resolved.nonzero().squeeze(-1)
+            # 5th: the resolved missile's fight was against a pool member (league), for the hit rate by opponent
+            pool = (self.league.pilot[self.slot_owner[rs] // 2] >= 0) if self.league is not None else None
+            self.sl_events = (ns, self.row_to_learner[self.slot_owner[ns]], rs, st[rs] == MM.HIT, pool)
         self._reset(end)
         done = end.repeat_interleave(2)[self.learner]
         zeros = torch.zeros_like(done)

@@ -1,0 +1,18 @@
+bvr_league2_slfire_fromleague/10: FAIL (4/8)
+  FAIL S1 vs tree win >= 0.97           +0.886
+  FAIL S2 net vs dodgeR/19 >= +0.50     +0.200
+  ok   S3 net vs attack_bt/49 >= 0      +0.060
+  FAIL S3 net vs league/49 >= 0         -0.210
+  FAIL S3 net vs league_slfire/49 >= 0  -0.440
+  ok   S4 net vs bt >= +0.80            +0.810
+  ok   S4 net vs rule >= +0.80          +0.820
+  ok   S4 net vs selfplayR/99 >= +0.80  +0.900
+bvr_league2_slfire_fromleague/20: FAIL (2/8)
+  FAIL S1 vs tree win >= 0.97           +0.906
+  FAIL S2 net vs dodgeR/19 >= +0.50     +0.170
+  ok   S3 net vs attack_bt/49 >= 0      +0.110
+  FAIL S3 net vs league/49 >= 0         -0.120
+  FAIL S3 net vs league_slfire/49 >= 0  -0.410
+  ok   S4 net vs bt >= +0.80            +0.870
+  FAIL S4 net vs rule >= +0.80          +0.790
+  FAIL S4 net vs selfplayR/99 >= +0.80  +0.660

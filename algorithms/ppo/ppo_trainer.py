@@ -29,6 +29,11 @@ class PPOTrainer():
         self.caps_sigma = getattr(args, 'caps_sigma', 0.05)
         self.use_caps = self.caps_temporal_coef > 0 or self.caps_spatial_coef > 0
         self._log_caps_grad = False
+        # supervised fire head (algorithms/utils/sl_memory.py); the runner sets sl_memory
+        self.sl_fire = getattr(args, 'sl_fire', False)
+        self.sl_fire_coef = getattr(args, 'sl_fire_coef', 1.0)
+        self.sl_fire_batch = getattr(args, 'sl_fire_batch', 1024)
+        self.sl_memory = None
 
     def caps_losses(self, policy: PPOPolicy, obs_batch, rnn_states_actor_batch, masks_batch):
         """
@@ -106,6 +111,17 @@ class PPOTrainer():
                 norm = lambda gs: torch.sqrt(sum((g ** 2).sum() for g in gs if g is not None)).item()
                 caps_info.update(caps_grad_norm=norm(g_caps), ppo_actor_grad_norm=norm(g_ppo))
             loss = loss + caps_loss
+
+        if self.sl_fire and self.sl_memory is not None and self.sl_memory.size > 0:
+            # L = L_RL + lambda * L_SL (paper eq. 16): BCE of the fire head on (launch state, hit) pairs
+            s_obs, s_rnn, s_y = self.sl_memory.sample(self.sl_fire_batch)
+            logits = policy.actor.fire_logits(s_obs, s_rnn, torch.ones((len(s_y), 1), **self.tpdv))
+            sl_loss = nn.functional.cross_entropy(logits, s_y.long())        # 2-class softmax = sigmoid BCE
+            loss = loss + self.sl_fire_coef * sl_loss
+            with torch.no_grad():
+                p = torch.softmax(logits, -1)[:, 1]
+                caps_info.update(sl_fire_loss=sl_loss.item(), sl_fire_acc=((p >= 0.5).float() == s_y).float().mean().item(),
+                                 sl_fire_p_mean=p.mean().item())
 
         # Optimize the loss function
         policy.optimizer.zero_grad()

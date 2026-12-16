@@ -1,0 +1,5 @@
+LAGHeadingEnv (NeuralPlane, lag_f16) vs LAG SingleControlEnv(1/heading), same seeds and actions
+smoke 4 envs x 300 decisions: before the CAS fix, obs[11] (vc) max diff 1.054e-02 (at M >= 1: 1.054e-02, at M < 1: 1.155e-13)
+after the fix: obs max 4.542e-12 (obs[11] 1.705e-13), reward max 5.876e-08 (exactly 0 in 46% of decisions), position max 1.561e-08 ft, episode ends equal True
+300 s run 32 envs x 1500 decisions: episodes ended 292 (LAG) / 292 (NeuralPlane), same decisions True; targets reached and redrawn 64; target diff heading 1.1e-13 deg, altitude 3.6e-12 ft, speed 5.7e-14 m/s
+Mach in panel (a) is computed from recorded altitude and speed with the standard atmosphere (plot only).

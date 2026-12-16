@@ -51,6 +51,7 @@ def main():
     p.add_argument('--seed', type=int, default=11)
     p.add_argument('--device', default='cuda:0')
     p.add_argument('--out', required=True)
+    p.add_argument('--fire-threshold', nargs='*', default=[], help='exp/ep=t: that policy launches iff P(launch) >= t (act.py), 2026-12-11')
     args = p.parse_args()
     overrides = {k: yaml.safe_load(v) for k, v in (a.split('=', 1) for a in args.set)}
     P = args.pilots
@@ -73,7 +74,10 @@ def main():
         if '/' in s:
             actors[i], path = load_actor(s, env, dev)
             rnn[i] = torch.zeros((len(rows[i]), 1, 128), device=dev)
-            print(f'{s}: {path}')
+            thr = dict(a.split('=') for a in args.fire_threshold).get(s)
+            if thr is not None:
+                actors[i].act.fire_threshold = float(thr)
+            print(f'{s}: {path}' + (f'  fire threshold {thr}' if thr is not None else ''))
         elif s == 'bt':
             assert env.bt is not None, 'pilot bt needs scripted_pilot: bt in the config'
         else:

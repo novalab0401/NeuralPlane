@@ -1,0 +1,24 @@
+11:29 started league training from /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_05-55-38_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt/episode_49
+11:49 done logs/eval_bvr_attack_bt_bvr_attack_bt-49.log
+11:58 done logs/eval_bvr_attack_robust_bvr_attack_bt-49.log
+12:30 done logs/eval_bvr_attack_bt_bvr_league-5.log
+12:35 done logs/eval_bvr_attack_robust_bvr_league-5.log
+13:01 done logs/eval_bvr_attack_bt_bvr_league-10.log
+13:07 done logs/eval_bvr_attack_robust_bvr_league-10.log
+13:31 done logs/eval_bvr_attack_bt_bvr_league-15.log
+13:38 done logs/eval_bvr_attack_robust_bvr_league-15.log
+14:03 done logs/eval_bvr_attack_bt_bvr_league-20.log
+14:10 done logs/eval_bvr_attack_robust_bvr_league-20.log
+14:35 done logs/eval_bvr_attack_bt_bvr_league-25.log
+14:41 done logs/eval_bvr_attack_robust_bvr_league-25.log
+15:16 done logs/eval_bvr_attack_bt_bvr_league-30.log
+15:27 done logs/eval_bvr_attack_robust_bvr_league-30.log
+15:58 done logs/eval_bvr_attack_bt_bvr_league-35.log
+16:08 done logs/eval_bvr_attack_robust_bvr_league-35.log
+16:42 done logs/eval_bvr_attack_bt_bvr_league-40.log
+16:53 done logs/eval_bvr_attack_robust_bvr_league-40.log
+17:23 done logs/eval_bvr_attack_bt_bvr_league-45.log
+17:33 done logs/eval_bvr_attack_robust_bvr_league-45.log
+17:58 done logs/eval_bvr_attack_bt_bvr_league-49.log
+18:07 done logs/eval_bvr_attack_robust_bvr_league-49.log
+18:07 all league checkpoints evaluated

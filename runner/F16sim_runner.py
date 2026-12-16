@@ -39,6 +39,18 @@ class F16SimRunner(Runner):
         if self.model_dir is not None:
             self.restore()
 
+        # supervised fire control (--sl-fire; algorithms/utils/sl_memory.py): the env reports launches and hits,
+        # the memory keeps (launch state, hit) pairs, the trainer adds their BCE loss
+        self.sl_memory = None
+        if getattr(self.all_args, 'sl_fire', False):
+            from algorithms.utils.sl_memory import SLFireMemory
+            env = self.envs.gpu_vec_env
+            env.sl_track = True
+            rnn_shape = self.buffer.rnn_states_actor.shape[-2:]
+            self.sl_memory = SLFireMemory(self.all_args.sl_fire_capacity, self.obs_space.shape[0], rnn_shape,
+                                          env.n * env.M, self.device)
+            self.trainer.sl_memory = self.sl_memory
+
     def run(self):
         self.warmup()
 
@@ -55,6 +67,8 @@ class F16SimRunner(Runner):
 
                 # Obser reward and next obs
                 obs, rewards, dones, bad_dones, exceed_time_limits, infos = self.envs.step(actions)
+                if self.sl_memory is not None:
+                    self.sl_record(step)
                 # print('action:', actions)
                 # print(episode, step, rewards)
 
@@ -99,6 +113,11 @@ class F16SimRunner(Runner):
                                                                                       + (self.buffer.bad_masks[1:] == False).sum())
                 logging.info("average episode rewards is {}".format(train_infos["average_episode_rewards"]))
                 # envs that keep their own outcome counts (BVREnv: how fights ended, launches, hits) report them here
+                if self.sl_memory is not None:
+                    sl_stats = self.sl_memory.pop_stats()
+                    train_infos.update(sl_stats)
+                    logging.info(" | ".join(f"{k} {v:.3f}" for k, v in sl_stats.items())
+                                 + " | " + " | ".join(f"{k} {train_infos[k]:.3f}" for k in ('sl_fire_loss', 'sl_fire_acc', 'sl_fire_p_mean') if k in train_infos))
                 if hasattr(self.envs.gpu_vec_env, 'pop_stats'):
                     env_stats = self.envs.gpu_vec_env.pop_stats()
                     train_infos.update(env_stats)
@@ -117,6 +136,19 @@ class F16SimRunner(Runner):
             if (episode % self.save_interval == 0) or (episode == episodes - 1):
                 self.save(episode)
                 
+
+    def sl_record(self, step):
+        """After env.step: store the launch state (observation and the recurrent state the actor used, i.e. after the
+        mask) of every missile the learner launched on this step, and label the ones that hit or failed."""
+        new_slots, new_idx, done_slots, done_hit, done_pool = self.envs.gpu_vec_env.sl_events
+        if len(new_slots):
+            idx = new_idx.cpu().numpy()
+            obs = self.buffer.obs[step].reshape(-1, self.buffer.obs.shape[-1])[idx]
+            rnn = self.buffer.rnn_states_actor[step].reshape(-1, *self.buffer.rnn_states_actor.shape[-2:])[idx]
+            mask = self.buffer.masks[step].reshape(-1, 1)[idx]
+            self.sl_memory.launch(new_slots, torch.as_tensor(obs, device=self.device, dtype=torch.float32),
+                                  torch.as_tensor(rnn * mask[:, :, None], device=self.device, dtype=torch.float32))
+        self.sl_memory.resolve(done_slots, done_hit, done_pool)
 
     def warmup(self):
         # reset env

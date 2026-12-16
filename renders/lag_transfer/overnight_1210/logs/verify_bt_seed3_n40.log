@@ -1,0 +1,6 @@
+renders/lag_transfer/video3d/rec60_bvr_attack_bt_bt_lag_f16_seed3_n40_missiles4-4.npz
+decisions checked 11264: recorded leaf == recomputed leaf for 11264 (1.0000); mismatches 0
+commanded heading option wrong for its leaf: 0; speed option wrong: 0
+launches: from a Shoot decision 112, from any other leaf 0; Shoot decisions with can_fire 112, of which launched 112
+Defend decisions while the enemy was inside my own launch range with a shot available: 469 of 4673 (0.10)  <- Defend outranks Shoot
+leaf share (recorded): last_ditch 0.074, notch 0.047, drag 0.295, shoot 0.010, support 0.125, winchester_run 0.005, winchester_press 0.003, intercept 0.442

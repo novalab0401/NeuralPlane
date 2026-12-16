@@ -530,3 +530,538 @@ Fallback
   - 기동 라이브러리 대 (헤딩, 상승, 속도) 이산 명령. split-S와 somersault는 우리 FCS autopilot으로 못 한다.
   - 우리 actor는 GRU가 있다. 그래서 SL 메모리에 발사 순간의 RNN 상태도 저장해야 한다.
   - 우리는 병렬 전투가 16,000개라, 업데이트당 발사가 수천 개다. SL 메모리 500은 너무 작으므로 최근 N개 FIFO로 둔다.
+
+## 20. 브랜치 `dev_bvr_slfire`: 논문의 지도학습 발사(SL fire) 구현 (11:00~)
+- dev_bvr에 지금까지의 작업을 커밋했다(`f1ad93a`). 5 MB 넘는 렌더 파일과 plotly 사본은 `.gitignore`에 넣었다. 그다음 새 브랜치를 만들었다(사용자 요청).
+- 구현 내용. 모두 `--sl-fire`일 때만 켜지고, 기본은 꺼짐이다:
+  - `algorithms/utils/sl_memory.py`: (발사 상태 = 관측 + 그때 actor가 쓴 RNN 상태, 명중 0/1) FIFO 메모리. 용량 20,000.
+  - `envs/bvr_env.py`: `sl_track`이 켜지면, 매 step마다 learner의 발사(슬롯, 관측 번호)와 명중·실패(슬롯, 명중 여부)를 `sl_events`에 남긴다. 끝난 전투가 재시작되기 전에 읽는다.
+  - `runner/F16sim_runner.py` `sl_record()`: 발사 순간의 관측과 RNN 상태(mask 적용 후)를 슬롯별로 보관한다. 미사일 결과가 나오면 메모리에 넣는다.
+  - `algorithms/utils/act.py`, `ppo_actor.py`: `sl_fire`일 때 마지막 head(발사)는 PPO log-prob과 엔트로피에서 빠진다.
+    - 학습 중에는 샘플링 = Bernoulli(p)이고, 시험 때는 mode = p ≥ 0.5이다. 논문 식 (6), (7)과 같다.
+    - `fire_logits()`를 추가했다.
+  - `algorithms/ppo/ppo_trainer.py`: 매 PPO 미니배치에 λ·BCE(메모리에서 1,024개)를 더한다. λ = 1이다(논문 식 16).
+  - `config.py`: `--sl-fire`, `--sl-fire-coef`, `--sl-fire-batch`, `--sl-fire-capacity`.
+  - `scripts/train_bvr_league_slfire.sh` = `train_bvr_league.sh` + `--sl-fire`. 설정, 출발점(attack_bt ep49), PPO 설정이 모두 같아서 나란히 비교할 수 있다.
+- 논문과 다른 점:
+  - PPO와 SAC의 차이.
+  - 발사 최소 간격: 우리 5 s, 논문 20 s. 학습 중 Bernoulli 발사가 더 자주 일어날 수 있다.
+  - SL 메모리 용량: 20,000 대 500.
+  - 상대 선택: 우리는 PFSP(못 이기는 상대 우선), 논문은 승률 높은 상대 우선.
+- 검증: 스모크 학습과 `scripts/check_sl_fire.py`가 돌고 있다. 검증 내용은 (1) 저장된 상태가 실제 발사 가능·발사 선택 상태인지, (2) 라벨 명중률이 독립 집계와 같은지, (3) PPO log-prob에서 발사 head만 빠지는지다.
+
+### 예측 (결과 전, 11:10 기록)
+**검증**
+- 세 검사 모두 통과할 것으로 본다.
+- 라벨 명중률: BT 상대(정책 발사) 0.5–0.7, 정책끼리 0.02–0.05.
+
+**명중 예측 사전 시험 본 실행** (`results/hit_predict/attack_bt40`)
+- BT 상대 정책 발사: AUC 0.75–0.85. 스모크는 0.775였다.
+- 정책끼리: AUC 0.9 이상이지만 "거리만"과 비슷할 것이다. 명중이 드물고(2%), 거의 가까운 거리에서만 맞기 때문이다.
+- 해석: 예측 가능성은 있다. 다만 정책끼리의 경우 학습 신호(명중 예)가 매우 적다.
+
+**리그 학습 (`bvr_league`, 50 업데이트)**
+- BT 상대 격추(4대2): 0.97에서 시작해 0.93–0.97을 유지한다. 4대4와 보상 변경으로 처음에 조금 떨어질 수 있다.
+- 학습된 정책 상대 무승부(`league_ep*.txt`, attack_bt/49 칸): 99%에서 **70–85%**로 줄어든다. 무승부 −50 때문에 다시 들어가는 정책이 나온다.
+  - 승 0.10–0.25, 패 0.05–0.10. 들어가는 만큼 피격도 는다.
+- 기체당 발사 1발에서 2–3발로 늘고, 정책 상대 명중/발사는 0.05–0.10이다.
+
+**리그 + SL 발사 (`bvr_league_slfire`)**
+- 초반(1–5 업데이트): 리그 상대 발사의 대부분이 빗나가므로(명중 2–10%) fire head의 p가 빠르게 내려간다. **발사 수가 리그만 쓴 쪽보다 크게 줄어든다**(절반 이하).
+- 이후 명중/발사는 리그만 쓴 쪽보다 높다: **0.15–0.30 대 0.05–0.10**.
+- 학습된 정책 상대 무승부는 리그만 쓴 쪽보다 5–15%p 낮고, 승률은 높을 것으로 본다. 논문도 SL 쪽이 "더 공격적"(패율도 높음)이라고 보고했다.
+- BT 상대 격추는 비슷하다(0.93–0.97).
+- fire head 지표: 정확도 0.85–0.95(대부분 빗나감이라 높게 나옴), BCE 0.2–0.35.
+- **실패 시나리오(확률 약 30%)**: p가 너무 보수적으로 수렴한다. 근거리에서만 쏘게 되고, 기동이 그 거리를 못 만들면 발사가 줄어 무승부가 오히려 는다. 이 경우 신호는 `sl/labelled launches`가 업데이트마다 계속 감소하는 것이다.
+
+### 검증 결과 (11:35)
+- **스모크 학습** (`bvr_slfire_smoke`, 300전 × 3 업데이트, 리그 설정):
+  - SL 메모리가 쌓였다: 68 → 316 → 434개.
+  - BCE 1.51 → 0.53 → 0.51, 정확도 0.53 → 0.78.
+  - 예측 평균 p 0.71 → 0.28. 실제 명중률 0.26으로 내려간다. PPO가 학습한 발사 head는 처음에 낙관적이었다.
+- **`scripts/check_sl_fire.py`** (`logs/check_sl_fire.log`, 400전 × 200결정, attack_bt/40, runner의 `sl_record`를 그대로 사용):
+  - **라벨이 독립 집계와 정확히 같다.**
+    - BT 상대: 755개, 명중률 0.6702 = 0.6702.
+    - 정책끼리: 1,331개, 0.0053 = 0.0053.
+  - 저장된 상태는 100% "발사 가능"이고, 100% "발사를 고른" 상태였다.
+  - `sl_fire`일 때 log-prob 차이가 정확히 발사 head의 log-prob과 같다. 즉 PPO에서 발사만 빠진다.
+  - "fire_logits == head logits"는 False로 나왔다. 원인은 torch `Categorical.logits`가 정규화된 log-prob을 저장하기 때문이다(시험 비교식 오류).
+    - softmax 확률과 BCE는 head와 정확히 같음을 따로 확인했다.
+    - 시험 스크립트는 확률 비교로 고쳤다.
+  - 첫 실행은 내 `timeout` 25분에 걸려 죽었다(GPU 3개 작업이 동시에 돌던 때). 200결정으로 줄여 다시 돌렸다.
+- `sl_events`에 5번째 값을 추가했다: 리그 풀 상대 전투인지. `SLFireMemory`가 BT 상대와 풀 상대의 명중률을 따로 기록한다(`sl/hit rate vs tree|pool`). 사용자 질문 "격추가 거의 없는데 SL이 되나"에 대한 감시 지표다.
+
+### 실행 (11:39)
+- 11:29에 리그 학습을 시작했다(`logs/train_bvr_league.log`, attack_bt ep49에서).
+- `scripts/start_slfire.sh` (로그 `logs/start_slfire.log`) 순서:
+  1. radar+BT ep20이 저장되면 그 학습을 멈춘다(ep0–20은 유지). 이유: BT 상대 0.998로 포화.
+  2. `train_bvr_league_slfire.sh`를 시작한다(로그 `logs/train_bvr_league_slfire.log`).
+  3. 5마다 BT·rule 상대 평가, 10마다 학습된 정책 상대 cross-play를 한다(`results/crossplay/league_slfire_ep*.txt`). 리그 쪽과 같은 평가다.
+
+## 21. BT 로직 검증: 3D 영상 + 독립 재계산 (12:00, 사용자 요청)
+### 기록 (`scripts/fight_record60.py` 확장, 백업 `results/fight_record60_before_bt.py.bak`)
+- 새 기능:
+  - pilot `bt` = 두 기체 모두 BT가 조종한다.
+  - `--set` 설정 덮어쓰기.
+  - BT 설정이면 매 시뮬 스텝의 활성 잎 노드(`btnode`), 기체별 성향(`bt_*`), 매 결정의 관측(`dobs`, `dstep`)을 저장한다.
+- 실행: `fight_record60.py bvr_attack_bt bt --fights 40 --seed 3 --set missiles=[4,4]`, CPU, lag_f16.
+- 출력: `video3d/rec60_bvr_attack_bt_bt_lag_f16_seed3_n40_missiles4-4.npz` (148 MB, git 제외).
+
+### 독립 재계산 (`scripts/verify_bt.py`, `logs/verify_bt_seed3_n40.log`)
+- 기록된 관측과 성향으로 "있어야 할 잎 노드"를 numpy로 다시 계산했다. 명세 순서는 Defend > Shoot > Support > Winchester > Intercept다. 이를 기록과 비교했다.
+- **11,264개 결정 전부 일치(불일치 0).**
+- 명령한 헤딩 옵션도 잎 노드와 0건 어긋났다(노치 ±90°, 드래그 180°, last-ditch ±135°, 크랭크 ±30/60°, 상대 쪽으로 돌기). 속도 옵션도 0건 어긋났다.
+- **발사 112발은 모두 Shoot 결정에서 나왔다.** 발사 가능한 Shoot 결정 112개도 모두 실제로 발사했다.
+  - 첫 판에서는 "Shoot인데 발사 안 함"이 13건 나왔다. 원인은 내 스크립트가 t = 0 결정의 발사를 세지 않은 버그였다. 초기 거리 30–60 km < 발사 거리 최대 45 km라 첫 결정에서도 쏠 수 있다. 고쳐서 다시 돌렸다(첫 판 로그 `_v0_firstdecisionbug.log` 보관).
+- **결론: BT는 명세대로 정확히 동작한다.**
+
+### 관찰된 BT의 약점 (설계대로지만 한계)
+- Defend가 Shoot보다 우선한다. 그래서 Defend 결정의 10%(4,673개 중 469개)는 "적이 내 발사 거리 안에 있고 쏠 수 있는데 회피 중"이었다.
+- 무승부 9전(12, 13, 14, 20, 25, 27, 33, 34, 36, 37) 중 다수에서 한쪽이 85–94% 시간을 drag로 보냈다. 상대가 미사일을 하나씩 순차로 쏘면 계속 등을 돌린 채 반격하지 못한다.
+- 전투 0에서는 red(노치형)가 내내 방어만 하다가 두 번째 미사일에 맞았다.
+- 고칠 후보(보류): "방어 중이라도 적이 내 발사 거리 안이고 내 미사일이 없으면 한 발 쏘고 다시 방어", 또는 Defend 시작 거리를 미사일 도달 시간 기준으로 바꾸기.
+
+### 영상 (`scripts/fight_video3d.py` 확장, 백업 `results/fight_video3d_before_bt.py.bak`)
+- BT 기록이면:
+  - 상태 창에 기체별 [현재 잎 노드], 명령(헤딩, 상승, 속도), 미사일 경고와 거리를 보인다.
+  - 오른쪽 아래 그래프를 "BT 잎 노드 타임라인(전투 전체, 발사 시점 표시, 현재 시각 선)"으로 바꾼다.
+  - 오버뷰 아래에 두 조종사의 성향(발사 거리, 노치/드래그, 방어 시작, last-ditch 거리, 크랭크, 소진 시 행동)을 적는다.
+  - 라벨을 RED/BLUE (tree)로 표시한다.
+- 전투 29를 골랐다(168 s, 두 기체 모두 노드를 가장 다양하게 씀).
+  - red(드래그형): intercept → 26 s drag → 63 s last-ditch → 95 s drag → 101 s last-ditch → 131 s intercept → 135 s **shoot** → support → 명중.
+  - blue(노치형, 2연사): 16, 54, 59, 68 s에 4발을 모두 쏘고 모두 빗나갔다(최근접 2.9–3.9 km). 131 s에 소진되고 "소진 시 계속 접근" 성향이라 접근하다 격추되었다.
+- 정지 화면: `video3d/still_fight29_60.00s_*.png`, `video3d/still_fight29_136s_bt_check.png`.
+- 영상: `video3d/fight29_bvr_attack_bt_bt_lag_f16_seed3_n40_missiles4-4.mp4` (1080p, 149 s, 60 MB, 16 worker로 11분 40초 걸림). 전송용 1280p 압축본 `video3d/fight29_bt_vs_bt_share.mp4`(6.9 MB)를 사용자에게 보냈다.
+
+### 22. 리그 vs 리그+SL — 업데이트 1 중간값 (12:04)
+| 항목 | league | league+SL |
+|---|---|---|
+| 무승부(시간 종료) | 0.629 | 0.636 |
+| 기체당 발사 | 2.63 | — |
+| 발사당 명중 | 0.071 | — |
+| red 승률 vs tree | 0.821 | 0.810 |
+| red 승률 vs pool | 0.084 | 0.081 |
+| red 패배 vs pool | 0.057 | 0.063 |
+| SL 라벨 수 / 명중률 vs tree / vs pool | — | 15,948 / 0.775 / 0.048 |
+| SL BCE / acc / p_mean | — | 0.222 / 0.907 / 0.227 |
+- (정정 12:10) 위 표는 업데이트 1 값. "updates 1/50"을 진행도로 잘못 읽었음 — 실제로 12:04 시점에 league 5/50, slfire 4/50. 업데이트당 약 10분(두 런이 RTX 5080 Laptop 한 장을 나눠 씀, 각 ~5,000 FPS; 단독 attack_bt는 ~6,100 FPS) → 둘 다 약 20:00 종료 예상.
+- nvidia-smi는 "Driver/library version mismatch"로 실패: 12-09 06:41 unattended-upgrades가 NVIDIA 라이브러리를 595.112로 올렸고 로드된 커널 모듈은 595.99. CUDA 학습에는 영향 없음, 재부팅하면 해결되지만 학습이 죽으므로 학습 종료 후에.
+- 업데이트 1에서는 차이 없음(예측대로 초반엔 동일해야 함).
+- 사격 헤드가 "풀 상대 명중률 0.048"을 배우는 중 → p_mean 0.227로 이미 발사 확률을 낮추는 방향. §20의 실패 신호(라벨 수 계속 감소)를 업데이트마다 확인할 것.
+
+### 23. 14:40 중간 점검 — 리그+SL이 학습된 상대를 실제로 잡기 시작
+학습 로그(1000판 평가 아님, 학습 중 통계, 최근 업데이트):
+
+| 항목 | league (27/50) | league+SL (26/50) |
+|---|---|---|
+| 무승부(시간 종료) | 0.623 | **0.440** |
+| 기체당 발사 | 2.18 | 2.23 |
+| 발사당 명중 | 0.091 | **0.131** |
+| red 승률 vs tree | 0.981 | 0.852 |
+| red 승률 vs pool(학습된 정책) | 0.068 | **0.305** |
+| red 패배 vs pool | 0.042 | 0.095 |
+| vs dodge_robust/19 | 0.074 | **0.689** |
+| vs attack_robust/15 | 0.042 | **0.677** |
+| vs attack_bt/10 | 0.027 | 0.379 |
+| vs attack_bt/25 | 0.030 | 0.094 |
+| vs 자기 과거(/5…/20) | 0.04–0.22 | 0.31–0.43 |
+
+- SL 메모리: 라벨 21,267(업데이트 1의 15,948보다 **증가** → §20 실패 신호 없음), 메모리 2만 꽉 참, 명중률 vs pool 0.048 → **0.177**, vs tree 0.775 → 0.427. BCE 0.400, acc 0.820, p_mean 0.259.
+- 해석(잠정): 사격 헤드가 "언제 쏘면 맞는지"를 배우면서 같은 발사 수로 명중률이 올라감 → 학습된 회피자에게도 킬이 남. 대가로 tree 상대 승률 0.98 → 0.85(tree 상대 발사가 더 보수적이 된 듯) — 1000판 평가로 확인 필요.
+- 리그만 쪽은 크로스플레이 ep20: league/20 vs attack_bt/49 +0.07, 무승부 0.84 → 여전히 draw 균형.
+- **버그(내 실수)**: `start_slfire.sh`의 평가 루프가 run 폴더를 `*_BVR_${exp}_F16_ppo_${exp}`로 찾았는데 실제 폴더는 시나리오 이름(`bvr_league`)으로 시작 → 체크포인트를 못 찾아 SL 런 평가가 하나도 안 돌았음(로그에 `cannot access` 174줄, 이후 스크립트 종료). 원본은 그대로 두고 glob만 `*_BVR_*_ppo_${exp}`로 고친 `scripts/eval_slfire_fixed.sh`를 14:45에 detached로 시작(로그 `logs/eval_slfire_fixed.log`). 체크포인트 5–25는 이미 있으므로 차례로 따라잡음.
+
+## 24. 리그 vs 리그+SL 최종 결과 (두 학습 12-10 18:00경 종료, 정리 12-11 03:40)
+모든 자동 평가 완료: `logs/eval_bvr_attack_{bt,robust}_bvr_league{,_slfire}-{5..49}.log`, `results/crossplay/league_ep{10..49}`, `league_slfire_ep{10..49}`, `crossplay_final_league`.
+
+### 학습 마지막 업데이트 (학습 중 통계)
+| 항목 | league/49 | league+SL/49 |
+|---|---|---|
+| 무승부(시간 종료) | 0.527 | **0.366** |
+| 기체당 발사 | 2.13 | 2.21 |
+| 발사당 명중 | 0.115 | **0.151** |
+| red 승률 vs tree | 0.984 | 0.882 |
+| red 승률 / 패배 vs pool | 0.212 / 0.038 | **0.351** / 0.149 |
+SL: 라벨 23,302(계속 증가), 명중률 vs pool 0.196, vs tree 0.431, BCE 0.378, acc 0.833, p_mean 0.271.
+
+### 1000판 평가 (결정적 정책, seed 11) — ep49
+| 상대 | league/49 승 | league+SL/49 승 |
+|---|---|---|
+| BT (`bvr_attack_bt`) | 0.987 | 0.904 |
+| rule (`bvr_attack_robust`) | 0.983 | 0.969 |
+- SL 쪽 BT 상대 승률은 ep5–49 내내 0.77–0.90(리그만은 0.975–0.99). BT 상대로는 SL이 손해.
+
+### 크로스플레이 ep49 (net = P(승)−P(패), 셀당 400판, SE≈0.02)
+| 상대 | league/49 net (무승부) | league+SL/49 net (무승부) |
+|---|---|---|
+| attack_bt/49 | +0.25 (0.70) | +0.10 (0.67) |
+| attack_bt/25 | +0.05 (0.92) | +0.15 (0.67) |
+| **dodge_robust/19** | +0.02 (**0.98**) | **+0.63 (0.37)** |
+| selfplay_robust/99 | +0.97 | +0.52 |
+| bt | +0.99 | +0.90 |
+| rule | +0.88 | +0.89 |
+| 평균 | +0.526 | +0.532 |
+- 비이행 삼각(가위바위보) 0개 — 두 표 모두.
+- 리그만 쪽 최종표(`crossplay_final_league`): league/10→49로 갈수록 과거 자신을 이김(+0.33…+0.73), 단조 향상. 그러나 dodge_robust/19 상대는 모든 체크포인트가 무승부 0.97–0.98.
+
+### 예측(§20) 대비
+- 맞음: SL 쪽 정책 상대 무승부가 낮음 — 예측 "5–15%p" 대비 실제 학습 중 16%p(0.53→0.37), 크로스플레이에서는 attack_bt/25 칸 25%p, dodge_robust/19 칸 61%p로 **예측보다 훨씬 큼**. "더 공격적, 패율도 높음"(pool 패배 0.04→0.15)도 논문·예측대로.
+- 틀림: "초반 발사 수 절반 이하로 감소" → 실제로 발사 수는 리그만과 같음(2.2발). p_mean이 0.27까지 내려갔지만 훈련 중 샘플링이라 발사는 유지됨. 실패 시나리오(라벨 감소)는 일어나지 않음.
+- 틀림: "BT 상대 격추 비슷(0.93–0.97)" → 실제 0.90(학습 중 0.88). SL 메모리가 pool 상대 발사(명중률 0.2)로 대부분 채워져(라벨의 ~2/3) BT 상대에서도 덜 쏘는/늦게 쏘는 쪽으로 간 것으로 추정 — 미확인.
+- 명중/발사: 예측 0.15–0.30 vs 0.05–0.10 → 실제 0.151 vs 0.115. SL 쪽은 범위 하단, 리그만 쪽은 예측보다 높음.
+- 리그만 쪽 무승부 예측 "99%→70–85%"(attack_bt/49 칸) → 실제 0.70. 경계값으로 맞음.
+
+### 결론(잠정)
+- 리그만으로는 "자기 계열"은 이기지만 순수 회피자(dodge_robust/19)를 못 잡음(무승부 0.98). SL 사격 헤드를 붙이면 그 회피자를 +0.63으로 잡음 → 논문의 핵심 주장(SL이 draw 균형을 깸)이 우리 환경에서도 재현.
+- 대가: BT/selfplay_robust 상대 성능 하락, 피격 증가. 평균 net은 동률(+0.53).
+- 남은 확인: 두 최종 정책 직접 대결 — `crossplay_final_league_vs_slfire` 03:35 시작(`logs/crossplay_final_league_vs_slfire.log`).
+
+## 25. "될 때까지" 라운드 (12-11 03:35~, 사용자: "지금 모두 해줘!! 될 때까지 계속 돌려")
+### 목표 = 성공 기준 (결과 보기 전에 고정, `scripts/check_criteria.py`)
+한 체크포인트가 아래를 **모두** 만족하면 성공:
+- S1: BT 상대(1000판, `eval_attack.py bvr_attack_bt`) red 승 ≥ 0.97 — 리그만(0.987)은 통과, SL(0.904)은 실패.
+- S2: 크로스플레이 net vs `bvr_dodge_robust/19` ≥ +0.50 — 순수 회피자의 무승부를 깨는가. 리그만 +0.02 실패, SL +0.63 통과.
+- S3: net ≥ 0 vs 이전 최고 셋(`bvr_attack_bt/49`, `bvr_league/49`, `bvr_league_slfire/49`) — 이전보다 나빠지지 않는다.
+- S4: net ≥ +0.80 vs `bt`, `rule`, `bvr_selfplay_robust/99` — 약한 상대는 확실히 잡는다. SL/49는 selfplayR +0.52로 실패.
+즉 현재 둘 다 불합격: 리그만은 S2, SL은 S1·S4.
+
+### 라운드 1 (03:35 시작, 둘 다 `bvr_league_slfire/49`에서 이어서 50 업데이트, SL 발사 그대로)
+- 공통: 풀에 `bvr_league/49`, `bvr_league_slfire/49`를 고정 멤버로 추가(S3를 학습 상대로 직접 넣음). 설정 `envs/configs/bvr_league2.yaml`.
+- R1a `bvr_league2_slfire`: league_p_bt 0.3(그대로). 근거: SL의 BT 승률이 학습 내내 오르는 중(ep15 0.77 → ep49 0.90) → 더 학습만 해도 S1에 닿는지.
+- R1b `bvr_league2_slfire_pbt5`: league_p_bt 0.5 (`bvr_league2_pbt5.yaml`). 근거: BT 상대 경기·라벨 비중을 늘리면 S1이 빨리 회복되는지.
+- 스크립트: `scripts/train_bvr_league2_slfire{,_pbt5}.sh`, 로그 `logs/train_bvr_league2_slfire{,_pbt5}.log`.
+- 자동 평가 `scripts/round_eval.sh <exp>`: ep 10/20/30/40/49마다 BT 1000판 + 심판 풀 크로스플레이(`results/crossplay/round_<exp>_ep*.txt`) + 기준 판정(`results/criteria_<exp>.txt`).
+- 예측(결과 전): R1a는 S1 0.92–0.95로 아직 미달, S2 유지(+0.5 이상), S3에서 league_slfire/49 상대 +0.1–0.2. R1b는 S1 0.95–0.98(통과 가능), 대신 S2가 +0.4–0.6으로 조금 약해질 수 있음. 둘 다 S4의 selfplayR/99(+0.52)는 풀에 있으니 0.8 근처까지 오를 것.
+- 이번 라운드가 실패하면 다음 후보: (a) SL 손실이 공유 몸통(base+GRU)을 흔드는지 — `fire_logits` 입력 detach 또는 계수 0.1–0.3, (b) SL 메모리를 상대 종류(tree/pool)별로 균형 샘플, (c) 실패 항목 상대의 PFSP 가중치 강화.
+
+### 리그만 vs 리그+SL 직접 대결 (`results/crossplay/crossplay_final_league_vs_slfire.txt`, 03:43, 셀당 400판, SE≈0.025)
+- **league/49가 league_slfire/49를 +0.54로 이김**(무승부 0.23). slfire/10–49 모두에게 +0.54…+0.84. → SL 런은 회피자는 잡지만 직접 대결에서 리그만 런에 큰 차이로 짐.
+- slfire 체크포인트끼리는 단조 향상(/49가 /10…/40을 +0.33…+0.46).
+- dodgeR/19: league/49 −0.02(=무승부 0.98), slfire/20–49 +0.61…+0.65.
+- 순환(가위바위보) 0개: league > slfire > dodgeR, dodgeR ≈ league(무승부)라 삼각 순환이 아님.
+- 이 표 기준 기준 판정: league/49 = S2만 실패, slfire/49 = S1·S3(league/49 −0.54)·S4 실패.
+
+### 라운드 1 변경 (03:45)
+- R1b(`bvr_league2_slfire_pbt5`, p_bt 0.5)는 업데이트 0에서 중지. 로그는 `logs/train_bvr_league2_slfire_pbt5_stopped0345.log`, `logs/round_eval_bvr_league2_slfire_pbt5_stopped0345.log`로 보존. 이유: 직접 대결 결과상 slfire/49에서 출발하는 것보다 **S1·S3·S4를 이미 통과하는 league/49에 SL을 켜는 것**이 기준에 더 가까움.
+- **R1c `bvr_league2_slfire_fromleague`** 시작: `bvr_league/49`에서 출발, SL 발사 켬, 설정 `bvr_league2`(p_bt 0.3, 풀에 league/49·slfire/49 포함). 스크립트 `scripts/train_bvr_league2_slfire_fromleague.sh`, 평가 `round_eval.sh`.
+- R1c 예측: SL이 켜지면 초반에 BT 승률이 0.98 → 0.90대로 떨어졌다가(SL 런 초반과 같은 현상) 회복 여부가 관건. S2(회피자)는 +0.4–0.6, league/49(자기 출발점) 상대는 0 근처.
+- (실수 기록) 중지할 때 `pgrep -f`가 내 셸까지 잡아서 셸이 죽음(exit 144) — 학습 프로세스는 PID로 다시 정확히 종료. 앞으로 `pgrep -f`로 kill하지 말고 PID를 확인한 뒤 kill.
+- 진단 `scripts/fire_threshold_sweep.sh` 진행 중: `act.py`에 평가 전용 스위치 `NP_FIRE_THRESHOLD` 추가(미설정이면 동작 동일, 백업 `results/act_before_fire_threshold.py.bak`). slfire/49를 BT 상대로 발사 기준 0.5(재현 확인)/0.4/0.3/0.2/0.1, league/49는 0.3.
+
+### 발사 기준 진단 결과 (`scripts/fire_threshold_sweep.sh`, `logs/thr_eval_*.log`, BT 상대 1000판 seed 11)
+| 정책 | 기준 t | red 승 | 발사/판 | 격추/발사 | red 피격 |
+|---|---|---|---|---|---|
+| slfire/49 | 0.5 | 0.904 | 1.28 | 0.712 | 0.014 |
+| slfire/49 | 0.4 | 0.923 | 1.44 | 0.649 | 0.011 |
+| slfire/49 | **0.3** | **0.942** | 1.64 | 0.578 | 0.010 |
+| slfire/49 | 0.2 | 0.931 | 1.92 | 0.489 | 0.009 |
+| slfire/49 | 0.1 | 0.902 | 2.32 | 0.391 | 0.010 |
+| league/49 | 0.5 (기존) | 0.987 | 1.26 | 0.78 | 0.002 |
+| league/49 | 0.3 | 0.983 | 1.26 | 0.782 | 0.004 |
+- t=0.5가 기존 평가와 완전히 같음(0.904, 1.28) → 스위치 무해 확인.
+- SL 사격 헤드는 BT 상대로 **너무 보수적**: 기준을 0.3으로 낮추면 0.904 → 0.942. 너무 낮추면(0.1) 헛발사로 다시 0.90. 이유(추정): SL 헤드는 "섞인 상대(대부분 pool, 명중률 0.2)" 기준으로 보정된 확률이라 BT(명중률 높음) 상대에서는 p가 낮게 나옴.
+- league/49(PPO 발사)는 기준을 바꿔도 거의 그대로 → PPO 발사 확률은 0/1 근처로 포화.
+- 그래도 최고 0.942 < 0.97 → BT 상대 손실의 **약 절반만** 발사 기준 문제, 나머지는 기동(또는 발사 타이밍) 차이.
+- 다음 라운드 후보로 추가: 테스트 기준 0.3(논문은 0.5) — 평가 시 설정만 바꾸는 것이라 학습 불필요. R1 체크포인트에도 함께 적용해 볼 것.
+
+### 라운드 1 ep10 판정 (`results/criteria_*.txt`)
+| 기준 | R1a slfire 이어서 /10 | R1c league+SL /10 |
+|---|---|---|
+| S1 BT 승 ≥0.97 | 0.908 ✗ | 0.886 ✗ |
+| S2 vs dodgeR/19 ≥+0.5 | **+0.71** ✓ | +0.20 ✗ |
+| S3 vs attack_bt/49 | +0.12 ✓ | +0.06 ✓ |
+| S3 vs league/49 | −0.39 ✗ (출발점 −0.54) | −0.21 ✗ (출발점 자신) |
+| S3 vs league_slfire/49 | +0.10 ✓ | −0.44 ✗ |
+| S4 vs bt / rule | +0.90 / +0.92 ✓ | +0.81 / +0.82 ✓ |
+| S4 vs selfplayR/99 | +0.55 ✗ | +0.90 ✓ |
+- R1c는 예측대로 SL을 켜자 초반에 무너짐: BT 0.987 → 0.886, 출발점 league/49에게 −0.21. 회피자는 +0.02 → +0.20로 조금. SL 메모리 명중률 vs tree 0.488, vs pool 0.194, p_mean 0.313 (SL 런 초반과 같은 패턴).
+- R1a는 league/49 상대 −0.54 → −0.39로 따라잡는 중. 회피자 +0.71(유지·상승).
+
+### 라운드 1 ep20 판정 → 라운드 2 시작 (06:35)
+| 기준 | R1a /10 → /20 | R1c /10 → /20 |
+|---|---|---|
+| S1 BT 승 | 0.908 → **0.929** | 0.886 → 0.906 |
+| S2 vs dodgeR/19 | +0.71 → +0.64 ✓ | +0.20 → +0.17 ✗ |
+| S3 vs attack_bt/49 | +0.12 → +0.07 ✓ | +0.06 → +0.11 ✓ |
+| S3 vs league/49 | −0.39 → **−0.11** | −0.21 → −0.12 |
+| S3 vs league_slfire/49 | +0.10 → +0.09 ✓ | −0.44 → −0.41 ✗ |
+| S4 vs bt / rule | +0.90/+0.92 → +0.89/+0.88 ✓ | +0.81/+0.82 → +0.87/+0.79 |
+| S4 vs selfplayR/99 | +0.55 → +0.66 ✗ | +0.90 → +0.66 ✗ |
+| 합계 | 5/8 → 5/8 | 4/8 → 2/8 |
+- R1a: S1·S3(league/49)·S4(selfplayR)가 모두 같은 방향으로 좋아지는 중. 계속 학습(대조군).
+- R1c: league/49에서 출발해도 회피자를 못 잡음(+0.17), SL 런 상대 −0.41 그대로 → **업데이트 22에서 중지**(체크포인트 0–20 보존, 로그 그대로). 해석: 회피자를 잡는 건 사격 헤드만이 아니라 attack_bt→SL 런 계열에서 함께 배운 기동 때문인 듯(league/49의 기동은 "쏘고 빠지기"로 굳어 있음).
+- **R2 `bvr_r2_slfire_pbt5`** (06:35): R1a/20에서 출발, 설정 `bvr_league2_pbt5`(BT 비중 0.5). R1a와 출발점이 같고 바꾼 것은 BT 비중 하나. 스크립트 `scripts/train_bvr_r2_slfire_pbt5.sh`. 예측: S1이 R1a보다 빨리 오름(ep10에 0.95 이상), 대신 S2가 +0.5 근처로 약간 하락 가능.
+- 추가 도구: `crossplay.py --fire-threshold <spec>=t`(한 정책만 기준 변경), `act.py`는 인스턴스 속성 `fire_threshold` 우선. `scripts/round_eval_thr.sh <exp>/<ep> <t>` → `results/criteria_<exp>_t<t>.txt`. 먼저 R1a/20을 t=0.3으로 판정 중(배치 시 기준 0.3으로 쓰면 통과에 얼마나 가까운지).
+
+### R1a/20을 발사 기준 0.3으로 판정 (06:51, `results/criteria_bvr_league2_slfire_t0.3.txt`)
+| 기준 | t=0.5 | t=0.3 |
+|---|---|---|
+| S1 BT 승 | 0.929 | 0.936 ✗ |
+| S2 vs dodgeR/19 | +0.64 | +0.67 ✓ |
+| S3 vs attack_bt/49 / league/49 / league_slfire/49 | +0.07 / −0.11 / +0.09 | +0.20 / **+0.08** / +0.29 ✓ |
+| S4 vs bt / rule / selfplayR/99 | +0.89 / +0.88 / +0.66 | +0.90 / +0.93 / **+0.79** (✗, 0.01 모자람) |
+| 합계 | 5/8 | **6/8** |
+- 기준 0.3이 거의 모든 상대에서 이득. 특히 league/49를 처음으로 이김(+0.08). 남은 것: BT 0.936, selfplayR +0.79.
+- 앞으로 모든 판정 체크포인트를 t=0.5와 t=0.3 둘 다로 판정(`scripts/auto_thr.sh 0.3 bvr_league2_slfire bvr_r2_slfire_pbt5`, 로그 `logs/auto_thr.log`). 논문은 0.5를 쓰지만, 0.3은 "배치 시 발사 기준"이라는 한 개의 평가 설정이며 학습은 바꾸지 않음 — 결과 보고 때 두 값을 모두 적는다.
+
+### R1a ep30 판정 (07:56) — 기준 0.3에서 7/8, 남은 건 S1(BT)뿐
+| 기준 | R1a/30 t=0.5 | R1a/30 t=0.3 |
+|---|---|---|
+| S1 BT 승 | 0.943 ✗ | 0.935 ✗ |
+| S2 vs dodgeR/19 | +0.66 ✓ | +0.64 ✓ |
+| S3 vs attack_bt/49 / league/49 / league_slfire/49 | +0.07 / +0.06 / +0.46 ✓ | +0.14 / **+0.33** / +0.71 ✓ |
+| S4 vs bt / rule / selfplayR/99 | +0.92 / +0.89 / +0.76 ✗ | +0.94 / +0.92 / **+0.86** ✓ |
+| 합계 | 6/8 | **7/8** |
+(R1a/10 t=0.3: 5/8, BT 0.938.)
+
+### S1 실패의 원인 — BT의 "소진 후 도주(runner)" 성향 (`logs/eval_bvr_attack_bt_*.log` 성향별 줄)
+| 정책 | 격추 vs runner | 격추 vs 나머지 | 격추 vs dragger(비노치) |
+|---|---|---|---|
+| league/49 | 0.979 | 1.000 | 0.980 |
+| league_slfire/49 | **0.838** | 0.992 | 0.881 |
+| R1a/30 (t=0.5) | 0.920 | 0.989 | 0.931 |
+| R1a/30 (t=0.3) | 0.920 | 0.966 | 0.895 |
+- SL 계열은 미사일을 다 쓰고 180° 돌아 빠르게 도망가는(winchester_run, `envs/bvr_bt.py` 136행) BT를 못 잡는 비율이 높음 → 꼬리 추격 사격. 리그 풀의 정책들은 이렇게 도망가지 않으므로 SL 메모리에도 이런 상황의 라벨이 거의 없음(추정).
+- 기준 0.3은 runner에는 효과 없음(0.920 그대로) — 발사 기준 문제가 아니라 기동(추격) 문제.
+- R2(BT 비중 0.5)가 이 경험을 늘림. R2로도 안 되면 다음 후보: BT의 `bt_p_run_when_empty`를 0.5 → 0.8로 올린 학습(도주자 경험 집중).
+
+### 11:00 현황 — R1a 종료, R2 순항, 도주자 진단, R3 시작
+판정 요약(✗ 항목만; 나머지 통과):
+| 체크포인트 | t=0.5 | t=0.3 |
+|---|---|---|
+| R1a /30 | 6/8 (BT 0.943, selfplayR +0.76) | **7/8** (BT 0.935) |
+| R1a /40 | 6/8 | 6/8 (BT 0.947, selfplayR +0.76) |
+| R1a /49 | 6/8 | 6/8 (BT 0.945, selfplayR +0.79) |
+| R2 /10 | 5/8 | 6/8 (BT 0.935, selfplayR +0.77) |
+| R2 /20 | 6/8 | **7/8** |
+| R2 /30 | 6/8 (BT 0.951, selfplayR +0.74) | **7/8 (BT 0.955)** |
+- R1a는 ep30 이후 정체(BT 0.94대). R2(BT 비중 0.5)는 BT 승이 계속 오름(학습 중 0.951). R2 학습 40/50.
+
+**도주자 진단** (`scripts/diag_runner.py`, `logs/diag_runner_bvr_league2_slfire-30.log`, R1a/30, BT 1000판):
+- runner 524판 중 못 이긴 47판(0.090), 비runner 476판 중 10판(0.021). 못 이긴 runner 47판 = 시간 종료 40, 피격 2, 동반 격추 5.
+- blue가 실제로 도주한 37판: **red는 미사일이 2–4발 남아 있었고, 상당수는 도주 전까지 한 발도 안 쏨(0/4가 16판)**. blue는 22–41 km에서 도주 시작, 끝날 때도 22–64 km — 거리가 줄지 않음.
+- 원인: BT의 도주 속도 = 최고 단계(800 ft/s) = red의 최고 속도 → 22 km 넘게 떨어진 상태에서 도주하면 꼬리 추격으로는 따라잡을 수도, 맞힐 수도 없음. 즉 **blue가 미사일을 쏘며 다가오는 동안 red가 먼저 쏘지 않는 것**(SL 사격 헤드가 25–40 km에서 p가 낮음)이 실패 원인. league/49(PPO 발사)는 이 구간에서 쏴서 runner 0.979.
+- 기준 0.3으로도 runner 0.920 그대로 → 이 상황의 p는 0.3보다도 낮음.
+
+**R3 `bvr_r3_slfire_run8`** (11:00): R2/30에서 출발, 설정 `bvr_league3_run8`(= bvr_league2_pbt5 + `bt_p_run_when_empty` 0.5→0.8). R2와 다른 것은 runner 비율 하나. 의도: 도주자 상대 라벨(먼저 쏘면 맞고, 늦으면 무승부 −50)을 늘려 사격 헤드와 기동이 "도주 전에 쏘기"를 배우게. 스크립트 `scripts/train_bvr_r3_slfire_run8.sh`, 자동 판정 `round_eval.sh` + `auto_thr.sh 0.3`.
+- 예측: R3 ep10에 BT 상대 runner 격추 0.92 → 0.95 이상, BT 전체 승 0.96–0.97. S2(회피자)는 +0.6대 유지.
+
+### 14:20 — 첫 8/8 통과: R3/30 (발사 기준 0.3)
+| 기준 | R2/40 t0.3 | R2/49 t0.3 | R3/20 t0.3 | **R3/30 t0.3** | R3/30 t0.5 |
+|---|---|---|---|---|---|
+| S1 BT 승 ≥0.97 | 0.975 | 0.969 ✗ | 0.958 ✗ | **0.977** | 0.970 |
+| S2 vs dodgeR/19 | +0.61 | +0.63 | +0.65 | **+0.67** | +0.66 |
+| S3 vs attack_bt/49 | +0.13 | +0.12 | +0.15 | **+0.10** | −0.01 ✗ |
+| S3 vs league/49 | +0.58 | +0.68 | +0.71 | **+0.70** | +0.49 |
+| S3 vs league_slfire/49 | +0.70 | +0.76 | +0.79 | **+0.83** | +0.85 |
+| S4 vs bt / rule | +0.96/+0.91 | +0.95/+0.91 | +0.96/+0.91 | **+0.97/+0.91** | +0.94/+0.85 |
+| S4 vs selfplayR/99 | +0.79 ✗ | +0.82 | +0.93 | **+0.81** | +0.82 |
+| 합계 | 7/8 | 7/8 | 7/8 | **8/8 PASS** | 7/8 |
+- R3(runner 80%)로 도주자 문제가 풀림: BT runner 격추 R1a/30 0.920 → **R3/30 0.975**(t=0.5와 0.3 모두), BT 전체 격추 0.985.
+- R2도 ep40(t0.3)에 BT 0.975로 S1은 통과했지만 selfplayR +0.79로 0.01 모자람. R2 학습 종료(49/50).
+- 주의: 통과 여유가 작음(S1 0.977, selfplayR +0.81, attack_bt/49 +0.10) + 여러 체크포인트×기준 중 고른 최고값이라 **운일 수 있음** → `scripts/confirm_pass.sh`로 새 판(seed 23, BT 2000판, 크로스플레이 쌍당 400판) 재판정 시작(`results/criteria_bvr_r3_slfire_run8_t0.3_seed23.txt`). 이 재판정을 통과해야 "성공"으로 기록.
+- (내 실수) 사용자에게 "결과 나오면 알려줄게"라고 한 대기 작업(10:58 시작)이 결과가 나왔는데도 알림을 주지 않았음 — 원인 미확인, 작업은 중지. 이후로는 판정 파일을 직접 확인.
+- R3는 계속 학습 중(41/50), ep40·49도 자동 판정.
+
+### 14:41 재판정 결과 — R3/30은 새 판에서 7/8 (아직 성공 아님)
+`results/criteria_bvr_r3_slfire_run8_t0.3_seed23.txt` (seed 23, BT 2000판, 크로스플레이 쌍당 400판):
+- ✗ S1 BT 승 **0.966** (seed 11 1000판에선 0.977; 2000판 표준오차 ≈0.004 → 처음 통과는 운이 일부 섞임). runner 격추 0.945(seed 11: 0.975).
+- ✓ 나머지는 여유 있게 재현: dodgeR +0.69, attack_bt/49 +0.11, league/49 +0.74, league_slfire/49 +0.80, bt +0.97, rule +0.92, selfplayR +0.88.
+- R3/40(t=0.5): 7/8, BT 0.960. → R3는 BT 0.96–0.97에서 정체.
+- 기준(0.97)은 바꾸지 않음.
+
+### R4 `bvr_r4_slfire_bt7` (14:45)
+- R3/30에서 출발, 설정 `bvr_league4_bt7` = bvr_league3_run8 + `league_p_bt` 0.5→0.7. R3와 다른 것은 BT 비중 하나. 스크립트 `scripts/train_bvr_r4_slfire_bt7.sh`.
+- 예측: BT 승 0.975–0.985로 S1 통과. 위험은 풀 상대 경기가 30%로 줄어 S3의 attack_bt/49(여유 +0.10)가 0 근처로 내려가는 것.
+- 자동 재판정 `scripts/auto_confirm.sh`: 판정 파일에 PASS가 생기면 `confirm_pass.sh`(seed 23)를 자동 실행(`logs/auto_confirm.log`). 재판정까지 통과해야 성공.
+
+### 15:45 — R3/49(t=0.5) 8/8, 새 판 재판정 진행 중
+`results/criteria_bvr_r3_slfire_run8.txt` (seed 11): BT 0.975, dodgeR +0.67, attack_bt/49 **+0.08**, league/49 +0.67, league_slfire/49 +0.78, bt +0.97, rule +0.92, selfplayR +0.93 → **PASS 8/8**.
+- 같은 체크포인트 t=0.3: 7/8 (BT 0.966). R3/40 t=0.3: 7/8 (BT 0.966).
+- `auto_confirm.sh`가 15:26에 `confirm_pass.sh bvr_r3_slfire_run8/49 0.5`를 자동 시작.
+- 재판정 S1(seed 23, 2000판): **0.971** ✓ (기준 0.97 바로 위, SE≈0.004 → 경계선). 성향별: beamer 0.991, crank60 0.966, double 0.975, runner 0.947.
+- 크로스플레이(쌍당 400판) 진행 중. 걱정되는 건 attack_bt/49(+0.08, 여유 작음).
+- R3 학습 종료(49/50). R4는 9/50.
+
+### 15:48 — ✅ 성공 확정: `bvr_r3_slfire_run8/49` (발사 기준 0.5 = 기본값)
+새 판 재판정 `results/criteria_bvr_r3_slfire_run8_t0.5_seed23.txt` (seed 23, BT 2000판, 크로스플레이 셀당 800판 SE≈0.014) → **PASS 8/8**.
+| 기준 | seed 11 (첫 판정) | seed 23 (재판정) |
+|---|---|---|
+| S1 BT 승 ≥0.97 | 0.975 | **0.971** |
+| S2 vs dodgeR/19 ≥+0.5 | +0.67 | +0.67 |
+| S3 vs attack_bt/49 ≥0 | +0.08 | +0.09 (무승부 0.87) |
+| S3 vs league/49 ≥0 | +0.67 | +0.64 |
+| S3 vs league_slfire/49 ≥0 | +0.78 | +0.82 |
+| S4 vs bt / rule / selfplayR/99 ≥+0.8 | +0.97 / +0.92 / +0.93 | +0.97 / +0.92 / +0.92 |
+- 비추이(가위바위보) 삼각관계 0개. 전체 평균 net +0.72로 8명 중 1위(다음은 league/49 +0.44).
+- 체크포인트: `scripts/runs/2026-12-11_10-55-07_BVR_bvr_league3_run8_F16_ppo_bvr_r3_slfire_run8/episode_49`.
+- 계보: slfire/49 → R1a(리그 멤버 2명 추가, `bvr_league2`)/20 → R2(p_bt 0.5)/30 → R3(runner 80%, `bvr_league3_run8`)/49.
+- 발사 기준 조정(0.3)은 필요 없었음 — 기본 0.5로 통과. SL 발사 헤드 그대로.
+- 남은 약점(정직하게): S1 0.971은 기준과 1 SE 차이 → 경계선. attack_bt/49 상대는 대부분 무승부(0.87)로 이기는 게 아니라 비기는 것. 여러 체크포인트 중 골랐으므로 seed 11 값은 낙관적이고, seed 23 값이 공정한 추정.
+- R4(BT 70%)는 S1 여유를 만들 수 있는지 보려고 계속 학습(10/50 근처). 자동 판정·재판정도 계속.
+
+### 17:16 — R4 중간 현황 (26/50)
+- R4/10: seed 11에서 t=0.5와 t=0.3 모두 PASS. seed 23 재판정도 **둘 다 PASS 8/8**.
+  - t=0.5: BT 0.971, attack_bt/49 +0.09, league/49 +0.52.
+  - t=0.3: BT 0.971, attack_bt/49 +0.13, league/49 +0.66, selfplayR +0.94.
+  - → 재판정을 통과한 두 번째 정책.
+- R4/20:
+  - t=0.5: 7/8 (BT 0.966).
+  - t=0.3: 8/8 (BT 0.978). seed 23 재판정이 17:12에 자동 시작됨.
+- **예측 대비 실제**:
+  - "BT 0.975–0.985로 여유 확보"는 아직 맞지 않음. 재판정 기준 BT 승률은 R3/49와 같은 0.971이고, seed 11 값은 0.966–0.978 사이에서 흔들림.
+  - BT 비중을 70%로 올려도 BT 승률 상한(~0.97)은 아직 안 움직임.
+  - 걱정했던 attack_bt/49 하락은 없었음(+0.05~+0.14).
+
+### 19:10 — R4 학습 완료(50/50), 판정 현황
+- 1차 판정(seed 11, BT 1000판):
+  | ep | t=0.5 | t=0.3 |
+  |---|---|---|
+  | 10 | PASS (BT 0.977) | PASS |
+  | 20 | FAIL (BT 0.966) | PASS (0.978) |
+  | 30 | FAIL (BT 0.969) | FAIL (0.969) |
+  | 40 | PASS (BT 0.975) | PASS (0.971) |
+  | 49 | BT 0.966 → S1 미달 확정(교차전 진행 중) | 대기 |
+- seed 23 재판정(BT 2000판, 교차전 400판/쌍):
+  - R4/10 t0.5 PASS (BT 0.971), R4/10 t0.3 PASS (0.971)
+  - R4/20 t0.3 **PASS 8/8** (BT 0.974; attack_bt +0.17, league +0.69, league_slfire +0.75, selfplayR +0.90)
+  - R4/40 t0.5 **PASS 8/8, BT 0.978 — 지금까지 최고** (dodgeR +0.63, attack_bt +0.14, league +0.53, league_slfire +0.82, bt +0.98, rule +0.96, selfplayR +0.91)
+  - R4/40 t0.3: BT 0.966 → S1 미달(교차전 진행 중이나 결과 무관)
+- 해석:
+  - BT 승률은 체크포인트·발사 기준·seed에 따라 0.966–0.978 사이에서 흔들림. 2000판 기준 SE ≈ 0.004라 이 폭의 대부분은 잡음.
+  - p_bt 0.7은 BT 승률 상한을 확실히 올리지 못함(예측 0.975–0.985 중 하한에 R4/40 t0.5 하나만 걸림).
+  - 그래도 R4/40 t0.5는 재판정 BT 0.978로 기준보다 약 2 SE 위 → R3/49(0.971, 약 0.3 SE)보다 여유 있는 대표 후보.
+  - attack_bt/49 상대 net은 R4 전체에서 +0.05~+0.20으로 유지(걱정한 하락 없음).
+- 체크포인트: `scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_40`.
+
+### 12-12 11:45 — R4 판정 마감, 대기 작업 정리
+- 남은 결과: R4/49 t0.5 FAIL (BT 0.966), R4/49 t0.3 FAIL (BT 0.968), R4/40 t0.3 seed23 FAIL (BT 0.966, 나머지 7개 통과).
+- 최종: seed 23 재판정 통과 = R3/49 t0.5, R4/10 t0.5·t0.3, R4/20 t0.3, R4/40 t0.5. 대표 후보는 R4/40 t0.5 (BT 0.978).
+- GPU 작업 모두 끝남. 할 일 없이 돌던 `auto_confirm.sh` 루프와 이전 세션의 대기용 셸 11개를 종료함(결과 파일은 건드리지 않음).
+
+### 12-12 15:30 — 최종 정책 R4/40의 LAG 전이 확인 + 3D 영상
+- 목적: 연구 주장("lag_f16에서 학습한 정책이 LAG에서도 똑같이 싸운다")의 마지막 확인. 지금까지 LAG에 넣어 본 건 회피 정책과 attack ep5뿐이었다.
+- `compare_fights.py bvr_attack_bt bvr_r4_slfire_bt7/40 --fights 40 --seed 3 aircraft_model=lag_f16` (BT 상대, 발사 기준 0.5 = 기본 mode), 결과 `results/compare_r4_40_lag/`:
+  - 같은 승패 **100%** (red 승 39 / 둘 다 격추 1, 양쪽 같음).
+  - 발사 101 / 101, 모두 양쪽에서 발사, 발사 시각 차이 중앙값·90%ile 0.0 s.
+  - 미사일 명중/빗나감 일치 99%.
+  - 위치 차이 중앙값 30–180 s 모두 0.00 km; 90%ile / 최대: 120 s 0.02 / 0.32 km, 180 s 0.23 / 0.58 km.
+- 실수 기록: 처음 돌릴 때 `aircraft_model=lag_f16`을 빠뜨려 **옛 nlplant F-16 vs LAG**를 비교했다(같은 승패 95%, 30 s부터 0.40 km). 무효. 파일은 지우지 않고 `results/compare_r4_40_INVALID_nlplant_vs_lag/`, `logs/compare_r4_40_INVALID_nlplant_vs_jsbsim.log`로 이름만 바꿔 둠.
+- 60 Hz 녹화(`fight_record60.py ... --sim lag_f16 / jsbsim`, `video3d/rec60_bvr_attack_bt_bvr_r4_slfire_bt7-40_*_seed3_n40.npz`): 40전 승패 모두 같음, 끝난 시각 차이 최대 3 s(19번). 위치 차이 중앙값 210 s까지 0.00 km.
+- `fight_video3d.py` 수정(백업 `results/fight_video3d_before_policy_vs_bt.py.bak`): 정책 vs BT 기록에서 (1) 정책이 모는 빨강의 BT 잎·성향 표시를 끔("trained policy" 문구), (2) `--ghost`(LAG 겹쳐 그리기)일 때는 마지막 칸을 BT 잎 그래프 대신 NeuralPlane−LAG 차이 그래프로 씀(전에는 겹쳐서 IndexError).
+- 영상: 26번 전투(140 s; 빨강 3발 — 빗나감, 빗나감, 명중; 파랑 1발 회피), LAG ghost 포함. 확인용 정지 화면 `video3d/still_fight26_100s_v2.png`(100 s에 위치 차이 최대 2.5 mm).
+- 영상 완성(15:28, 20 worker 921 s): `video3d/fight26_bvr_attack_bt_bvr_r4_slfire_bt7-40_lag_f16_seed3_n40_vsLAG.mp4`(1080p, 226 s, 130 MB). 전송용 `video3d/fight26_r4_40_vsLAG_share.mp4`(1280p 30fps crf26, 19 MB)를 사용자에게 보냄.
+- 사용자 요청(12-12): "LAG와 NeuralPlane 같은 건 알았으니 가운데는 미사일 시점으로". `fight_video3d.py --missile-cam` 추가(백업 `results/fight_video3d_before_missile_cam.py.bak`):
+  - 왼쪽 = 빨강(정책) 추적 카메라, 가운데 = 미사일 카메라: 날고 있는 빨강 미사일(여럿이면 표적에 가장 가까운 것) 9 m 뒤에서 표적 방향(시선)을 봄. 빨강 미사일이 없으면 파랑 미사일(빨강을 노리는), 둘 다 없으면 빨강 기수에서 파랑 쪽 시선. 미사일이 끝나면 2 s 동안 그 자리에 머물며 HIT/MISSED 표시.
+  - 미사일 정보 상자: 발사 후 시간, Mach(BURN/COAST), 거리, 접근 속도, 남은 시간(거리/접근 속도).
+  - 부수 수정: 세그먼트 목록이 job 튜플의 끝에서 두 번째(seg 경로)를 읽던 것을 인자 추가에 맞춰 `j[-3]`으로.
+  - 확인 정지 화면 `video3d/still_fight26_110.58s_mslcam.png`(명중 0.05 s 전, 거리 40 m).
+- 사용자 요청: 소리(비행·추력·격추). `scripts/fight_audio.py` 새로 만듦 — 녹화 상태로 합성한 스테레오 소리(왼쪽 = 빨강: 추력 따라 엔진 울림·분사·터빈음, 애프터버너, 속도² 바람, 3 g 넘는 떨림, 적 미사일 경보음(가까울수록 빠름); 오른쪽 = 미사일: 발사 쿵+쉬익, 로켓 모터(추진 8 s), 명중 폭발, 빗나감 스침). 영상과 같은 playback_times를 써서 슬로모션에서도 시각이 맞음. 시험: LAG 비교 영상에 입혀 `video3d/fight26_..._vsLAG_sound.mp4` — 사건 시각(영상 5.9/74.8/79.7 s 발사, 115.6 s 명중, 83.7–223 s 경보) 확인, 클리핑 없음.
+- 사용자 요청: "LAG 화면은 없어도 선/점선으로 LAG과 같다는 것은 보여 줘". `--missile-cam`과 `--ghost`를 같이 쓸 수 있게 함: 가운데 = 미사일 카메라, 그래프 5칸 = 실선 NeuralPlane + 흰 점선 LAG, 6번째 칸 = NeuralPlane−LAG 차이, 전체 화면에 LAG 궤적 점선. 미사일 카메라만 있던 렌더(LAG 없음)는 중간에 멈춤(부분 세그먼트 폴더만 남음).
+- 렌더+소리+압축 한 번에: `scripts/mslcam_pipeline_fight26.sh` → `video3d/fight26_r4_40_mslcam_sound_share.mp4`.
+- 완성(15:53, 렌더 774 s): 원본 `video3d/fight26_bvr_attack_bt_bvr_r4_slfire_bt7-40_lag_f16_seed3_n40_mslcam_vsLAG_sound.mp4`, 전송본 `video3d/fight26_r4_40_mslcam_sound_share.mp4`(21 MB) 사용자에게 보냄.
+
+### 2026-12-13 — R4/40 fights that diverge from LAG (trajectory, not outcome)
+- Same rec60 pair as fight 26 (seed 3, n40). Outcome and launch count match in 40/40; trajectories >10 m apart in 6 fights:
+  20 (from 76.5 s, max 1.9 km), 35 (187.7 s, 1.6 km), 19 (62.5 s, 0.77 km), 38 (45.8 s, 222 m), 13 (106 s, 36 m), 21 (191 s, 14 m).
+- Fight 20: red position diff < 1 m until 75 s; red policy heading choice flips at 75.0 s (act [9,0,2] lag_f16 vs [4,0,2] LAG) = near-tie decision;
+  blue BT node splits at 142 s (support vs intercept).
+- Video: video3d/fight20_r4_40_mslcam_sound_share.mp4 (full: fight20_..._mslcam_vsLAG_sound.mp4); pipeline scripts/mslcam_pipeline_fight20.sh;
+  log logs/video_fight20_diverge.log
+
+## 26. 5절(600 s 개방루프)에 대응하는 600 s 폐루프 시험 (2026-12-15, 사용자 요청, 보고서 6.5절용)
+- 스크립트: `scripts/parity_long_closed.py`(신규). 5절 `parity_long.py`와 같은 seed 0, 같은 64대 출발 조건, 같은 목표 일정(고도 10–35 kft, 경사각 ±75°, 추력 0.3–0.9)을 쓴다.
+- 차이: 개방루프에서는 조종사가 JSBSim 상태만 보고, port는 같은 명령을 그대로 받았다. 이번에는 시뮬레이터마다 같은 조종사 코드가 **자기 기체의 상태**를 보고 명령을 만든다(폐루프).
+- 비교하는 시뮬레이터 4개: jsbsim, jsbsim_pert(0.2 s마다 바람 ±1e-9 ft/s, heading/lag_side.py perturb와 같은 방식, 같은 모델끼리의 기준선), port-CPU, port-GPU.
+- 보고 항목:
+  - 위치 차이 시간 변화(jsbsim 대비 cpu / cuda / jsbsim_pert, cpu 대비 cuda);
+  - 과제 성능(목표 고도 오차, 경사각 오차, 목표 고도 ±1,000 ft 안에 있던 시간 비율, 평균 마하, 이탈 기체 수);
+  - jsbsim과의 기체별 짝 차이와 90% bootstrap 구간.
+- 이번 jsbsim 비행이 5절 개방루프의 JSBSim 비행과 완전히 같은지 스크립트 끝에서 확인한다(조종사 코드가 같으므로 같아야 한다).
+- 스모크(8대 × 30 s, scratchpad): 네 시뮬레이터 모두 위치 차이 ~1e-8 ft, 과제 지표 동일. 약 32 s 소요.
+- 본 실험: 64대 × 600 s → `logs/parity_long_closed_64x600s_seed0.log`, `results/parity_long_closed_64x600s_seed0_fbw0.{pt,txt}` (12-15 19:50 시작, setsid nohup).
+
+### 26의 결과 (12-15 20:10)
+- 원자료: `results/parity_long_closed_64x600s_seed0_fbw0.{pt,txt}`
+- 분석: `scripts/analyze_parity_long_closed.py` → `results/parity_long_closed_64x600s_seed0_fbw0_analysis.txt`
+- 확인: 이번 jsbsim 비행은 5절 개방루프의 JSBSim 비행과 완전히 같다(최대 상태 차이 0). 네 시뮬레이터 모두 600 s 동안 이탈 0대, NaN 0대다(개방루프에서는 port가 202 s부터 NaN).
+- **새로 발견한 이식 누락: 연료 고갈 시 엔진 정지(starvation)가 없다.**
+  - 연료 소모와 무게는 JSBSim과 같다. 빈 탱크 17,630 lb, 첫 고갈 315 s, 중앙 488 s, 600 s까지 57–58/64대 고갈.
+  - 탱크가 비면 JSBSim은 추력이 0이 된다(중앙값). lag_f16은 13,100 lb를 계속 낸다.
+  - 이 때문에 480 s 이후 port vs JSBSim 위치 차이만 크게 벌어진다. 600 s 중앙값: port 5.4e4 ft, jsbsim_pert 4.4e3 ft, cpu vs cuda 6.1e3 ft.
+  - 전체 구간 과제 지표에도 Mach +0.09 같은 계통 차이가 생긴다.
+  - 코드 위치: `envs/models/lag_f16.py` FGPropulsion 부분(854–895행). 탱크는 0에서 멈추지만 FGTurbine의 Starved → 엔진 정지 처리가 없다.
+  - **사용자 승인 전이므로 수정하지 않았다.**
+  - 영향 범위: 연료가 바닥나는 긴 비행(이 시험의 고출력 비행에서 5분 이상)만 해당한다. HeadingTask(200 s) 검증 2에는 영향이 없다.
+- **연료 고갈 전(기체별 10 s ~ 첫 고갈, 중앙 500 s) 과제 지표, jsbsim 대비 짝 차이와 90% 구간:**
+
+| 비교 | 고도 오차 | 경사각 오차 | 목표 ±1,000 ft 시간 비율 | Mach |
+|---|---|---|---|---|
+| jsbsim_pert | +2.28 ft [−0.45, +5.04] | +0.002° | −0.0003 | −0.0004 |
+| port-CPU | +1.80 ft [−0.85, +4.69] | +0.001° | −0.0005 | +0.0000 |
+| port-GPU | +0.35 ft [−2.06, +2.73] | +0.002° | −0.0002 | −0.0001 |
+
+  - 고갈 전에는 port와 JSBSim의 차이가 같은 JSBSim끼리의 섭동 차이와 같은 크기다.
+- **위치 차이(폐루프):** 기체마다 1 ft를 처음 넘는 시점의 중앙값은 205 / 217 / 206 / 218 s다(cpu-jsb / cuda-jsb / cpu-cuda / pert-jsb).
+  - 폐루프도 궤적이 벌어지는 것 자체는 막지 못한다. 300 s 중앙값은 127 ft, 섭동 200 ft.
+  - 그러나 같은 모델끼리와 같은 속도로 벌어지고, 기체는 정상 비행을 유지하며, 과제 성능은 같다.
+
+## 27. lag_f16 연료 고갈(starvation) 수정 (2026-12-15, 사용자 승인 "수정해줘!")
+- 원인: 26절. lag_f16은 연료 소모는 JSBSim과 같았지만 탱크가 비어도 추력이 그대로 나왔다.
+- 참고 소스: JSBSim 1.1.10의 `FGPropulsion::ConsumeFuel`, `FGTurbine::Calculate/Off/Seek` (scratchpad jsbsim_src 사본).
+  - 순서: step k에 탱크가 0이 된다. step k+1에는 엔진이 정상 계산되고, ConsumeFuel이 배출 전에 "연료 있는 탱크 없음"을 보고 Starved를 켠다(배출 없음). step k+2부터 Calculate가 tpOff로 Off()를 돈다.
+  - Off(): 추력 0, Augmentation false, FuelFlow는 Seek(→0, 1000, 10000), N2는 Seek(→qbar/15, N2/2+0.1, N2/N2_spindown). N2_spindown은 기본 2.0이다(F100 xml에 없음).
+- 수정: `envs/models/lag_f16.py`
+  - `self.starved` 상태 추가(reset 시 False).
+  - Off 분기(추력 0, 연료 유량과 N2 감속, 후기연소 해제) 추가.
+  - 배출 전 `feeding.any()`로 starved 갱신.
+  - 수정 전 사본: `/tmp/claude-1000/s/051481164978/scratchpad/lag_f16_before_starvation_fix.py`.
+  - 연료가 남아 있는 동안의 계산은 바뀌지 않는다(starved가 False면 이전 코드와 같은 값).
+- 확인: `scripts/fuel_out_check.py` → `results/fuel_out_check_16x90s_fuel150.txt`.
+  - 조건: 탱크 2개에 각 150 lb, 추력 0.6–0.9, 16대, 90 s 개방루프.
+  - 추력이 0이 되는 초가 16대 모두 JSBSim과 같다(30–45 s).
+  - 추력, N2, 탱크 차이는 반올림 수준이다. 추력 1e-9 lb, 고갈 후 0. N2 4e-8 %.
+  - 남은 차이 하나는 보고값 의미 차이다. JSBSim `fuel-flow-rate-pps` 프로퍼티는 Starved 이후 CalcFuelNeed가 불리지 않아 마지막 값(7.78)에 멈춘다. port는 내부 FuelFlow처럼 0으로 감속한다. 배출이 없으므로 물리적 영향은 없다.
+  - 위치 차이: 고갈 후 최대 4.8e-5 ft(1번 기체). 같은 기체의 port CPU vs GPU도 6.4e-6 ft로 같은 기체가 민감하다. 반올림 증폭이다.
+- 재실행: 600 s 폐루프, `results/parity_long_closed_64x600s_seed0_fbw0_fuelfix.{pt,txt}`, `logs/parity_long_closed_64x600s_seed0_fuelfix.log`(12-15 20:35 시작). 기존 결과는 덮어쓰지 않았다.
+
+### 27의 결과: 수정 후 600 s 폐루프 재실행 (2026-12-15 완료, 벽시계 약 15분)
+- 파일: `results/parity_long_closed_64x600s_seed0_fbw0_fuelfix.{pt,txt}`, 분석 `results/parity_long_closed_64x600s_seed0_fbw0_fuelfix_analysis.txt`.
+- jsbsim 비행은 개방루프 jsbsim과 똑같다(차이 0). 잃은 기체는 어느 시뮬레이터에서도 0대다.
+- 연료 고갈: jsbsim 57/64(첫 315 s), jsbsim_pert 58/64(316 s), cpu 58/64(316 s), cuda 58/64(315 s). 고갈 중 추력 중앙값은 네 시뮬레이터 모두 **0 lb**다(수정 전 port는 약 1.3만 lb). 최댓값 2.1만–2.3만 lb는 고갈 직후 첫 1–2 step의 값으로 JSBSim도 같다(Starved가 한 step 늦게 켜짐).
+- 위치 차이 중앙값(ft), port(cpu)-jsbsim vs 기준선 jsbsim_pert-jsbsim:
+
+| 시점 | cpu 수정 전 | cpu 수정 후 | 기준선 |
+|---|---|---|---|
+| 300 s | — | 115 | 200 |
+| 600 s | 5.43e4 | **5.33e3** | 4.39e3 |
+
+  - 1 ft를 넘는 첫 초(중앙값): cpu 205 s, cuda 217 s, cpu-cuda 206 s, 기준선 218 s(수정 전후 같음: 고갈 전 구간이므로).
+- 비행 전체(10 s–600 s) 과제 지표, jsbsim과의 짝 차이 [90% bootstrap]:
+  - 수정 전 cpu: 고도 오차 −162.5 ft [−237, −97], Mach +0.091 [+0.076, +0.106]. 등가 아님.
+  - 수정 후 cpu: 고도 +0.72 ft [−1.82, +3.49], 경사각 +0.000°, 1,000 ft 이내 비율 +0.0002, Mach +0.00009 [−0.00019, +0.00036].
+  - 수정 후 cuda: 고도 −0.39 ft [−2.74, +1.98], Mach +0.00002.
+  - 기준선 jsbsim_pert: 고도 +2.36 ft [+0.22, +4.55], Mach −0.00036.
+  - port와 JSBSim의 차이가 JSBSim 자기 자신의 1e-9 섭동 차이보다 작거나 같다.
+- 고갈 전 구간 결과(중앙 500 s)는 수정 전과 같다(cpu 고도 +1.80 ft). 연료가 남아 있는 동안 코드가 바뀌지 않았다는 것과 일치한다.
+- 결론: 600 s 폐루프 전체에서 lag_f16 = LAG JSBSim(같은 모델 바닥 수준). 26절의 열린 차이는 닫혔다.
+
+### 2026-12-16 — Why fight 20 parted at 75 s (user question)
+- Script: `scripts/fight20_choice.py`, written to `results/fight20_choice.txt`.
+  - It replays R4/40 on the saved per-decision observations of both rec60 recordings and runs nothing new.
+  - The replayed choice equals the recorded action at 222/222 decisions in both recordings.
+- Before 75 s:
+  - The policy's choices are identical.
+  - The position gap grows from 0.53 m (69 s) to 1.04 m (75 s); the largest observation difference grows from 1.6e-4 to 6.8e-3.
+- The heading head at 72–75 s is nearly flat. The policy alternates between +180° (turn away) and −60° (crank) every second in both simulators.
+- At 75 s the two top choices are 0.188 vs 0.186 (lag_f16) and 0.193 vs 0.183 (LAG). lag_f16 picked +180° and LAG picked −60°. The climb (−20°), speed (800 ft/s) and fire choices (P(fire) 0.000) were the same.
+- After that, 43% of the heading choices differ; the two copies dither out of phase. The blue BT node also splits at 142 s. The outcome is the same: red wins.
+- Conclusion: a near-tie in the policy (margin 0.002), tipped by a 1 m state difference. This is the same mechanism as the 검증 2 branches, not a simulator error.
+
+### 2026-12-16 — Open vs closed loop 600 s figure (report 그림 9)
+- Script: `scripts/plot_open_vs_closed.py` → `results/open_vs_closed_600s.png` + `.txt`.
+- Inputs: `results/parity_long_64x600s_seed0_fbw0.pt` (open loop) and `results/parity_long_closed_64x600s_seed0_fbw0_fuelfix.pt` (closed loop, after fuel fix).
+- Panels: (가) aircraft still flying (≥1,000 ft and finite); (나) aircraft 54 open loop; (다) aircraft 54 closed loop.
+- Numbers: open-loop lag_f16 CPU 64/64/60/52/21/0 at 120/180/240/300/420/600 s, first lost at 193 s (GPU 184 s, 0 at 600 s). Closed loop: 64 for all four sims, full 600 s.
+- Aircraft 54: open loop falls below 1,000 ft at 192 s. Closed loop: 4,805 ft position gap at 600 s, mean |alt−target| 3,965 ft for both JSBSim and lag_f16.
+- Inserted into the Notion "(수정본)" page in red, as 그림 9 plus two paragraphs, right after "…이탈하거나 발산한 기체가 0대였다."

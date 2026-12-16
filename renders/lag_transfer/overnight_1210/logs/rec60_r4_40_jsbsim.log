@@ -1,0 +1,53 @@
+  decision   0  steps 60  fights over 0/40  0 s
+  decision  20  steps 1260  fights over 0/40  8 s
+  decision  40  steps 2460  fights over 2/40  17 s
+  decision  60  steps 3660  fights over 5/40  26 s
+  decision  80  steps 4860  fights over 14/40  34 s
+  decision 100  steps 6060  fights over 19/40  43 s
+  decision 120  steps 7260  fights over 20/40  52 s
+  decision 140  steps 8460  fights over 23/40  61 s
+  decision 160  steps 9660  fights over 26/40  70 s
+  decision 180  steps 10860  fights over 30/40  81 s
+  decision 200  steps 12060  fights over 34/40  91 s
+  decision 220  steps 13260  fights over 39/40  101 s
+saved /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/renders/lag_transfer/video3d/rec60_bvr_attack_bt_bvr_r4_slfire_bt7-40_jsbsim_seed3_n40.npz (113 s)
+fight  0: outcome +1  end  158.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight  1: outcome +1  end   68.0 s  missile status [1, -1, -1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight  2: outcome +3  end  131.0 s  missile status [1, -1, -1, -1, 2, 1, -1, -1]  cause red 0 blue 0
+fight  3: outcome +1  end  103.0 s  missile status [1, -1, -1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight  4: outcome +1  end  198.0 s  missile status [2, 2, 1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight  5: outcome +1  end   82.0 s  missile status [1, -1, -1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight  6: outcome +1  end   67.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight  7: outcome +1  end   69.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight  8: outcome +1  end   50.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight  9: outcome +1  end   74.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 10: outcome +1  end  223.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 11: outcome +1  end   85.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 12: outcome +1  end  172.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 13: outcome +1  end  132.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 14: outcome +1  end  154.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 15: outcome +1  end  180.0 s  missile status [2, 1, -1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight 16: outcome +1  end   61.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 17: outcome +1  end   36.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 18: outcome +1  end  181.0 s  missile status [2, 1, -1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight 19: outcome +1  end  217.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 20: outcome +1  end  190.0 s  missile status [2, 1, -1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight 21: outcome +1  end   65.0 s  missile status [1, -1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 22: outcome +1  end  202.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 23: outcome +1  end  183.0 s  missile status [2, 1, -1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight 24: outcome +1  end   92.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 25: outcome +1  end  161.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 26: outcome +1  end  140.0 s  missile status [2, 2, 1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight 27: outcome +1  end  204.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 28: outcome +1  end   46.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 29: outcome +1  end   72.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 30: outcome +1  end   83.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 31: outcome +1  end   71.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 32: outcome +1  end   71.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 33: outcome +1  end  221.0 s  missile status [2, 2, 1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 34: outcome +1  end  178.0 s  missile status [2, 1, -1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight 35: outcome +1  end  221.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 36: outcome +1  end   86.0 s  missile status [1, -1, -1, -1, 2, -1, -1, -1]  cause red 0 blue 0
+fight 37: outcome +1  end  189.0 s  missile status [2, 1, -1, -1, 2, 2, -1, -1]  cause red 0 blue 0
+fight 38: outcome +1  end   79.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0
+fight 39: outcome +1  end   39.0 s  missile status [1, -1, -1, -1, -1, -1, -1, -1]  cause red 0 blue 0

@@ -18,6 +18,8 @@ source and LAG's setup step by step, rather than a model of an F-16 in general:
 - mass, centre of gravity and inertia from the empty aircraft, pilot and fuel tanks (FGMassBalance), fuel burnt by
   the F100 (FGTurbine fuel flow) drawn equally from the two internal tanks;
 - the F100 engine as FGTurbine: idle / military / afterburner tables, the spool-rate law, augmentation method 2;
+  fuel starvation (FGPropulsion::ConsumeFuel sets Starved when no tank has fuel, before draining; the next step's
+  FGTurbine::Calculate then runs Off(): no thrust, fuel flow and N2 wind down; added 2026-12-15);
 - the standard atmosphere: FGStandardAtmosphere's own formulas (geopotential altitude, the 1976 temperature
   layers, pressure from each layer's lapse rate, density P / (R T)) with JSBSim's constants. Until 2026-12-08 it was
   a table of JSBSim's values every 10 ft (std_atmosphere.npz, still used with atmosphere='table'), whose linear
@@ -439,6 +441,7 @@ class LAGF16:
         self.tsfc, self.atsfc = float(el.find('tsfc').text), float(el.find('atsfc').text)
         self.idle_n2, self.max_n2 = float(el.find('idlen2').text), float(el.find('maxn2').text)
         self.n2_up_delay, self.n2_down_delay = 1.0 * 90.0 / (bpr + 3.0), 3.0 * 90.0 / (bpr + 3.0)
+        self.n2_spindown = 2.0             # FGTurbine default; F100-PW-229.xml has no <n2spindown>
         self.idle_ff = self.mil_thrust ** 0.2 * 107.0
         self.eng_tables = {f.get('name'): Table(f.find('table'), self.device, self.dtype) for f in el.findall('function')}
 
@@ -516,6 +519,7 @@ class LAGF16:
         self.pqridot, self.uvwidot, self.body_accel, self.uvwdot = z(n, 3), z(n, 3), z(n, 3), z(n, 3)
         self.n2, self.fuel_flow = z(n), z(n)
         self.augmenting = torch.zeros(n, dtype=torch.bool, device=self.device)   # FGTurbine::Augmentation, from the last step
+        self.starved = torch.zeros(n, dtype=torch.bool, device=self.device)      # FGEngine::Starved, set by the last ConsumeFuel
         self.tanks = self.tank_init.repeat(n, 1)
         self.alive = torch.ones(n, dtype=torch.bool, device=self.device)
         self.gear = z(n)                   # gear position (0 up, 1 down)
@@ -609,6 +613,7 @@ class LAGF16:
         self.n2[idx] = self.idle_n2
         self.fuel_flow[idx] = self.idle_ff
         self.augmenting[idx] = False
+        self.starved[idx] = False
         # LAG makes a new FGFDMExec for every episode: no accelerations from a previous run. FGAuxiliary's n-pilot in
         # the first RunIC pass (which the pitch FBW reads in the second) is computed from these; left over from the
         # last fight they set a different elevator at the start (0.20 vs JSBSim's 0.15 deg) and 1e-4 ft/s.
@@ -865,6 +870,9 @@ class LAGF16:
             spool = lambda delay: delay / (1 + 3 * (1 - nn) ** 3 + (1 - dens_ratio))
             n2 = torch.where(self.n2 > n2_target, torch.maximum(self.n2 - dt * spool(self.n2_down_delay), n2_target),
                              torch.minimum(self.n2 + dt * spool(self.n2_up_delay), n2_target))
+            # FGTurbine::Off (phase tpOff while Starved): N2 = Seek(N2, qbar / 15, N2 / 2 + 0.1, N2 / N2_spindown)
+            n2_off = self._seek(self.n2, bus['aero/qbar-psf'] / 15.0, self.n2 / 2.0 + 0.1, self.n2 / self.n2_spindown, dt)
+            n2 = torch.where(self.starved, n2_off, n2)
             self.n2 = torch.where(idx_mask, n2, self.n2)
         bus['atmosphere/density-altitude'] = alt
         idle_t = self.mil_thrust * self.eng_tables['IdleThrust'](bus)
@@ -880,10 +888,18 @@ class LAGF16:
             on = augment > 0
             ff = torch.where(on, self._seek(ff, thrust_aug * self.atsfc, 5000.0, 10000.0, dt), ff)
             thrust = torch.where(on, thrust_aug, thrust)
+            # Off(): no thrust, no augmentation, FuelFlow = Seek(FuelFlow, 0, 1000, 10000)
+            off = self.starved
+            thrust = torch.where(off, torch.zeros_like(thrust), thrust)
+            ff = torch.where(off, self._seek(self.fuel_flow, torch.zeros_like(ff), 1000.0, 10000.0, dt), ff)
+            on = on & ~off
             self.fuel_flow = torch.where(idx_mask, ff, self.fuel_flow)
             self.augmenting = torch.where(idx_mask, on, self.augmenting)
+            # FGPropulsion::ConsumeFuel: Starved when no tank has fuel (unusable 0), judged before this step's drain;
+            # a starved engine drains nothing
             burn = self.fuel_flow / 3600.0 * dt
             feeding = self.tanks > 0.0
+            self.starved = torch.where(idx_mask, ~feeding.any(-1), self.starved)
             n_feed = feeding.sum(-1).clamp(min=1)
             self.tanks = torch.where(idx_mask[:, None] & feeding, (self.tanks - (burn / n_feed)[:, None]).clamp(min=0.0), self.tanks)
         else:

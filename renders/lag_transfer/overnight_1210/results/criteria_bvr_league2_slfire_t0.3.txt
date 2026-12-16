@@ -1,0 +1,45 @@
+bvr_league2_slfire/20_t0.3: FAIL (6/8)
+  FAIL S1 vs tree win >= 0.97           +0.936
+  ok   S2 net vs dodgeR/19 >= +0.50     +0.670
+  ok   S3 net vs attack_bt/49 >= 0      +0.200
+  ok   S3 net vs league/49 >= 0         +0.080
+  ok   S3 net vs league_slfire/49 >= 0  +0.290
+  ok   S4 net vs bt >= +0.80            +0.900
+  ok   S4 net vs rule >= +0.80          +0.930
+  FAIL S4 net vs selfplayR/99 >= +0.80  +0.790
+bvr_league2_slfire/10_t0.3: FAIL (5/8)
+  FAIL S1 vs tree win >= 0.97           +0.938
+  ok   S2 net vs dodgeR/19 >= +0.50     +0.690
+  ok   S3 net vs attack_bt/49 >= 0      +0.150
+  FAIL S3 net vs league/49 >= 0         -0.200
+  ok   S3 net vs league_slfire/49 >= 0  +0.180
+  ok   S4 net vs bt >= +0.80            +0.930
+  ok   S4 net vs rule >= +0.80          +0.940
+  FAIL S4 net vs selfplayR/99 >= +0.80  +0.660
+bvr_league2_slfire/30_t0.3: FAIL (7/8)
+  FAIL S1 vs tree win >= 0.97           +0.935
+  ok   S2 net vs dodgeR/19 >= +0.50     +0.640
+  ok   S3 net vs attack_bt/49 >= 0      +0.140
+  ok   S3 net vs league/49 >= 0         +0.330
+  ok   S3 net vs league_slfire/49 >= 0  +0.710
+  ok   S4 net vs bt >= +0.80            +0.940
+  ok   S4 net vs rule >= +0.80          +0.920
+  ok   S4 net vs selfplayR/99 >= +0.80  +0.860
+bvr_league2_slfire/40_t0.3: FAIL (6/8)
+  FAIL S1 vs tree win >= 0.97           +0.947
+  ok   S2 net vs dodgeR/19 >= +0.50     +0.650
+  ok   S3 net vs attack_bt/49 >= 0      +0.120
+  ok   S3 net vs league/49 >= 0         +0.370
+  ok   S3 net vs league_slfire/49 >= 0  +0.800
+  ok   S4 net vs bt >= +0.80            +0.950
+  ok   S4 net vs rule >= +0.80          +0.910
+  FAIL S4 net vs selfplayR/99 >= +0.80  +0.760
+bvr_league2_slfire/49_t0.3: FAIL (6/8)
+  FAIL S1 vs tree win >= 0.97           +0.945
+  ok   S2 net vs dodgeR/19 >= +0.50     +0.670
+  ok   S3 net vs attack_bt/49 >= 0      +0.160
+  ok   S3 net vs league/49 >= 0         +0.510
+  ok   S3 net vs league_slfire/49 >= 0  +0.910
+  ok   S4 net vs bt >= +0.80            +0.950
+  ok   S4 net vs rule >= +0.80          +0.910
+  FAIL S4 net vs selfplayR/99 >= +0.80  +0.790

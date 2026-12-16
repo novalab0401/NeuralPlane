@@ -30,6 +30,7 @@ class PPOActor(nn.Module):
             input_size = self.rnn.output_size
         # (3) act module
         self.act = ACTLayer(act_space, input_size, self.act_hidden_size, self.activation_id, self.gain)
+        self.act.sl_fire = bool(getattr(args, 'sl_fire', False))     # supervised fire head (algorithms/utils/sl_memory.py)
 
         self.to(device)
 
@@ -73,6 +74,16 @@ class PPOActor(nn.Module):
         if self.act._mlp_actlayer:
             x = self.act.mlp(x)
         return self.act.action_out(x).mean
+
+    def fire_logits(self, obs, rnn_states, masks):
+        """Fire-head logits (B, 2) for single decisions (rnn_states = the state the actor used then, masks = 1)."""
+        obs = check(obs).to(**self.tpdv)
+        rnn_states = check(rnn_states).to(**self.tpdv)
+        masks = check(masks).to(**self.tpdv)
+        x = self.base(obs)
+        if self.use_recurrent_policy:
+            x, _ = self.rnn(x, rnn_states, masks)
+        return self.act.fire_logits(x)
 
     def evaluate_actions(self, obs, rnn_states, action, masks, active_masks=None):
         obs = check(obs).to(**self.tpdv)

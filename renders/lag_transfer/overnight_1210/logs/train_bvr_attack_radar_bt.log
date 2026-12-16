@@ -92,3 +92,24 @@ one side lost 0.993 | both lost 0.004 | draw, time ran out 0.003 | draw, missile
 
 average episode rewards is 220.33889763779527
 one side lost 0.994 | both lost 0.004 | draw, time ran out 0.002 | draw, missiles spent 0.000 | shot down 0.501 | flew out of limits 0.000 | fight length (s) 75.588 | launches per aircraft 0.902 | hits per launch 0.555 | launch range (km) 37.120 | over 9 g 0.001 | fights 31750.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 18/50 episodes, total num timesteps 45600000/120000000, FPS 5175.
+
+average episode rewards is 219.76659096643957
+one side lost 0.995 | both lost 0.003 | draw, time ran out 0.002 | draw, missiles spent 0.000 | shot down 0.501 | flew out of limits 0.000 | fight length (s) 75.606 | launches per aircraft 0.898 | hits per launch 0.558 | launch range (km) 37.200 | over 9 g 0.001 | fights 31704.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 19/50 episodes, total num timesteps 48000000/120000000, FPS 4963.
+
+average episode rewards is 219.54001319634273
+one side lost 0.995 | both lost 0.003 | draw, time ran out 0.002 | draw, missiles spent 0.000 | shot down 0.500 | flew out of limits 0.000 | fight length (s) 75.646 | launches per aircraft 0.898 | hits per launch 0.557 | launch range (km) 37.255 | over 9 g 0.001 | fights 31827.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 20/50 episodes, total num timesteps 50400000/120000000, FPS 4896.
+
+average episode rewards is 220.32845681925437
+one side lost 0.995 | both lost 0.003 | draw, time ran out 0.002 | draw, missiles spent 0.000 | shot down 0.500 | flew out of limits 0.000 | fight length (s) 75.310 | launches per aircraft 0.889 | hits per launch 0.563 | launch range (km) 37.304 | over 9 g 0.001 | fights 31785.000
+
+ Scenario bvr_attack_radar_bt Algo ppo Exp bvr_attack_radar_bt updates 21/50 episodes, total num timesteps 52800000/120000000, FPS 4742.
+
+average episode rewards is 220.51088223251125
+one side lost 0.996 | both lost 0.002 | draw, time ran out 0.002 | draw, missiles spent 0.000 | shot down 0.500 | flew out of limits 0.000 | fight length (s) 75.589 | launches per aircraft 0.891 | hits per launch 0.562 | launch range (km) 37.242 | over 9 g 0.001 | fights 31749.000
+Terminated

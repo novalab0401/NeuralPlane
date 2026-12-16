@@ -124,3 +124,77 @@ JSBSim backend.
     and command-path matching (REPORT.md 2.2, 2.6) added. Speed section reworded to "the flights matched while
     computed on the GPU at scale"; the LAG-process comparison chart was taken out of the report (numbers stay in
     item 13).
+17. **Supplementary experiments for the formal report (2026-12-13)** — `run_t13_supp.sh` (all runs use
+    `results/t13/actor_used.pt`, nothing earlier overwritten), outputs in `results/t13_supp/`; analysis
+    `t13_supp_analyze.py` -> `supp.txt`, `supp_rows.json`; set overlaps `t13_supp_overlap.py` -> `overlap.txt`.
+    - A. LAG-vs-LAG wind perturbation sweep, seeds 1000-1199: branched envs 1e-9 83, 1e-10 62, 1e-11 40,
+      1e-12 27, 1e-13 26 (earliest branch 72-114 s, median 150-186 s). Branching does not vanish as eps -> 0.
+    - B. NeuralPlane on CPU, seeds 1000-1199: 41 branched vs LAG; NeuralPlane CPU vs GPU (same code, state gap
+      7.45e-9 at decision 1) 35 branched. Real rounding differences branch about as often as the 1e-11..1e-13 floor.
+    - C. New seed set 2000-2199: NeuralPlane 49 branched (earliest 130.2 s) vs floor(1e-9) 93 (earliest 77.8 s);
+      episode ends equal 197/200 in both.
+    - Overlap: 90 of the 92 NeuralPlane-branched envs (41/43 + 49/49) also branch LAG-vs-LAG; envs 116, 119
+      (seed 1000 set) are the only exceptions, branching at 142.6 s / 162.2 s.
+    - TOST (paired bootstrap 90% CI, margins fixed before seed-2000 results: return +-1% of LAG mean, reached
+      +-0.1, episodes +-0.05, action means +-0.1): every measure equivalent on both seed sets
+      (return +0.02 [-0.15,+0.22] / +0.22 [-0.06,+0.54] vs margin ~+-4.75).
+    - Speed (same machine, env only): lag_f16 = 1.2x LAG on 23 processes at 4k envs, 6.0x at 32k envs.
+    Report: formal Claude Doc "GPU 기반 강화학습 환경의 비행동역학 일치성 확보"
+    (https://claude.ai/artifact/9AuBXXB5L2sSguugtavZAM) rewritten from the user's draft with these results, 12 figures;
+    section 6.5 numbers corrected against `../overnight_1210/results/parity_long_64x600s_seed0_fbw0_analysis.txt`
+    (median 3e-3 ft at 180 s, worst >1e4 ft, median first >1 ft at ~225 s, open-loop port goes NaN after ~4 min).
+18. **Report fig 6 redrawn for section 3.6 (2026-12-13)** — `../scripts/attempt1_before_after_v2.py` ->
+    `../attempt1_before_after_v2.{png,txt}` (redrawn from `attempt1_before_after.npz`, nothing re-flown, v1 files kept).
+    Two columns only (before / after correction, both with the same F16FlightControl beside LAG), top rows = start 1
+    (600 ft/s, 15 kft). Report 3.6: lag_f16 reference column/item/paragraph removed (moved as one paragraph to end of
+    4.5); table rewritten per condition; wrong claim "start 1 max |alt diff| 4,929 -> 887 ft (82%)" fixed: 887 was
+    start 3's value at 120 s. True max |alt diff|: start 1 1,453 -> 420 (-71%), start 2 352 -> 363 (no change),
+    start 3 4,929 -> 1,037 (-79%). The 850 vs 800 ft/s turn overspeed is start 2.
+19. **Report figure 8 (section 6.2, LAGHeadingEnv vs LAG HeadingTask), 2026-12-13** (`plot_env_parity.py` ->
+   `results/env_parity_fig.{png,txt}`, from saved recordings only, nothing re-run):
+   (a) obs[11] (CAS) difference against Mach, before the fix (`smoke_np2.npz`) up to 1.1e-2 only at M >= 1, below
+   1.2e-13 at M < 1; after the fix (`smoke_np3.npz`) <= 1.7e-13 everywhere (Mach from recorded altitude and speed,
+   standard atmosphere, plot only). (b) after the fix, per decision: obs <= 4.5e-12, reward <= 5.9e-8 (exactly 0 in
+   46% of decisions), position <= 1.6e-8 ft. (c) the 4 x 60 s smoke reaches no target, so episode ends and new
+   targets are shown from the 300 s open-loop run (32 envs): 292 episode ends on the same decisions, 64 targets
+   reached and redrawn, target values differ by <= 3.6e-12. Embedded in the report doc as figure 8 with three
+   explanatory paragraphs; later figures renumbered 8-12 -> 9-13 (only the captions cite figure numbers).
+
+20. (2026-12-15, user question) Did 검증 2 have a branch where the two aircraft turned opposite ways, like report 3.6 condition 3?
+   - Script: `t13_turn_split.py`, written to `results/t13_turn_split.txt`. It reads the saved rollouts only and runs no new flights.
+   - Method:
+     - for each env, find the first differing action, then measure the gaps over the rest of the first episode;
+     - "opposite turn" means the target heading is the same, both aircraft turn faster than 3°/s in opposite directions, and this lasts at least 3 s.
+   - Caution: the done row (decision 1000) on the NP side already holds the next episode's start state, so it is excluded. Including it gave a false 1.6e5 ft (first pass).
+   - Result: LAG vs NP had no opposite turns in 0/43 (seeds 1000) and 0/49 (seeds 2000) branched envs.
+     - Largest gap after a branch: 794 ft and 12.3° (seeds 1000); 2,590 ft and 24.7° (seeds 2000, env 148).
+     - Env 148 also gave 2,520 ft and 24.5° in the LAG floor.
+     - The target heading never differed after a branch.
+   - Floor (LAG vs LAG perturbed 1e-9): one opposite turn, seeds 2000 env 140. The turn lasted 12.4 s, the heading gap reached 177° and the position gap 6,390 ft. A turn-direction split can therefore happen inside the same model too.
+   - NP CPU vs GPU: no opposite turns; the largest gap was 898 ft.
+
+21. (2026-12-15, user question) What were the different actions in the 검증 2 branches?
+   - Script: `t13_branch_actions.py`, written to `results/t13_branch_actions.{txt,json}`.
+   - At the first differing decision only one axis differed, in every case: 43/43 (LAG vs NP, seeds 1000), 49/49 (seeds 2000), 81/83 (floor).
+     - Size of the difference: median 4–5 index steps. Only about 20% were 1 step (the next bin); the largest was 35 steps.
+     - So the policy is choosing between two far-apart bins whose scores are almost tied.
+     - The split by axis and size is the same as the LAG-vs-LAG floor and NP CPU vs GPU.
+   - After the branch: about 64–69% of decisions differ in every comparison, including the floor. The policy changes its action on about 77% of decisions anyway, so once the states part, the action sequences stop matching. The flown outcome stays close (see item 20: same target, hundreds of ft, a few degrees).
+   - Figure: `plot_branch_example.py` writes `results/branch_example_env84.png` (env 84, seed 1084).
+     - The first difference is at 112.8 s: aileron 28 vs 29 (one bin). Afterwards 86% of decisions differ.
+     - The heading follows the same targets; the largest gap is 400 ft (122 m).
+     - The position gap was already growing from 1e-4 to 1e-2 ft at about 108–112 s, before the actions differed. The flight state parts first (the same amplification as 검증 1), then the action branch takes the gap to hundreds of ft.
+
+22. (2026-12-15, user question) How much is one action bin?
+   - Script: `one_bin_effect.py`, written to `results/one_bin_effect.txt`.
+     - Part 1 reads the saved LAG rollouts.
+     - Part 2 flies LAG's own JSBSim F-16 (fbw-override 0) at 22 kft and 480 / 780 / 1160 ft/s. After 5 s of neutral commands, one axis gets +1 or +5 bins, either for one decision (0.2 s) or held for 10 s, and is compared with the same flight without the change.
+   - The policy itself moves an axis by a median of 5–10 bins when it changes it. Any axis changes in 78% of decisions.
+   - One decision of +1 bin, after 10 s:
+     - aileron: bank 1.9–6.3°, position 9–35 ft;
+     - elevator: altitude 19–36 ft;
+     - rudder and throttle: about 1–3 ft.
+   - Held for 10 s, +1 bin:
+     - aileron: about 100–130° more bank;
+     - elevator: about 550–690 ft lower.
+   - Note: aileron and elevator are rate and g commands through the FCS, so a held offset keeps accumulating. The rudder is mostly overwritten by the yaw damper, so it is the weakest axis.

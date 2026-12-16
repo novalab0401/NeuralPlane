@@ -1,8 +1,16 @@
+import os
 import torch
 import torch.nn as nn
 import gym.spaces
 from .mlp import MLPLayer
 from .distributions import BetaShootBernoulli, Categorical, DiagGaussian, Bernoulli
+
+
+# Evaluation-only diagnostic (2026-12-11, renders/lag_transfer/overnight_1210/WORKLOG.md section 25): with
+# NP_FIRE_THRESHOLD=t in the environment, a DETERMINISTIC MultiDiscrete policy launches iff P(launch) >= t instead of the
+# mode (t = 0.5). Unset = unchanged behaviour. Never used in training. An ACTLayer's own attribute fire_threshold (set by
+# crossplay.py --fire-threshold for one pilot) overrides it.
+_FIRE_THRESHOLD = float(os.environ['NP_FIRE_THRESHOLD']) if os.environ.get('NP_FIRE_THRESHOLD') else None
 
 
 class ACTLayer(nn.Module):
@@ -13,6 +21,11 @@ class ACTLayer(nn.Module):
         self._multidiscrete_action = False
         self._mixed_action = False
         self._shoot_action = False
+        # sl_fire (set by PPOActor from args.sl_fire): MultiDiscrete only. The LAST head is the fire head of Han et al.
+        # 2026 (algorithms/utils/sl_memory.py): it still picks the launch action (sampled in training = Bernoulli(p),
+        # mode in testing = launch iff p >= 0.5) but is left out of the PPO log-probability and entropy; it is trained
+        # with binary cross-entropy on (launch state, hit) pairs instead (PPOTrainer).
+        self.sl_fire = False
 
         if len(hidden_size) > 0:
             self._mlp_actlayer = True
@@ -71,13 +84,18 @@ class ACTLayer(nn.Module):
         if self._multidiscrete_action:
             actions = []
             action_log_probs = []
-            for action_out in self.action_outs:
+            for i, action_out in enumerate(self.action_outs):
                 action_dist = action_out(x)
                 action = action_dist.mode() if deterministic else action_dist.sample()
+                thr = getattr(self, 'fire_threshold', None) or _FIRE_THRESHOLD     # per-actor (crossplay.py) or global
+                if deterministic and thr is not None and i == len(self.action_outs) - 1:
+                    action = (action_dist.probs[..., 1:2] >= thr).long()
                 action_log_prob = action_dist.log_probs(action)
                 actions.append(action)
                 action_log_probs.append(action_log_prob)
             actions = torch.cat(actions, dim=-1)
+            if self.sl_fire:                         # the fire head is not part of the RL policy
+                action_log_probs = action_log_probs[:-1]
             action_log_probs = torch.cat(action_log_probs, dim=-1).sum(dim=-1, keepdim=True)
         
         elif self._shoot_action:
@@ -121,7 +139,8 @@ class ACTLayer(nn.Module):
             action = torch.transpose(action, 0, 1)
             action_log_probs = []
             dist_entropy = []
-            for action_out, act in zip(self.action_outs, action):
+            outs = self.action_outs[:-1] if self.sl_fire else self.action_outs     # fire head: trained by BCE only
+            for action_out, act in zip(outs, action):
                 action_dist = action_out(x)
                 action_log_probs.append(action_dist.log_probs(act.unsqueeze(-1)))
                 if active_masks is not None:
@@ -164,6 +183,13 @@ class ACTLayer(nn.Module):
             else:
                 dist_entropy = action_dist.entropy() / action_log_probs.size(0)
         return action_log_probs, dist_entropy
+
+    def fire_logits(self, x):
+        """Logits (B, 2) of the fire head (the last MultiDiscrete head): p(launch) = softmax(...)[:, 1]."""
+        assert self._multidiscrete_action
+        if self._mlp_actlayer:
+            x = self.mlp(x)
+        return self.action_outs[-1].logits_net(x)
 
     def get_probs(self, x):
         """

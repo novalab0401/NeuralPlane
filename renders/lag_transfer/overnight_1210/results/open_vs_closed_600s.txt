@@ -1,0 +1,10 @@
+open vs closed loop 600 s, 64 aircraft; JSBSim flight identical in both files: max diff 0.0
+aircraft still flying (>= 1,000 ft and finite) at 120 / 180 / 240 / 300 / 420 / 600 s:
+  open   jsbsim     : 64 / 64 / 64 / 64 / 64 / 64  (first lost at - s)
+  open   cpu        : 64 / 64 / 60 / 52 / 21 / 0  (first lost at 193 s)
+  open   cuda       : 64 / 64 / 60 / 50 / 19 / 0  (first lost at 184 s)
+  closed jsbsim     : 64 / 64 / 64 / 64 / 64 / 64  (first lost at - s)
+  closed jsbsim_pert: 64 / 64 / 64 / 64 / 64 / 64  (first lost at - s)
+  closed cpu        : 64 / 64 / 64 / 64 / 64 / 64  (first lost at - s)
+  closed cuda       : 64 / 64 / 64 / 64 / 64 / 64  (first lost at - s)
+example aircraft 54: open-loop lag_f16 CPU lost at 192 s; closed loop: position gap at 600 s 4805 ft, mean |alt - target| 10-600 s JSBSim 3965 ft, lag_f16 CPU 3965 ft

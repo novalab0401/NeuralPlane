@@ -1,0 +1,9 @@
+section 3.6 figure: same F16FlightControl and targets on both aircraft, 120 s 'hard' script
+case   start            | mean |dV| ft/s | max |dV| ft/s | max |dAlt| ft (all / <=80 s) | alt diff at 120 s | gap at 120 s m
+before  600 ft/s  15000 ft |           40.2 |           163 |         1453 /   1409       |             -1409 |          551
+before  700 ft/s  25000 ft |           18.9 |            86 |          352 /    342       |              +299 |          420
+before  800 ft/s  32000 ft |           79.4 |           238 |         4929 /   4730       |             +4929 |         8653
+after   600 ft/s  15000 ft |            3.8 |            26 |          420 /    418       |              +391 |          249
+after   700 ft/s  25000 ft |           13.8 |            68 |          363 /    354       |              +322 |          377
+after   800 ft/s  32000 ft |           39.8 |            84 |         1037 /   1012       |              +887 |         7888
+800 ft/s start: LAG turns left and NeuralPlane right at the 180 deg reversal (80 s), so its gaps after 80 s are mostly that choice.

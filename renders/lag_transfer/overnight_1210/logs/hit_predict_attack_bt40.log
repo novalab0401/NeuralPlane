@@ -1,2 +1,28 @@
 /home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
   raw_cnt = _raw_device_count_nvml()
+pilot bvr_attack_bt/40, 3000 envs per setting, 600 decisions each
+
+== vs_tree: 34680 labelled launches (14 unresolved, dropped), hit rate 0.400, policy-fired 0.562
+  policy shots: train 9770 / test 9722, test hit rate 0.711
+    AUC: MLP 0.890 | logistic 0.886 | range only (closer = higher) 0.795
+    Brier: MLP 0.1255 | logistic 0.1213 | constant 0.2054
+    calibration by decile (predicted->actual): 0.03->0.10 0.21->0.35 0.46->0.52 0.67->0.65 0.82->0.74 0.93->0.82 0.98->0.93 1.00->0.99 1.00->1.00 1.00->1.00
+    launch only if p >= 0.3: keeps 0.81 of shots, hit rate 0.826, keeps 0.94 of the hits
+    launch only if p >= 0.5: keeps 0.73 of shots, hit rate 0.863, keeps 0.89 of the hits
+    launch only if p >= 0.7: keeps 0.63 of shots, hit rate 0.901, keeps 0.80 of the hits
+  tree shots: train 7685 / test 7503, test hit rate 0.005
+    AUC: MLP 0.987 | logistic 0.951 | range only (closer = higher) 0.896
+    Brier: MLP 0.0043 | logistic 0.0061 | constant 0.0050
+    calibration by decile (predicted->actual): 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.04->0.05
+    launch only if p >= 0.3: keeps 0.00 of shots, hit rate 0.500, keeps 0.39 of the hits
+    launch only if p >= 0.5: keeps 0.00 of shots, hit rate 0.522, keeps 0.32 of the hits
+    launch only if p >= 0.7: keeps 0.00 of shots, hit rate 0.438, keeps 0.18 of the hits
+
+== mirror: 15207 labelled launches (213 unresolved, dropped), hit rate 0.017, policy-fired 1.000
+  policy shots: train 7552 / test 7655, test hit rate 0.017
+    AUC: MLP 0.983 | logistic 0.984 | range only (closer = higher) 0.956
+    Brier: MLP 0.0072 | logistic 0.0126 | constant 0.0171
+    calibration by decile (predicted->actual): 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.00->0.00 0.18->0.17
+    launch only if p >= 0.3: keeps 0.02 of shots, hit rate 0.688, keeps 0.80 of the hits
+    launch only if p >= 0.5: keeps 0.02 of shots, hit rate 0.730, keeps 0.75 of the hits
+    launch only if p >= 0.7: keeps 0.02 of shots, hit rate 0.792, keeps 0.71 of the hits

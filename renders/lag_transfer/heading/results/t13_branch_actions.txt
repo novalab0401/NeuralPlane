@@ -1,0 +1,46 @@
+Behaviour branches: what the different actions were (first episode per env, 0.2 s decisions)
+seeds 1000-1199, LAG vs NeuralPlane GPU: 43 of 200 envs branched
+  first different decision: one axis only in 43 envs, a 1-step difference (next bin) in 9 envs; largest step difference 35
+  axes differing at the first different decision: aileron 12, elevator 15, rudder 12, throttle 4
+  after the branch (to the episode end, median over envs 29 s): decisions with any different action 66.4% (first 1 s: 53.5%)
+    aileron  : different in  43.3% of decisions, mean |difference| 3.17 steps = 0.159 of the command range unit
+    elevator : different in  40.6% of decisions, mean |difference| 4.28 steps = 0.214 of the command range unit
+    rudder   : different in  36.6% of decisions, mean |difference| 4.56 steps = 0.228 of the command range unit
+    throttle : different in  21.4% of decisions, mean |difference| 1.26 steps = 0.022 of the command range unit
+
+seeds 1000-1199, LAG vs LAG perturbed 1e-9 (floor): 83 of 200 envs branched
+  first different decision: one axis only in 81 envs, a 1-step difference (next bin) in 12 envs; largest step difference 34
+  axes differing at the first different decision: aileron 18, elevator 37, rudder 21, throttle 9
+  after the branch (to the episode end, median over envs 44 s): decisions with any different action 69.1% (first 1 s: 51.6%)
+    aileron  : different in  45.1% of decisions, mean |difference| 3.17 steps = 0.158 of the command range unit
+    elevator : different in  42.2% of decisions, mean |difference| 4.69 steps = 0.235 of the command range unit
+    rudder   : different in  37.4% of decisions, mean |difference| 4.30 steps = 0.215 of the command range unit
+    throttle : different in  23.7% of decisions, mean |difference| 1.14 steps = 0.020 of the command range unit
+
+seeds 1000-1199, NeuralPlane CPU vs GPU: 35 of 200 envs branched
+  first different decision: one axis only in 35 envs, a 1-step difference (next bin) in 6 envs; largest step difference 35
+  axes differing at the first different decision: aileron 10, elevator 15, rudder 7, throttle 3
+  after the branch (to the episode end, median over envs 23 s): decisions with any different action 67.4% (first 1 s: 58.2%)
+    aileron  : different in  40.1% of decisions, mean |difference| 2.74 steps = 0.137 of the command range unit
+    elevator : different in  43.9% of decisions, mean |difference| 4.71 steps = 0.235 of the command range unit
+    rudder   : different in  35.8% of decisions, mean |difference| 4.90 steps = 0.245 of the command range unit
+    throttle : different in  20.0% of decisions, mean |difference| 1.18 steps = 0.020 of the command range unit
+
+seeds 2000-2199, LAG vs NeuralPlane GPU: 49 of 200 envs branched
+  first different decision: one axis only in 49 envs, a 1-step difference (next bin) in 12 envs; largest step difference 33
+  axes differing at the first different decision: aileron 9, elevator 27, rudder 6, throttle 7
+  after the branch (to the episode end, median over envs 26 s): decisions with any different action 63.7% (first 1 s: 50.2%)
+    aileron  : different in  40.1% of decisions, mean |difference| 2.43 steps = 0.121 of the command range unit
+    elevator : different in  35.6% of decisions, mean |difference| 3.07 steps = 0.153 of the command range unit
+    rudder   : different in  27.7% of decisions, mean |difference| 3.42 steps = 0.171 of the command range unit
+    throttle : different in  21.3% of decisions, mean |difference| 1.73 steps = 0.030 of the command range unit
+
+seeds 2000-2199, LAG vs LAG perturbed 1e-9 (floor): 93 of 200 envs branched
+  first different decision: one axis only in 93 envs, a 1-step difference (next bin) in 10 envs; largest step difference 40
+  axes differing at the first different decision: aileron 38, elevator 34, rudder 8, throttle 13
+  after the branch (to the episode end, median over envs 58 s): decisions with any different action 67.8% (first 1 s: 58.7%)
+    aileron  : different in  45.8% of decisions, mean |difference| 3.13 steps = 0.156 of the command range unit
+    elevator : different in  38.6% of decisions, mean |difference| 3.87 steps = 0.193 of the command range unit
+    rudder   : different in  33.1% of decisions, mean |difference| 3.99 steps = 0.199 of the command range unit
+    throttle : different in  21.1% of decisions, mean |difference| 1.20 steps = 0.021 of the command range unit
+

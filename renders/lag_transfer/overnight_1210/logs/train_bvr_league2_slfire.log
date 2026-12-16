@@ -1,0 +1,322 @@
+env is BVR, scenario is bvr_league2, model is F16, algo is ppo, exp is bvr_league2_slfire, seed is 0, from runs/2026-12-10_11-40-33_BVR_bvr_league_F16_ppo_bvr_league_slfire/episode_49
+choose to use gpu...
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+league: + bvr_selfplay_robust/99 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-08_18-41-47_BVR_bvr_selfplay_robust_F16_ppo_bvr_selfplay_robust/episode_99/actor_latest.pt); pool ['bvr_selfplay_robust/99']
+league: + bvr_dodge_robust/19 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-08_11-08-36_BVR_bvr_dodge_robust_F16_ppo_bvr_dodge_robust/episode_19/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19']
+league: + bvr_attack_robust/15 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_03-47-14_BVR_bvr_attack_robust_F16_ppo_bvr_attack_robust/episode_15/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15']
+league: + bvr_attack_bt/10 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_05-55-38_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt/episode_10/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10']
+league: + bvr_attack_bt/25 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_05-55-38_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt/episode_25/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25']
+league: + bvr_league/49 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_49/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49']
+league: + bvr_league_slfire/49 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-40-33_BVR_bvr_league_F16_ppo_bvr_league_slfire/episode_49/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 0/50 episodes, total num timesteps 2400000/120000000, FPS 4765.
+
+average episode rewards is 191.39985107967237
+sl/labelled launches 19311.000 | sl/memory size 19311.000 | sl/hit rate of new labels 0.283 | sl/hit rate in memory 0.283 | sl/labelled vs tree 8317.000 | sl/hit rate vs tree 0.419 | sl/labelled vs pool 10994.000 | sl/hit rate vs pool 0.181 | sl_fire_loss 0.461 | sl_fire_acc 0.779 | sl_fire_p_mean 0.282
+one side lost 0.966 | both lost 0.034 | draw, time ran out 0.000 | draw, missiles spent 0.000 | shot down 0.517 | flew out of limits 0.000 | fight length (s) 85.068 | launches per aircraft 1.245 | hits per launch 0.415 | launch range (km) 34.792 | over 9 g 0.002 | fights 5372.000 | red wins vs tree 0.986 | red wins vs pool 0.855 | red lost vs pool 0.145 | 99 0.940 | 19 0.598 | 15 0.518 | 10 0.528 | 25 0.519 | 49 0.550 | 49 0.495 | pool size 7.000
+league: + self/0 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_0/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 1/50 episodes, total num timesteps 4800000/120000000, FPS 5228.
+
+average episode rewards is 76.29817299457608
+sl/labelled launches 30777.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.267 | sl/hit rate in memory 0.259 | sl/labelled vs tree 6681.000 | sl/hit rate vs tree 0.464 | sl/labelled vs pool 24096.000 | sl/hit rate vs pool 0.213 | sl_fire_loss 0.401 | sl_fire_acc 0.813 | sl_fire_p_mean 0.262
+one side lost 0.646 | both lost 0.029 | draw, time ran out 0.290 | draw, missiles spent 0.036 | shot down 0.352 | flew out of limits 0.000 | fight length (s) 222.267 | launches per aircraft 2.695 | hits per launch 0.130 | launch range (km) 31.394 | over 9 g 0.004 | fights 14012.000 | red wins vs tree 0.861 | red wins vs pool 0.470 | red lost vs pool 0.128 | 99 0.825 | 19 0.541 | 15 0.558 | 10 0.012 | 25 0.009 | 49 0.012 | 49 0.040 | 0 0.497 | pool size 8.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 2/50 episodes, total num timesteps 7200000/120000000, FPS 5301.
+
+average episode rewards is 95.83649098633597
+sl/labelled launches 24866.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.242 | sl/hit rate in memory 0.250 | sl/labelled vs tree 7225.000 | sl/hit rate vs tree 0.443 | sl/labelled vs pool 17641.000 | sl/hit rate vs pool 0.160 | sl_fire_loss 0.381 | sl_fire_acc 0.832 | sl_fire_p_mean 0.249
+one side lost 0.757 | both lost 0.041 | draw, time ran out 0.181 | draw, missiles spent 0.021 | shot down 0.420 | flew out of limits 0.000 | fight length (s) 183.539 | launches per aircraft 2.213 | hits per launch 0.190 | launch range (km) 31.694 | over 9 g 0.004 | fights 8709.000 | red wins vs tree 0.933 | red wins vs pool 0.470 | red lost vs pool 0.225 | 99 0.854 | 19 0.646 | 15 0.713 | 10 0.438 | 25 0.110 | 49 0.270 | 49 0.408 | 0 0.465 | pool size 8.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 3/50 episodes, total num timesteps 9600000/120000000, FPS 5215.
+
+average episode rewards is 55.85086658605401
+sl/labelled launches 22159.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.290 | sl/hit rate in memory 0.291 | sl/labelled vs tree 6307.000 | sl/hit rate vs tree 0.491 | sl/labelled vs pool 15852.000 | sl/hit rate vs pool 0.209 | sl_fire_loss 0.406 | sl_fire_acc 0.812 | sl_fire_p_mean 0.292
+one side lost 0.610 | both lost 0.033 | draw, time ran out 0.346 | draw, missiles spent 0.011 | shot down 0.338 | flew out of limits 0.000 | fight length (s) 220.673 | launches per aircraft 2.407 | hits per launch 0.140 | launch range (km) 30.962 | over 9 g 0.004 | fights 12405.000 | red wins vs tree 0.894 | red wins vs pool 0.332 | red lost vs pool 0.202 | 99 0.865 | 19 0.747 | 15 0.775 | 10 0.290 | 25 0.006 | 49 0.106 | 49 0.274 | 0 0.248 | pool size 8.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 4/50 episodes, total num timesteps 12000000/120000000, FPS 5235.
+
+average episode rewards is 71.04887585532747
+sl/labelled launches 21209.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.285 | sl/hit rate in memory 0.285 | sl/labelled vs tree 6720.000 | sl/hit rate vs tree 0.469 | sl/labelled vs pool 14489.000 | sl/hit rate vs pool 0.200 | sl_fire_loss 0.405 | sl_fire_acc 0.816 | sl_fire_p_mean 0.285
+one side lost 0.674 | both lost 0.043 | draw, time ran out 0.275 | draw, missiles spent 0.008 | shot down 0.380 | flew out of limits 0.000 | fight length (s) 202.557 | launches per aircraft 2.215 | hits per launch 0.172 | launch range (km) 30.957 | over 9 g 0.004 | fights 10230.000 | red wins vs tree 0.921 | red wins vs pool 0.366 | red lost vs pool 0.234 | 99 0.886 | 19 0.809 | 15 0.825 | 10 0.530 | 25 0.129 | 49 0.208 | 49 0.422 | 0 0.343 | pool size 8.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 5/50 episodes, total num timesteps 14400000/120000000, FPS 5321.
+
+average episode rewards is 55.32887496825531
+sl/labelled launches 19850.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.307 | sl/hit rate in memory 0.307 | sl/labelled vs tree 6252.000 | sl/hit rate vs tree 0.503 | sl/labelled vs pool 13598.000 | sl/hit rate vs pool 0.217 | sl_fire_loss 0.404 | sl_fire_acc 0.817 | sl_fire_p_mean 0.306
+one side lost 0.607 | both lost 0.040 | draw, time ran out 0.345 | draw, missiles spent 0.007 | shot down 0.344 | flew out of limits 0.000 | fight length (s) 216.046 | launches per aircraft 2.234 | hits per launch 0.154 | launch range (km) 30.496 | over 9 g 0.004 | fights 11813.000 | red wins vs tree 0.908 | red wins vs pool 0.303 | red lost vs pool 0.226 | 99 0.879 | 19 0.810 | 15 0.844 | 10 0.554 | 25 0.073 | 49 0.173 | 49 0.419 | 0 0.307 | pool size 8.000
+league: + self/5 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_5/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 6/50 episodes, total num timesteps 16800000/120000000, FPS 5377.
+
+average episode rewards is 62.14648563775746
+sl/labelled launches 20279.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.294 | sl/hit rate in memory 0.294 | sl/labelled vs tree 6560.000 | sl/hit rate vs tree 0.491 | sl/labelled vs pool 13719.000 | sl/hit rate vs pool 0.200 | sl_fire_loss 0.402 | sl_fire_acc 0.819 | sl_fire_p_mean 0.293
+one side lost 0.640 | both lost 0.041 | draw, time ran out 0.312 | draw, missiles spent 0.006 | shot down 0.361 | flew out of limits 0.000 | fight length (s) 208.877 | launches per aircraft 2.184 | hits per launch 0.165 | launch range (km) 30.540 | over 9 g 0.004 | fights 10827.000 | red wins vs tree 0.923 | red wins vs pool 0.323 | red lost vs pool 0.231 | 99 0.896 | 19 0.839 | 15 0.868 | 10 0.574 | 25 0.139 | 49 0.231 | 49 0.466 | 0 0.345 | 5 0.497 | pool size 9.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 7/50 episodes, total num timesteps 19200000/120000000, FPS 5462.
+
+average episode rewards is 56.35813831185906
+sl/labelled launches 21574.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.276 | sl/hit rate in memory 0.275 | sl/labelled vs tree 6573.000 | sl/hit rate vs tree 0.469 | sl/labelled vs pool 15001.000 | sl/hit rate vs pool 0.192 | sl_fire_loss 0.402 | sl_fire_acc 0.819 | sl_fire_p_mean 0.274
+one side lost 0.601 | both lost 0.034 | draw, time ran out 0.357 | draw, missiles spent 0.007 | shot down 0.335 | flew out of limits 0.000 | fight length (s) 215.467 | launches per aircraft 2.215 | hits per launch 0.151 | launch range (km) 30.441 | over 9 g 0.004 | fights 11409.000 | red wins vs tree 0.904 | red wins vs pool 0.313 | red lost vs pool 0.198 | 99 0.906 | 19 0.851 | 15 0.866 | 10 0.571 | 25 0.104 | 49 0.213 | 49 0.438 | 0 0.328 | 5 0.508 | pool size 9.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 8/50 episodes, total num timesteps 21600000/120000000, FPS 5664.
+
+average episode rewards is 59.596521115394964
+sl/labelled launches 21602.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.278 | sl/hit rate in memory 0.279 | sl/labelled vs tree 6660.000 | sl/hit rate vs tree 0.462 | sl/labelled vs pool 14942.000 | sl/hit rate vs pool 0.196 | sl_fire_loss 0.391 | sl_fire_acc 0.825 | sl_fire_p_mean 0.279
+one side lost 0.612 | both lost 0.044 | draw, time ran out 0.336 | draw, missiles spent 0.009 | shot down 0.350 | flew out of limits 0.000 | fight length (s) 212.213 | launches per aircraft 2.235 | hits per launch 0.157 | launch range (km) 30.322 | over 9 g 0.004 | fights 11153.000 | red wins vs tree 0.904 | red wins vs pool 0.320 | red lost vs pool 0.218 | 99 0.913 | 19 0.837 | 15 0.871 | 10 0.583 | 25 0.122 | 49 0.250 | 49 0.482 | 0 0.355 | 5 0.422 | pool size 9.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 9/50 episodes, total num timesteps 24000000/120000000, FPS 5841.
+
+average episode rewards is 56.0077621945841
+sl/labelled launches 21422.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.281 | sl/hit rate in memory 0.281 | sl/labelled vs tree 6789.000 | sl/hit rate vs tree 0.463 | sl/labelled vs pool 14633.000 | sl/hit rate vs pool 0.197 | sl_fire_loss 0.400 | sl_fire_acc 0.823 | sl_fire_p_mean 0.280
+one side lost 0.606 | both lost 0.045 | draw, time ran out 0.343 | draw, missiles spent 0.007 | shot down 0.348 | flew out of limits 0.000 | fight length (s) 212.707 | launches per aircraft 2.227 | hits per launch 0.156 | launch range (km) 30.516 | over 9 g 0.004 | fights 11337.000 | red wins vs tree 0.901 | red wins vs pool 0.309 | red lost vs pool 0.221 | 99 0.904 | 19 0.835 | 15 0.873 | 10 0.565 | 25 0.127 | 49 0.253 | 49 0.488 | 0 0.352 | 5 0.415 | pool size 9.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 10/50 episodes, total num timesteps 26400000/120000000, FPS 5980.
+
+average episode rewards is 55.46594669918133
+sl/labelled launches 21997.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.277 | sl/hit rate in memory 0.278 | sl/labelled vs tree 6896.000 | sl/hit rate vs tree 0.464 | sl/labelled vs pool 15101.000 | sl/hit rate vs pool 0.192 | sl_fire_loss 0.390 | sl_fire_acc 0.825 | sl_fire_p_mean 0.279
+one side lost 0.617 | both lost 0.045 | draw, time ran out 0.326 | draw, missiles spent 0.012 | shot down 0.353 | flew out of limits 0.000 | fight length (s) 210.737 | launches per aircraft 2.225 | hits per launch 0.159 | launch range (km) 30.305 | over 9 g 0.004 | fights 11482.000 | red wins vs tree 0.905 | red wins vs pool 0.309 | red lost vs pool 0.233 | 99 0.906 | 19 0.825 | 15 0.845 | 10 0.562 | 25 0.105 | 49 0.266 | 49 0.461 | 0 0.364 | 5 0.390 | pool size 9.000
+league: + self/10 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_10/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 11/50 episodes, total num timesteps 28800000/120000000, FPS 5948.
+
+average episode rewards is 57.71606586559857
+sl/labelled launches 23290.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.262 | sl/hit rate in memory 0.258 | sl/labelled vs tree 6825.000 | sl/hit rate vs tree 0.463 | sl/labelled vs pool 16465.000 | sl/hit rate vs pool 0.178 | sl_fire_loss 0.379 | sl_fire_acc 0.830 | sl_fire_p_mean 0.257
+one side lost 0.611 | both lost 0.045 | draw, time ran out 0.328 | draw, missiles spent 0.017 | shot down 0.351 | flew out of limits 0.000 | fight length (s) 210.816 | launches per aircraft 2.258 | hits per launch 0.155 | launch range (km) 30.207 | over 9 g 0.005 | fights 11235.000 | red wins vs tree 0.909 | red wins vs pool 0.318 | red lost vs pool 0.212 | 99 0.903 | 19 0.789 | 15 0.844 | 10 0.568 | 25 0.121 | 49 0.291 | 49 0.457 | 0 0.384 | 5 0.419 | 10 0.501 | pool size 10.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 12/50 episodes, total num timesteps 31200000/120000000, FPS 5801.
+
+average episode rewards is 60.81064886149632
+sl/labelled launches 22184.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.287 | sl/hit rate in memory 0.289 | sl/labelled vs tree 6587.000 | sl/hit rate vs tree 0.499 | sl/labelled vs pool 15597.000 | sl/hit rate vs pool 0.198 | sl_fire_loss 0.406 | sl_fire_acc 0.817 | sl_fire_p_mean 0.288
+one side lost 0.616 | both lost 0.044 | draw, time ran out 0.326 | draw, missiles spent 0.013 | shot down 0.352 | flew out of limits 0.000 | fight length (s) 210.717 | launches per aircraft 2.245 | hits per launch 0.157 | launch range (km) 30.296 | over 9 g 0.004 | fights 11682.000 | red wins vs tree 0.903 | red wins vs pool 0.326 | red lost vs pool 0.213 | 99 0.907 | 19 0.779 | 15 0.857 | 10 0.550 | 25 0.126 | 49 0.259 | 49 0.459 | 0 0.370 | 5 0.417 | 10 0.501 | pool size 10.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 13/50 episodes, total num timesteps 33600000/120000000, FPS 5593.
+
+average episode rewards is 61.6388668255229
+sl/labelled launches 23128.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.273 | sl/hit rate in memory 0.269 | sl/labelled vs tree 6656.000 | sl/hit rate vs tree 0.471 | sl/labelled vs pool 16472.000 | sl/hit rate vs pool 0.193 | sl_fire_loss 0.407 | sl_fire_acc 0.817 | sl_fire_p_mean 0.269
+one side lost 0.635 | both lost 0.041 | draw, time ran out 0.313 | draw, missiles spent 0.011 | shot down 0.359 | flew out of limits 0.000 | fight length (s) 207.248 | launches per aircraft 2.244 | hits per launch 0.160 | launch range (km) 30.010 | over 9 g 0.005 | fights 11331.000 | red wins vs tree 0.905 | red wins vs pool 0.353 | red lost vs pool 0.208 | 99 0.905 | 19 0.805 | 15 0.858 | 10 0.556 | 25 0.143 | 49 0.294 | 49 0.492 | 0 0.383 | 5 0.476 | 10 0.382 | pool size 10.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 14/50 episodes, total num timesteps 36000000/120000000, FPS 5585.
+
+average episode rewards is 65.12386810182812
+sl/labelled launches 24312.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.274 | sl/hit rate in memory 0.275 | sl/labelled vs tree 6879.000 | sl/hit rate vs tree 0.478 | sl/labelled vs pool 17433.000 | sl/hit rate vs pool 0.193 | sl_fire_loss 0.401 | sl_fire_acc 0.818 | sl_fire_p_mean 0.275
+one side lost 0.635 | both lost 0.042 | draw, time ran out 0.311 | draw, missiles spent 0.012 | shot down 0.359 | flew out of limits 0.000 | fight length (s) 208.693 | launches per aircraft 2.254 | hits per launch 0.160 | launch range (km) 30.059 | over 9 g 0.004 | fights 11706.000 | red wins vs tree 0.903 | red wins vs pool 0.362 | red lost vs pool 0.200 | 99 0.908 | 19 0.807 | 15 0.866 | 10 0.590 | 25 0.141 | 49 0.311 | 49 0.486 | 0 0.383 | 5 0.416 | 10 0.419 | pool size 10.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 15/50 episodes, total num timesteps 38400000/120000000, FPS 5640.
+
+average episode rewards is 62.91050583657587
+sl/labelled launches 22849.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.286 | sl/hit rate in memory 0.290 | sl/labelled vs tree 6714.000 | sl/hit rate vs tree 0.477 | sl/labelled vs pool 16135.000 | sl/hit rate vs pool 0.206 | sl_fire_loss 0.395 | sl_fire_acc 0.824 | sl_fire_p_mean 0.293
+one side lost 0.632 | both lost 0.052 | draw, time ran out 0.306 | draw, missiles spent 0.011 | shot down 0.367 | flew out of limits 0.000 | fight length (s) 206.827 | launches per aircraft 2.222 | hits per launch 0.165 | launch range (km) 30.274 | over 9 g 0.004 | fights 11565.000 | red wins vs tree 0.905 | red wins vs pool 0.349 | red lost vs pool 0.223 | 99 0.899 | 19 0.811 | 15 0.870 | 10 0.600 | 25 0.161 | 49 0.309 | 49 0.482 | 0 0.370 | 5 0.439 | 10 0.395 | pool size 10.000
+league: + self/15 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_15/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 16/50 episodes, total num timesteps 40800000/120000000, FPS 5744.
+
+average episode rewards is 63.83097863542385
+sl/labelled launches 22435.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.291 | sl/hit rate in memory 0.291 | sl/labelled vs tree 6557.000 | sl/hit rate vs tree 0.485 | sl/labelled vs pool 15878.000 | sl/hit rate vs pool 0.212 | sl_fire_loss 0.407 | sl_fire_acc 0.813 | sl_fire_p_mean 0.291
+one side lost 0.633 | both lost 0.046 | draw, time ran out 0.311 | draw, missiles spent 0.010 | shot down 0.363 | flew out of limits 0.000 | fight length (s) 207.432 | launches per aircraft 2.232 | hits per launch 0.162 | launch range (km) 30.171 | over 9 g 0.004 | fights 11608.000 | red wins vs tree 0.906 | red wins vs pool 0.354 | red lost vs pool 0.215 | 99 0.907 | 19 0.835 | 15 0.862 | 10 0.572 | 25 0.144 | 49 0.310 | 49 0.473 | 0 0.387 | 5 0.454 | 10 0.409 | 15 0.506 | pool size 11.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 17/50 episodes, total num timesteps 43200000/120000000, FPS 5824.
+
+average episode rewards is 61.97342811204197
+sl/labelled launches 23012.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.289 | sl/hit rate in memory 0.289 | sl/labelled vs tree 6601.000 | sl/hit rate vs tree 0.500 | sl/labelled vs pool 16411.000 | sl/hit rate vs pool 0.205 | sl_fire_loss 0.413 | sl_fire_acc 0.810 | sl_fire_p_mean 0.291
+one side lost 0.637 | both lost 0.048 | draw, time ran out 0.304 | draw, missiles spent 0.011 | shot down 0.366 | flew out of limits 0.000 | fight length (s) 205.488 | launches per aircraft 2.224 | hits per launch 0.165 | launch range (km) 29.796 | over 9 g 0.005 | fights 11817.000 | red wins vs tree 0.905 | red wins vs pool 0.353 | red lost vs pool 0.218 | 99 0.905 | 19 0.859 | 15 0.868 | 10 0.569 | 25 0.145 | 49 0.334 | 49 0.503 | 0 0.399 | 5 0.436 | 10 0.357 | 15 0.511 | pool size 11.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 18/50 episodes, total num timesteps 45600000/120000000, FPS 5894.
+
+average episode rewards is 63.82923348165561
+sl/labelled launches 23028.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.300 | sl/hit rate in memory 0.302 | sl/labelled vs tree 6604.000 | sl/hit rate vs tree 0.493 | sl/labelled vs pool 16424.000 | sl/hit rate vs pool 0.222 | sl_fire_loss 0.415 | sl_fire_acc 0.811 | sl_fire_p_mean 0.301
+one side lost 0.643 | both lost 0.057 | draw, time ran out 0.293 | draw, missiles spent 0.007 | shot down 0.379 | flew out of limits 0.000 | fight length (s) 203.448 | launches per aircraft 2.156 | hits per launch 0.176 | launch range (km) 29.822 | over 9 g 0.004 | fights 11911.000 | red wins vs tree 0.891 | red wins vs pool 0.366 | red lost vs pool 0.236 | 99 0.908 | 19 0.858 | 15 0.878 | 10 0.591 | 25 0.146 | 49 0.333 | 49 0.492 | 0 0.414 | 5 0.485 | 10 0.409 | 15 0.424 | pool size 11.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 19/50 episodes, total num timesteps 48000000/120000000, FPS 5960.
+
+average episode rewards is 67.73067541424847
+sl/labelled launches 23045.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.305 | sl/hit rate in memory 0.305 | sl/labelled vs tree 6942.000 | sl/hit rate vs tree 0.491 | sl/labelled vs pool 16103.000 | sl/hit rate vs pool 0.225 | sl_fire_loss 0.418 | sl_fire_acc 0.810 | sl_fire_p_mean 0.305
+one side lost 0.661 | both lost 0.055 | draw, time ran out 0.275 | draw, missiles spent 0.009 | shot down 0.386 | flew out of limits 0.000 | fight length (s) 200.170 | launches per aircraft 2.147 | hits per launch 0.180 | launch range (km) 29.966 | over 9 g 0.004 | fights 11889.000 | red wins vs tree 0.903 | red wins vs pool 0.375 | red lost vs pool 0.239 | 99 0.903 | 19 0.857 | 15 0.887 | 10 0.587 | 25 0.158 | 49 0.353 | 49 0.512 | 0 0.391 | 5 0.474 | 10 0.429 | 15 0.475 | pool size 11.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 20/50 episodes, total num timesteps 50400000/120000000, FPS 6031.
+
+average episode rewards is 63.526409798417966
+sl/labelled launches 23022.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.295 | sl/hit rate in memory 0.296 | sl/labelled vs tree 6923.000 | sl/hit rate vs tree 0.483 | sl/labelled vs pool 16099.000 | sl/hit rate vs pool 0.215 | sl_fire_loss 0.399 | sl_fire_acc 0.818 | sl_fire_p_mean 0.296
+one side lost 0.653 | both lost 0.053 | draw, time ran out 0.284 | draw, missiles spent 0.010 | shot down 0.379 | flew out of limits 0.000 | fight length (s) 202.679 | launches per aircraft 2.204 | hits per launch 0.172 | launch range (km) 29.902 | over 9 g 0.005 | fights 11757.000 | red wins vs tree 0.894 | red wins vs pool 0.364 | red lost vs pool 0.237 | 99 0.899 | 19 0.854 | 15 0.877 | 10 0.588 | 25 0.135 | 49 0.333 | 49 0.519 | 0 0.408 | 5 0.469 | 10 0.398 | 15 0.461 | pool size 11.000
+league: + self/20 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_20/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 21/50 episodes, total num timesteps 52800000/120000000, FPS 5995.
+
+average episode rewards is 64.41802999318337
+sl/labelled launches 23758.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.283 | sl/hit rate in memory 0.282 | sl/labelled vs tree 6915.000 | sl/hit rate vs tree 0.471 | sl/labelled vs pool 16843.000 | sl/hit rate vs pool 0.205 | sl_fire_loss 0.402 | sl_fire_acc 0.818 | sl_fire_p_mean 0.282
+one side lost 0.655 | both lost 0.041 | draw, time ran out 0.295 | draw, missiles spent 0.009 | shot down 0.369 | flew out of limits 0.000 | fight length (s) 204.138 | launches per aircraft 2.189 | hits per launch 0.168 | launch range (km) 29.912 | over 9 g 0.005 | fights 11736.000 | red wins vs tree 0.900 | red wins vs pool 0.373 | red lost vs pool 0.215 | 99 0.906 | 19 0.850 | 15 0.888 | 10 0.611 | 25 0.136 | 49 0.335 | 49 0.520 | 0 0.414 | 5 0.500 | 10 0.413 | 15 0.442 | 20 0.501 | pool size 12.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 22/50 episodes, total num timesteps 55200000/120000000, FPS 5883.
+
+average episode rewards is 71.52183057121225
+sl/labelled launches 24697.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.286 | sl/hit rate in memory 0.289 | sl/labelled vs tree 6831.000 | sl/hit rate vs tree 0.485 | sl/labelled vs pool 17866.000 | sl/hit rate vs pool 0.210 | sl_fire_loss 0.418 | sl_fire_acc 0.810 | sl_fire_p_mean 0.288
+one side lost 0.664 | both lost 0.038 | draw, time ran out 0.289 | draw, missiles spent 0.008 | shot down 0.370 | flew out of limits 0.000 | fight length (s) 203.932 | launches per aircraft 2.203 | hits per launch 0.168 | launch range (km) 29.924 | over 9 g 0.005 | fights 11887.000 | red wins vs tree 0.909 | red wins vs pool 0.408 | red lost vs pool 0.191 | 99 0.907 | 19 0.854 | 15 0.879 | 10 0.577 | 25 0.149 | 49 0.396 | 49 0.550 | 0 0.451 | 5 0.515 | 10 0.441 | 15 0.500 | 20 0.526 | pool size 12.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 23/50 episodes, total num timesteps 57600000/120000000, FPS 5769.
+
+average episode rewards is 72.18147545197498
+sl/labelled launches 24971.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.278 | sl/hit rate in memory 0.276 | sl/labelled vs tree 6937.000 | sl/hit rate vs tree 0.477 | sl/labelled vs pool 18034.000 | sl/hit rate vs pool 0.201 | sl_fire_loss 0.409 | sl_fire_acc 0.813 | sl_fire_p_mean 0.276
+one side lost 0.663 | both lost 0.036 | draw, time ran out 0.293 | draw, missiles spent 0.009 | shot down 0.367 | flew out of limits 0.000 | fight length (s) 202.959 | launches per aircraft 2.236 | hits per launch 0.164 | launch range (km) 29.891 | over 9 g 0.005 | fights 11671.000 | red wins vs tree 0.921 | red wins vs pool 0.401 | red lost vs pool 0.189 | 99 0.910 | 19 0.863 | 15 0.864 | 10 0.576 | 25 0.148 | 49 0.429 | 49 0.562 | 0 0.451 | 5 0.493 | 10 0.420 | 15 0.504 | 20 0.442 | pool size 12.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 24/50 episodes, total num timesteps 60000000/120000000, FPS 5766.
+
+average episode rewards is 65.98409053632935
+sl/labelled launches 24660.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.289 | sl/hit rate in memory 0.293 | sl/labelled vs tree 7262.000 | sl/hit rate vs tree 0.460 | sl/labelled vs pool 17398.000 | sl/hit rate vs pool 0.218 | sl_fire_loss 0.397 | sl_fire_acc 0.817 | sl_fire_p_mean 0.295
+one side lost 0.652 | both lost 0.050 | draw, time ran out 0.291 | draw, missiles spent 0.007 | shot down 0.376 | flew out of limits 0.000 | fight length (s) 203.405 | launches per aircraft 2.205 | hits per launch 0.170 | launch range (km) 29.843 | over 9 g 0.004 | fights 12194.000 | red wins vs tree 0.909 | red wins vs pool 0.381 | red lost vs pool 0.219 | 99 0.907 | 19 0.867 | 15 0.883 | 10 0.596 | 25 0.158 | 49 0.358 | 49 0.531 | 0 0.440 | 5 0.500 | 10 0.430 | 15 0.462 | 20 0.397 | pool size 12.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 25/50 episodes, total num timesteps 62400000/120000000, FPS 5791.
+
+average episode rewards is 68.94293889917522
+sl/labelled launches 22828.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.309 | sl/hit rate in memory 0.314 | sl/labelled vs tree 6878.000 | sl/hit rate vs tree 0.503 | sl/labelled vs pool 15950.000 | sl/hit rate vs pool 0.226 | sl_fire_loss 0.416 | sl_fire_acc 0.809 | sl_fire_p_mean 0.313
+one side lost 0.683 | both lost 0.045 | draw, time ran out 0.265 | draw, missiles spent 0.007 | shot down 0.386 | flew out of limits 0.000 | fight length (s) 198.888 | launches per aircraft 2.146 | hits per launch 0.180 | launch range (km) 30.064 | over 9 g 0.004 | fights 11882.000 | red wins vs tree 0.916 | red wins vs pool 0.386 | red lost vs pool 0.244 | 99 0.906 | 19 0.871 | 15 0.896 | 10 0.614 | 25 0.151 | 49 0.356 | 49 0.542 | 0 0.445 | 5 0.483 | 10 0.420 | 15 0.488 | 20 0.389 | pool size 12.000
+league: + self/25 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_25/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 26/50 episodes, total num timesteps 64800000/120000000, FPS 5757.
+
+average episode rewards is 67.61216227381641
+sl/labelled launches 23964.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.300 | sl/hit rate in memory 0.296 | sl/labelled vs tree 6704.000 | sl/hit rate vs tree 0.498 | sl/labelled vs pool 17260.000 | sl/hit rate vs pool 0.223 | sl_fire_loss 0.409 | sl_fire_acc 0.815 | sl_fire_p_mean 0.294
+one side lost 0.672 | both lost 0.048 | draw, time ran out 0.272 | draw, missiles spent 0.008 | shot down 0.383 | flew out of limits 0.000 | fight length (s) 199.568 | launches per aircraft 2.151 | hits per launch 0.178 | launch range (km) 29.858 | over 9 g 0.004 | fights 12103.000 | red wins vs tree 0.916 | red wins vs pool 0.393 | red lost vs pool 0.231 | 99 0.911 | 19 0.869 | 15 0.899 | 10 0.608 | 25 0.137 | 49 0.368 | 49 0.558 | 0 0.452 | 5 0.540 | 10 0.462 | 15 0.483 | 20 0.394 | 25 0.498 | pool size 13.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 27/50 episodes, total num timesteps 67200000/120000000, FPS 5755.
+
+average episode rewards is 68.88081275295283
+sl/labelled launches 24142.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.302 | sl/hit rate in memory 0.304 | sl/labelled vs tree 6693.000 | sl/hit rate vs tree 0.490 | sl/labelled vs pool 17449.000 | sl/hit rate vs pool 0.229 | sl_fire_loss 0.408 | sl_fire_acc 0.816 | sl_fire_p_mean 0.301
+one side lost 0.675 | both lost 0.051 | draw, time ran out 0.265 | draw, missiles spent 0.009 | shot down 0.388 | flew out of limits 0.000 | fight length (s) 199.029 | launches per aircraft 2.147 | hits per launch 0.181 | launch range (km) 29.644 | over 9 g 0.004 | fights 12107.000 | red wins vs tree 0.907 | red wins vs pool 0.402 | red lost vs pool 0.236 | 99 0.910 | 19 0.852 | 15 0.886 | 10 0.591 | 25 0.157 | 49 0.407 | 49 0.567 | 0 0.468 | 5 0.511 | 10 0.488 | 15 0.495 | 20 0.426 | 25 0.502 | pool size 13.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 28/50 episodes, total num timesteps 69600000/120000000, FPS 5742.
+
+average episode rewards is 75.42920755339325
+sl/labelled launches 24517.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.303 | sl/hit rate in memory 0.302 | sl/labelled vs tree 7004.000 | sl/hit rate vs tree 0.503 | sl/labelled vs pool 17513.000 | sl/hit rate vs pool 0.223 | sl_fire_loss 0.421 | sl_fire_acc 0.807 | sl_fire_p_mean 0.303
+one side lost 0.687 | both lost 0.039 | draw, time ran out 0.266 | draw, missiles spent 0.008 | shot down 0.383 | flew out of limits 0.000 | fight length (s) 198.287 | launches per aircraft 2.160 | hits per launch 0.177 | launch range (km) 29.774 | over 9 g 0.004 | fights 12127.000 | red wins vs tree 0.919 | red wins vs pool 0.420 | red lost vs pool 0.206 | 99 0.918 | 19 0.862 | 15 0.880 | 10 0.591 | 25 0.169 | 49 0.409 | 49 0.594 | 0 0.495 | 5 0.518 | 10 0.501 | 15 0.512 | 20 0.434 | 25 0.473 | pool size 13.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 29/50 episodes, total num timesteps 72000000/120000000, FPS 5737.
+
+average episode rewards is 77.37254234402928
+sl/labelled launches 25123.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.288 | sl/hit rate in memory 0.284 | sl/labelled vs tree 6749.000 | sl/hit rate vs tree 0.494 | sl/labelled vs pool 18374.000 | sl/hit rate vs pool 0.213 | sl_fire_loss 0.412 | sl_fire_acc 0.814 | sl_fire_p_mean 0.283
+one side lost 0.682 | both lost 0.038 | draw, time ran out 0.272 | draw, missiles spent 0.008 | shot down 0.379 | flew out of limits 0.000 | fight length (s) 200.740 | launches per aircraft 2.165 | hits per launch 0.175 | launch range (km) 29.884 | over 9 g 0.004 | fights 11749.000 | red wins vs tree 0.913 | red wins vs pool 0.436 | red lost vs pool 0.186 | 99 0.914 | 19 0.865 | 15 0.879 | 10 0.627 | 25 0.164 | 49 0.429 | 49 0.597 | 0 0.481 | 5 0.563 | 10 0.494 | 15 0.566 | 20 0.442 | 25 0.442 | pool size 13.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 30/50 episodes, total num timesteps 74400000/120000000, FPS 5727.
+
+average episode rewards is 81.97900305860958
+sl/labelled launches 25341.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.300 | sl/hit rate in memory 0.304 | sl/labelled vs tree 6711.000 | sl/hit rate vs tree 0.516 | sl/labelled vs pool 18630.000 | sl/hit rate vs pool 0.223 | sl_fire_loss 0.410 | sl_fire_acc 0.812 | sl_fire_p_mean 0.305
+one side lost 0.675 | both lost 0.041 | draw, time ran out 0.276 | draw, missiles spent 0.008 | shot down 0.378 | flew out of limits 0.000 | fight length (s) 201.356 | launches per aircraft 2.163 | hits per launch 0.175 | launch range (km) 30.016 | over 9 g 0.004 | fights 12097.000 | red wins vs tree 0.920 | red wins vs pool 0.442 | red lost vs pool 0.173 | 99 0.921 | 19 0.865 | 15 0.894 | 10 0.609 | 25 0.175 | 49 0.457 | 49 0.602 | 0 0.459 | 5 0.581 | 10 0.515 | 15 0.570 | 20 0.496 | 25 0.471 | pool size 13.000
+league: + self/30 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_30/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 31/50 episodes, total num timesteps 76800000/120000000, FPS 5672.
+
+average episode rewards is 85.70067686136876
+sl/labelled launches 25000.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.307 | sl/hit rate in memory 0.309 | sl/labelled vs tree 6688.000 | sl/hit rate vs tree 0.506 | sl/labelled vs pool 18312.000 | sl/hit rate vs pool 0.234 | sl_fire_loss 0.420 | sl_fire_acc 0.808 | sl_fire_p_mean 0.308
+one side lost 0.692 | both lost 0.039 | draw, time ran out 0.262 | draw, missiles spent 0.007 | shot down 0.385 | flew out of limits 0.000 | fight length (s) 199.583 | launches per aircraft 2.144 | hits per launch 0.180 | launch range (km) 30.250 | over 9 g 0.004 | fights 11967.000 | red wins vs tree 0.925 | red wins vs pool 0.468 | red lost vs pool 0.168 | 99 0.922 | 19 0.868 | 15 0.897 | 10 0.603 | 25 0.191 | 49 0.470 | 49 0.621 | 0 0.541 | 5 0.602 | 10 0.519 | 15 0.587 | 20 0.515 | 25 0.497 | 30 0.503 | pool size 14.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 32/50 episodes, total num timesteps 79200000/120000000, FPS 5673.
+
+average episode rewards is 78.05401375196753
+sl/labelled launches 25535.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.294 | sl/hit rate in memory 0.290 | sl/labelled vs tree 6981.000 | sl/hit rate vs tree 0.482 | sl/labelled vs pool 18554.000 | sl/hit rate vs pool 0.224 | sl_fire_loss 0.413 | sl_fire_acc 0.812 | sl_fire_p_mean 0.290
+one side lost 0.687 | both lost 0.036 | draw, time ran out 0.268 | draw, missiles spent 0.008 | shot down 0.380 | flew out of limits 0.000 | fight length (s) 199.474 | launches per aircraft 2.142 | hits per launch 0.177 | launch range (km) 30.491 | over 9 g 0.004 | fights 12071.000 | red wins vs tree 0.921 | red wins vs pool 0.443 | red lost vs pool 0.185 | 99 0.923 | 19 0.859 | 15 0.887 | 10 0.578 | 25 0.186 | 49 0.455 | 49 0.615 | 0 0.535 | 5 0.597 | 10 0.536 | 15 0.544 | 20 0.475 | 25 0.489 | 30 0.485 | pool size 14.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 33/50 episodes, total num timesteps 81600000/120000000, FPS 5675.
+
+average episode rewards is 82.39844460991148
+sl/labelled launches 25948.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.294 | sl/hit rate in memory 0.297 | sl/labelled vs tree 6967.000 | sl/hit rate vs tree 0.488 | sl/labelled vs pool 18981.000 | sl/hit rate vs pool 0.224 | sl_fire_loss 0.406 | sl_fire_acc 0.814 | sl_fire_p_mean 0.295
+one side lost 0.692 | both lost 0.034 | draw, time ran out 0.265 | draw, missiles spent 0.009 | shot down 0.380 | flew out of limits 0.000 | fight length (s) 199.396 | launches per aircraft 2.143 | hits per launch 0.178 | launch range (km) 30.448 | over 9 g 0.004 | fights 12087.000 | red wins vs tree 0.911 | red wins vs pool 0.466 | red lost vs pool 0.169 | 99 0.927 | 19 0.853 | 15 0.880 | 10 0.596 | 25 0.171 | 49 0.521 | 49 0.626 | 0 0.517 | 5 0.643 | 10 0.551 | 15 0.596 | 20 0.484 | 25 0.512 | 30 0.473 | pool size 14.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 34/50 episodes, total num timesteps 84000000/120000000, FPS 5653.
+
+average episode rewards is 88.42802877232684
+sl/labelled launches 25787.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.315 | sl/hit rate in memory 0.321 | sl/labelled vs tree 6841.000 | sl/hit rate vs tree 0.515 | sl/labelled vs pool 18946.000 | sl/hit rate vs pool 0.243 | sl_fire_loss 0.420 | sl_fire_acc 0.808 | sl_fire_p_mean 0.321
+one side lost 0.712 | both lost 0.038 | draw, time ran out 0.243 | draw, missiles spent 0.007 | shot down 0.394 | flew out of limits 0.000 | fight length (s) 196.868 | launches per aircraft 2.159 | hits per launch 0.183 | launch range (km) 30.275 | over 9 g 0.004 | fights 12373.000 | red wins vs tree 0.928 | red wins vs pool 0.480 | red lost vs pool 0.184 | 99 0.926 | 19 0.870 | 15 0.879 | 10 0.625 | 25 0.161 | 49 0.509 | 49 0.653 | 0 0.518 | 5 0.622 | 10 0.563 | 15 0.618 | 20 0.500 | 25 0.552 | 30 0.448 | pool size 14.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 35/50 episodes, total num timesteps 86400000/120000000, FPS 5634.
+
+average episode rewards is 85.21225419866656
+sl/labelled launches 24407.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.313 | sl/hit rate in memory 0.309 | sl/labelled vs tree 6596.000 | sl/hit rate vs tree 0.513 | sl/labelled vs pool 17811.000 | sl/hit rate vs pool 0.240 | sl_fire_loss 0.414 | sl_fire_acc 0.810 | sl_fire_p_mean 0.309
+one side lost 0.711 | both lost 0.039 | draw, time ran out 0.245 | draw, missiles spent 0.005 | shot down 0.394 | flew out of limits 0.000 | fight length (s) 195.791 | launches per aircraft 2.099 | hits per launch 0.188 | launch range (km) 30.614 | over 9 g 0.004 | fights 11849.000 | red wins vs tree 0.926 | red wins vs pool 0.474 | red lost vs pool 0.187 | 99 0.926 | 19 0.873 | 15 0.876 | 10 0.607 | 25 0.183 | 49 0.536 | 49 0.678 | 0 0.523 | 5 0.652 | 10 0.562 | 15 0.616 | 20 0.532 | 25 0.518 | 30 0.430 | pool size 14.000
+league: + self/35 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_35/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 36/50 episodes, total num timesteps 88800000/120000000, FPS 5588.
+
+average episode rewards is 85.33734456478139
+sl/labelled launches 25901.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.312 | sl/hit rate in memory 0.313 | sl/labelled vs tree 6809.000 | sl/hit rate vs tree 0.511 | sl/labelled vs pool 19092.000 | sl/hit rate vs pool 0.241 | sl_fire_loss 0.417 | sl_fire_acc 0.810 | sl_fire_p_mean 0.311
+one side lost 0.699 | both lost 0.041 | draw, time ran out 0.253 | draw, missiles spent 0.007 | shot down 0.391 | flew out of limits 0.000 | fight length (s) 198.581 | launches per aircraft 2.136 | hits per launch 0.183 | launch range (km) 30.209 | over 9 g 0.004 | fights 12465.000 | red wins vs tree 0.922 | red wins vs pool 0.474 | red lost vs pool 0.178 | 99 0.927 | 19 0.858 | 15 0.884 | 10 0.592 | 25 0.154 | 49 0.543 | 49 0.678 | 0 0.556 | 5 0.657 | 10 0.598 | 15 0.612 | 20 0.521 | 25 0.542 | 30 0.458 | 35 0.496 | pool size 15.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 37/50 episodes, total num timesteps 91200000/120000000, FPS 5566.
+
+average episode rewards is 87.89327449538285
+sl/labelled launches 25122.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.322 | sl/hit rate in memory 0.325 | sl/labelled vs tree 6719.000 | sl/hit rate vs tree 0.530 | sl/labelled vs pool 18403.000 | sl/hit rate vs pool 0.246 | sl_fire_loss 0.425 | sl_fire_acc 0.802 | sl_fire_p_mean 0.326
+one side lost 0.716 | both lost 0.044 | draw, time ran out 0.233 | draw, missiles spent 0.007 | shot down 0.402 | flew out of limits 0.000 | fight length (s) 194.988 | launches per aircraft 2.096 | hits per launch 0.192 | launch range (km) 30.523 | over 9 g 0.004 | fights 12237.000 | red wins vs tree 0.930 | red wins vs pool 0.478 | red lost vs pool 0.195 | 99 0.918 | 19 0.841 | 15 0.874 | 10 0.606 | 25 0.188 | 49 0.552 | 49 0.693 | 0 0.560 | 5 0.655 | 10 0.598 | 15 0.642 | 20 0.546 | 25 0.576 | 30 0.452 | 35 0.517 | pool size 15.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 38/50 episodes, total num timesteps 93600000/120000000, FPS 5553.
+
+average episode rewards is 87.65292179085283
+sl/labelled launches 25171.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.326 | sl/hit rate in memory 0.325 | sl/labelled vs tree 6751.000 | sl/hit rate vs tree 0.532 | sl/labelled vs pool 18420.000 | sl/hit rate vs pool 0.250 | sl_fire_loss 0.441 | sl_fire_acc 0.796 | sl_fire_p_mean 0.325
+one side lost 0.715 | both lost 0.044 | draw, time ran out 0.236 | draw, missiles spent 0.006 | shot down 0.401 | flew out of limits 0.000 | fight length (s) 193.759 | launches per aircraft 2.088 | hits per launch 0.192 | launch range (km) 30.450 | over 9 g 0.004 | fights 12441.000 | red wins vs tree 0.927 | red wins vs pool 0.481 | red lost vs pool 0.190 | 99 0.922 | 19 0.860 | 15 0.882 | 10 0.627 | 25 0.164 | 49 0.549 | 49 0.692 | 0 0.564 | 5 0.674 | 10 0.607 | 15 0.652 | 20 0.553 | 25 0.555 | 30 0.480 | 35 0.459 | pool size 15.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 39/50 episodes, total num timesteps 96000000/120000000, FPS 5557.
+
+average episode rewards is 88.80661103459451
+sl/labelled launches 25880.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.318 | sl/hit rate in memory 0.316 | sl/labelled vs tree 6955.000 | sl/hit rate vs tree 0.513 | sl/labelled vs pool 18925.000 | sl/hit rate vs pool 0.247 | sl_fire_loss 0.427 | sl_fire_acc 0.803 | sl_fire_p_mean 0.317
+one side lost 0.712 | both lost 0.048 | draw, time ran out 0.235 | draw, missiles spent 0.005 | shot down 0.404 | flew out of limits 0.000 | fight length (s) 193.594 | launches per aircraft 2.124 | hits per launch 0.190 | launch range (km) 30.272 | over 9 g 0.004 | fights 12343.000 | red wins vs tree 0.936 | red wins vs pool 0.483 | red lost vs pool 0.188 | 99 0.922 | 19 0.855 | 15 0.883 | 10 0.615 | 25 0.186 | 49 0.526 | 49 0.711 | 0 0.583 | 5 0.676 | 10 0.615 | 15 0.651 | 20 0.551 | 25 0.569 | 30 0.492 | 35 0.513 | pool size 15.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 40/50 episodes, total num timesteps 98400000/120000000, FPS 5557.
+
+average episode rewards is 84.98204374795952
+sl/labelled launches 25610.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.314 | sl/hit rate in memory 0.311 | sl/labelled vs tree 6952.000 | sl/hit rate vs tree 0.514 | sl/labelled vs pool 18658.000 | sl/hit rate vs pool 0.240 | sl_fire_loss 0.415 | sl_fire_acc 0.812 | sl_fire_p_mean 0.313
+one side lost 0.709 | both lost 0.048 | draw, time ran out 0.238 | draw, missiles spent 0.006 | shot down 0.402 | flew out of limits 0.000 | fight length (s) 194.991 | launches per aircraft 2.112 | hits per launch 0.190 | launch range (km) 30.250 | over 9 g 0.004 | fights 12252.000 | red wins vs tree 0.920 | red wins vs pool 0.471 | red lost vs pool 0.198 | 99 0.917 | 19 0.846 | 15 0.891 | 10 0.617 | 25 0.174 | 49 0.520 | 49 0.720 | 0 0.554 | 5 0.681 | 10 0.603 | 15 0.645 | 20 0.567 | 25 0.550 | 30 0.491 | 35 0.477 | pool size 15.000
+league: + self/40 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_40/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35', 'self/40']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 41/50 episodes, total num timesteps 100800000/120000000, FPS 5501.
+
+average episode rewards is 87.81257528306432
+sl/labelled launches 27148.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.305 | sl/hit rate in memory 0.304 | sl/labelled vs tree 7172.000 | sl/hit rate vs tree 0.484 | sl/labelled vs pool 19976.000 | sl/hit rate vs pool 0.241 | sl_fire_loss 0.404 | sl_fire_acc 0.816 | sl_fire_p_mean 0.302
+one side lost 0.709 | both lost 0.047 | draw, time ran out 0.237 | draw, missiles spent 0.007 | shot down 0.401 | flew out of limits 0.000 | fight length (s) 194.571 | launches per aircraft 2.129 | hits per launch 0.189 | launch range (km) 30.377 | over 9 g 0.004 | fights 12453.000 | red wins vs tree 0.924 | red wins vs pool 0.493 | red lost vs pool 0.180 | 99 0.922 | 19 0.824 | 15 0.880 | 10 0.615 | 25 0.189 | 49 0.560 | 49 0.714 | 0 0.594 | 5 0.701 | 10 0.627 | 15 0.656 | 20 0.570 | 25 0.589 | 30 0.522 | 35 0.515 | 40 0.497 | pool size 16.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 42/50 episodes, total num timesteps 103200000/120000000, FPS 5469.
+
+average episode rewards is 86.04041679823176
+sl/labelled launches 25374.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.332 | sl/hit rate in memory 0.337 | sl/labelled vs tree 7052.000 | sl/hit rate vs tree 0.505 | sl/labelled vs pool 18322.000 | sl/hit rate vs pool 0.265 | sl_fire_loss 0.417 | sl_fire_acc 0.810 | sl_fire_p_mean 0.337
+one side lost 0.711 | both lost 0.057 | draw, time ran out 0.225 | draw, missiles spent 0.008 | shot down 0.412 | flew out of limits 0.000 | fight length (s) 192.351 | launches per aircraft 2.096 | hits per launch 0.197 | launch range (km) 30.791 | over 9 g 0.004 | fights 12668.000 | red wins vs tree 0.931 | red wins vs pool 0.471 | red lost vs pool 0.216 | 99 0.925 | 19 0.810 | 15 0.878 | 10 0.602 | 25 0.174 | 49 0.541 | 49 0.717 | 0 0.611 | 5 0.690 | 10 0.624 | 15 0.632 | 20 0.549 | 25 0.602 | 30 0.498 | 35 0.507 | 40 0.505 | pool size 16.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 43/50 episodes, total num timesteps 105600000/120000000, FPS 5472.
+
+average episode rewards is 87.07183212267958
+sl/labelled launches 25163.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.332 | sl/hit rate in memory 0.327 | sl/labelled vs tree 6879.000 | sl/hit rate vs tree 0.521 | sl/labelled vs pool 18284.000 | sl/hit rate vs pool 0.261 | sl_fire_loss 0.436 | sl_fire_acc 0.796 | sl_fire_p_mean 0.326
+one side lost 0.720 | both lost 0.057 | draw, time ran out 0.218 | draw, missiles spent 0.005 | shot down 0.417 | flew out of limits 0.000 | fight length (s) 189.703 | launches per aircraft 2.064 | hits per launch 0.202 | launch range (km) 30.796 | over 9 g 0.004 | fights 12390.000 | red wins vs tree 0.929 | red wins vs pool 0.481 | red lost vs pool 0.217 | 99 0.927 | 19 0.827 | 15 0.878 | 10 0.593 | 25 0.185 | 49 0.538 | 49 0.714 | 0 0.614 | 5 0.701 | 10 0.626 | 15 0.667 | 20 0.578 | 25 0.606 | 30 0.534 | 35 0.516 | 40 0.441 | pool size 16.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 44/50 episodes, total num timesteps 108000000/120000000, FPS 5488.
+
+average episode rewards is 91.68564736289476
+sl/labelled launches 27856.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.303 | sl/hit rate in memory 0.297 | sl/labelled vs tree 6951.000 | sl/hit rate vs tree 0.492 | sl/labelled vs pool 20905.000 | sl/hit rate vs pool 0.240 | sl_fire_loss 0.418 | sl_fire_acc 0.806 | sl_fire_p_mean 0.298
+one side lost 0.717 | both lost 0.048 | draw, time ran out 0.228 | draw, missiles spent 0.008 | shot down 0.406 | flew out of limits 0.000 | fight length (s) 194.576 | launches per aircraft 2.164 | hits per launch 0.188 | launch range (km) 30.320 | over 9 g 0.004 | fights 12381.000 | red wins vs tree 0.917 | red wins vs pool 0.517 | red lost vs pool 0.171 | 99 0.929 | 19 0.826 | 15 0.875 | 10 0.593 | 25 0.181 | 49 0.539 | 49 0.719 | 0 0.617 | 5 0.695 | 10 0.667 | 15 0.716 | 20 0.609 | 25 0.646 | 30 0.591 | 35 0.544 | 40 0.498 | pool size 16.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 45/50 episodes, total num timesteps 110400000/120000000, FPS 5471.
+
+average episode rewards is 90.5549084858569
+sl/labelled launches 28570.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.283 | sl/hit rate in memory 0.278 | sl/labelled vs tree 7103.000 | sl/hit rate vs tree 0.468 | sl/labelled vs pool 21467.000 | sl/hit rate vs pool 0.222 | sl_fire_loss 0.402 | sl_fire_acc 0.818 | sl_fire_p_mean 0.279
+one side lost 0.707 | both lost 0.041 | draw, time ran out 0.240 | draw, missiles spent 0.011 | shot down 0.395 | flew out of limits 0.000 | fight length (s) 196.226 | launches per aircraft 2.177 | hits per launch 0.181 | launch range (km) 30.650 | over 9 g 0.004 | fights 12020.000 | red wins vs tree 0.915 | red wins vs pool 0.510 | red lost vs pool 0.157 | 99 0.927 | 19 0.794 | 15 0.863 | 10 0.560 | 25 0.203 | 49 0.571 | 49 0.741 | 0 0.641 | 5 0.703 | 10 0.650 | 15 0.703 | 20 0.634 | 25 0.644 | 30 0.574 | 35 0.556 | 40 0.493 | pool size 16.000
+league: + self/45 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_45/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35', 'self/40', 'self/45']
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 46/50 episodes, total num timesteps 112800000/120000000, FPS 5422.
+
+average episode rewards is 93.34688022950036
+sl/labelled launches 27137.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.312 | sl/hit rate in memory 0.323 | sl/labelled vs tree 7238.000 | sl/hit rate vs tree 0.484 | sl/labelled vs pool 19899.000 | sl/hit rate vs pool 0.250 | sl_fire_loss 0.401 | sl_fire_acc 0.817 | sl_fire_p_mean 0.320
+one side lost 0.694 | both lost 0.051 | draw, time ran out 0.246 | draw, missiles spent 0.010 | shot down 0.398 | flew out of limits 0.000 | fight length (s) 197.000 | launches per aircraft 2.179 | hits per launch 0.183 | launch range (km) 30.788 | over 9 g 0.004 | fights 12549.000 | red wins vs tree 0.916 | red wins vs pool 0.499 | red lost vs pool 0.160 | 99 0.922 | 19 0.767 | 15 0.833 | 10 0.551 | 25 0.191 | 49 0.564 | 49 0.726 | 0 0.659 | 5 0.712 | 10 0.646 | 15 0.695 | 20 0.646 | 25 0.636 | 30 0.574 | 35 0.547 | 40 0.516 | 45 0.503 | pool size 17.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 47/50 episodes, total num timesteps 115200000/120000000, FPS 5417.
+
+average episode rewards is 91.76419144538082
+sl/labelled launches 27469.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.314 | sl/hit rate in memory 0.312 | sl/labelled vs tree 7110.000 | sl/hit rate vs tree 0.510 | sl/labelled vs pool 20359.000 | sl/hit rate vs pool 0.246 | sl_fire_loss 0.428 | sl_fire_acc 0.802 | sl_fire_p_mean 0.313
+one side lost 0.718 | both lost 0.055 | draw, time ran out 0.218 | draw, missiles spent 0.010 | shot down 0.414 | flew out of limits 0.000 | fight length (s) 190.649 | launches per aircraft 2.153 | hits per launch 0.192 | launch range (km) 30.891 | over 9 g 0.004 | fights 12578.000 | red wins vs tree 0.924 | red wins vs pool 0.504 | red lost vs pool 0.189 | 99 0.919 | 19 0.775 | 15 0.814 | 10 0.557 | 25 0.187 | 49 0.592 | 49 0.728 | 0 0.627 | 5 0.714 | 10 0.643 | 15 0.721 | 20 0.647 | 25 0.640 | 30 0.606 | 35 0.547 | 40 0.530 | 45 0.525 | pool size 17.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 48/50 episodes, total num timesteps 117600000/120000000, FPS 5422.
+
+average episode rewards is 92.42633079847909
+sl/labelled launches 27942.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.312 | sl/hit rate in memory 0.312 | sl/labelled vs tree 7125.000 | sl/hit rate vs tree 0.503 | sl/labelled vs pool 20817.000 | sl/hit rate vs pool 0.246 | sl_fire_loss 0.413 | sl_fire_acc 0.810 | sl_fire_p_mean 0.311
+one side lost 0.720 | both lost 0.054 | draw, time ran out 0.217 | draw, missiles spent 0.008 | shot down 0.414 | flew out of limits 0.000 | fight length (s) 190.219 | launches per aircraft 2.128 | hits per launch 0.195 | launch range (km) 30.635 | over 9 g 0.004 | fights 12624.000 | red wins vs tree 0.926 | red wins vs pool 0.509 | red lost vs pool 0.188 | 99 0.920 | 19 0.780 | 15 0.813 | 10 0.575 | 25 0.182 | 49 0.611 | 49 0.708 | 0 0.641 | 5 0.727 | 10 0.652 | 15 0.706 | 20 0.635 | 25 0.633 | 30 0.588 | 35 0.603 | 40 0.511 | 45 0.504 | pool size 17.000
+
+ Scenario bvr_league2 Algo ppo Exp bvr_league2_slfire updates 49/50 episodes, total num timesteps 120000000/120000000, FPS 5419.
+
+average episode rewards is 99.18181096738354
+sl/labelled launches 29073.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.310 | sl/hit rate in memory 0.305 | sl/labelled vs tree 7512.000 | sl/hit rate vs tree 0.497 | sl/labelled vs pool 21561.000 | sl/hit rate vs pool 0.244 | sl_fire_loss 0.420 | sl_fire_acc 0.806 | sl_fire_p_mean 0.305
+one side lost 0.728 | both lost 0.054 | draw, time ran out 0.209 | draw, missiles spent 0.009 | shot down 0.418 | flew out of limits 0.000 | fight length (s) 190.388 | launches per aircraft 2.138 | hits per launch 0.196 | launch range (km) 30.817 | over 9 g 0.004 | fights 12601.000 | red wins vs tree 0.920 | red wins vs pool 0.538 | red lost vs pool 0.166 | 99 0.925 | 19 0.774 | 15 0.815 | 10 0.573 | 25 0.265 | 49 0.619 | 49 0.723 | 0 0.649 | 5 0.756 | 10 0.657 | 15 0.721 | 20 0.678 | 25 0.660 | 30 0.628 | 35 0.625 | 40 0.568 | 45 0.540 | pool size 17.000
+league: + self/49 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_03-35-02_BVR_bvr_league2_F16_ppo_bvr_league2_slfire/episode_49/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35', 'self/40', 'self/45', 'self/49']

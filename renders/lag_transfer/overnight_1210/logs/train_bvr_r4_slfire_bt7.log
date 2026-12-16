@@ -1,0 +1,322 @@
+env is BVR, scenario is bvr_league4_bt7, model is F16, algo is ppo, exp is bvr_r4_slfire_bt7, seed is 0, from runs/2026-12-11_10-55-07_BVR_bvr_league3_run8_F16_ppo_bvr_r3_slfire_run8/episode_30
+choose to use gpu...
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+league: + bvr_selfplay_robust/99 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-08_18-41-47_BVR_bvr_selfplay_robust_F16_ppo_bvr_selfplay_robust/episode_99/actor_latest.pt); pool ['bvr_selfplay_robust/99']
+league: + bvr_dodge_robust/19 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-08_11-08-36_BVR_bvr_dodge_robust_F16_ppo_bvr_dodge_robust/episode_19/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19']
+league: + bvr_attack_robust/15 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_03-47-14_BVR_bvr_attack_robust_F16_ppo_bvr_attack_robust/episode_15/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15']
+league: + bvr_attack_bt/10 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_05-55-38_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt/episode_10/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10']
+league: + bvr_attack_bt/25 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_05-55-38_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt/episode_25/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25']
+league: + bvr_league/49 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_49/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49']
+league: + bvr_league_slfire/49 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-40-33_BVR_bvr_league_F16_ppo_bvr_league_slfire/episode_49/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 0/50 episodes, total num timesteps 2400000/120000000, FPS 5664.
+
+average episode rewards is 189.17898872919037
+sl/labelled launches 21547.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.465 | sl/hit rate in memory 0.428 | sl/labelled vs tree 16778.000 | sl/hit rate vs tree 0.526 | sl/labelled vs pool 4769.000 | sl/hit rate vs pool 0.250 | sl_fire_loss 0.532 | sl_fire_acc 0.724 | sl_fire_p_mean 0.426
+one side lost 0.984 | both lost 0.016 | draw, time ran out 0.000 | draw, missiles spent 0.000 | shot down 0.508 | flew out of limits 0.000 | fight length (s) 79.702 | launches per aircraft 0.965 | hits per launch 0.526 | launch range (km) 35.414 | over 9 g 0.002 | fights 9671.000 | red wins vs tree 0.989 | red wins vs pool 0.887 | red lost vs pool 0.113 | 99 0.833 | 19 0.569 | 15 0.526 | 10 0.546 | 25 0.532 | 49 0.548 | 49 0.560 | pool size 7.000
+league: + self/0 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_0/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 1/50 episodes, total num timesteps 4800000/120000000, FPS 5600.
+
+average episode rewards is 157.68133911965282
+sl/labelled launches 33348.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.421 | sl/hit rate in memory 0.386 | sl/labelled vs tree 19964.000 | sl/hit rate vs tree 0.532 | sl/labelled vs pool 13384.000 | sl/hit rate vs pool 0.256 | sl_fire_loss 0.453 | sl_fire_acc 0.776 | sl_fire_p_mean 0.385
+one side lost 0.869 | both lost 0.015 | draw, time ran out 0.105 | draw, missiles spent 0.010 | shot down 0.450 | flew out of limits 0.000 | fight length (s) 164.084 | launches per aircraft 1.899 | hits per launch 0.237 | launch range (km) 32.946 | over 9 g 0.004 | fights 16130.000 | red wins vs tree 0.944 | red wins vs pool 0.682 | red lost vs pool 0.034 | 99 0.873 | 19 0.696 | 15 0.682 | 10 0.425 | 25 0.039 | 49 0.536 | 49 0.434 | 0 0.498 | pool size 8.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 2/50 episodes, total num timesteps 7200000/120000000, FPS 6263.
+
+average episode rewards is 159.28245270711025
+sl/labelled launches 31624.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.390 | sl/hit rate in memory 0.388 | sl/labelled vs tree 19880.000 | sl/hit rate vs tree 0.496 | sl/labelled vs pool 11744.000 | sl/hit rate vs pool 0.212 | sl_fire_loss 0.447 | sl_fire_acc 0.785 | sl_fire_p_mean 0.389
+one side lost 0.896 | both lost 0.016 | draw, time ran out 0.078 | draw, missiles spent 0.010 | shot down 0.464 | flew out of limits 0.000 | fight length (s) 153.180 | launches per aircraft 1.800 | hits per launch 0.258 | launch range (km) 33.169 | over 9 g 0.004 | fights 13797.000 | red wins vs tree 0.953 | red wins vs pool 0.671 | red lost vs pool 0.083 | 99 0.899 | 19 0.724 | 15 0.786 | 10 0.628 | 25 0.292 | 49 0.621 | 49 0.558 | 0 0.517 | pool size 8.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 3/50 episodes, total num timesteps 9600000/120000000, FPS 6643.
+
+average episode rewards is 148.3779801768015
+sl/labelled launches 30684.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.410 | sl/hit rate in memory 0.414 | sl/labelled vs tree 19749.000 | sl/hit rate vs tree 0.515 | sl/labelled vs pool 10935.000 | sl/hit rate vs pool 0.221 | sl_fire_loss 0.438 | sl_fire_acc 0.786 | sl_fire_p_mean 0.412
+one side lost 0.847 | both lost 0.017 | draw, time ran out 0.130 | draw, missiles spent 0.006 | shot down 0.441 | flew out of limits 0.000 | fight length (s) 163.943 | launches per aircraft 1.868 | hits per launch 0.236 | launch range (km) 33.113 | over 9 g 0.004 | fights 14932.000 | red wins vs tree 0.947 | red wins vs pool 0.532 | red lost vs pool 0.092 | 99 0.904 | 19 0.747 | 15 0.790 | 10 0.654 | 25 0.373 | 49 0.665 | 49 0.618 | 0 0.264 | pool size 8.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 4/50 episodes, total num timesteps 12000000/120000000, FPS 6935.
+
+average episode rewards is 145.73257080610023
+sl/labelled launches 30464.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.406 | sl/hit rate in memory 0.398 | sl/labelled vs tree 19597.000 | sl/hit rate vs tree 0.506 | sl/labelled vs pool 10867.000 | sl/hit rate vs pool 0.227 | sl_fire_loss 0.440 | sl_fire_acc 0.786 | sl_fire_p_mean 0.397
+one side lost 0.849 | both lost 0.020 | draw, time ran out 0.125 | draw, missiles spent 0.006 | shot down 0.444 | flew out of limits 0.000 | fight length (s) 161.240 | launches per aircraft 1.846 | hits per launch 0.241 | launch range (km) 33.111 | over 9 g 0.004 | fights 14688.000 | red wins vs tree 0.955 | red wins vs pool 0.521 | red lost vs pool 0.107 | 99 0.913 | 19 0.777 | 15 0.822 | 10 0.706 | 25 0.342 | 49 0.707 | 49 0.621 | 0 0.316 | pool size 8.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 5/50 episodes, total num timesteps 14400000/120000000, FPS 7167.
+
+average episode rewards is 142.3141834874772
+sl/labelled launches 30302.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.407 | sl/hit rate in memory 0.406 | sl/labelled vs tree 19913.000 | sl/hit rate vs tree 0.502 | sl/labelled vs pool 10389.000 | sl/hit rate vs pool 0.225 | sl_fire_loss 0.435 | sl_fire_acc 0.787 | sl_fire_p_mean 0.406
+one side lost 0.845 | both lost 0.020 | draw, time ran out 0.129 | draw, missiles spent 0.006 | shot down 0.443 | flew out of limits 0.000 | fight length (s) 162.682 | launches per aircraft 1.825 | hits per launch 0.243 | launch range (km) 33.313 | over 9 g 0.004 | fights 14813.000 | red wins vs tree 0.948 | red wins vs pool 0.490 | red lost vs pool 0.137 | 99 0.925 | 19 0.792 | 15 0.825 | 10 0.705 | 25 0.336 | 49 0.680 | 49 0.606 | 0 0.331 | pool size 8.000
+league: + self/5 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_5/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 6/50 episodes, total num timesteps 16800000/120000000, FPS 7269.
+
+average episode rewards is 145.8715162966462
+sl/labelled launches 30221.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.414 | sl/hit rate in memory 0.417 | sl/labelled vs tree 19950.000 | sl/hit rate vs tree 0.508 | sl/labelled vs pool 10271.000 | sl/hit rate vs pool 0.231 | sl_fire_loss 0.436 | sl_fire_acc 0.790 | sl_fire_p_mean 0.418
+one side lost 0.844 | both lost 0.023 | draw, time ran out 0.129 | draw, missiles spent 0.004 | shot down 0.445 | flew out of limits 0.000 | fight length (s) 162.380 | launches per aircraft 1.815 | hits per launch 0.245 | launch range (km) 33.317 | over 9 g 0.004 | fights 14819.000 | red wins vs tree 0.953 | red wins vs pool 0.497 | red lost vs pool 0.122 | 99 0.930 | 19 0.806 | 15 0.845 | 10 0.689 | 25 0.347 | 49 0.704 | 49 0.634 | 0 0.343 | 5 0.503 | pool size 9.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 7/50 episodes, total num timesteps 19200000/120000000, FPS 7393.
+
+average episode rewards is 140.98288843258044
+sl/labelled launches 29850.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.406 | sl/hit rate in memory 0.406 | sl/labelled vs tree 19531.000 | sl/hit rate vs tree 0.507 | sl/labelled vs pool 10319.000 | sl/hit rate vs pool 0.216 | sl_fire_loss 0.437 | sl_fire_acc 0.789 | sl_fire_p_mean 0.405
+one side lost 0.849 | both lost 0.021 | draw, time ran out 0.124 | draw, missiles spent 0.006 | shot down 0.445 | flew out of limits 0.000 | fight length (s) 162.571 | launches per aircraft 1.821 | hits per launch 0.244 | launch range (km) 33.392 | over 9 g 0.004 | fights 14610.000 | red wins vs tree 0.957 | red wins vs pool 0.472 | red lost vs pool 0.156 | 99 0.939 | 19 0.823 | 15 0.844 | 10 0.693 | 25 0.316 | 49 0.708 | 49 0.624 | 0 0.303 | 5 0.500 | pool size 9.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 8/50 episodes, total num timesteps 21600000/120000000, FPS 7235.
+
+average episode rewards is 139.80564430244942
+sl/labelled launches 29461.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.422 | sl/hit rate in memory 0.429 | sl/labelled vs tree 19602.000 | sl/hit rate vs tree 0.521 | sl/labelled vs pool 9859.000 | sl/hit rate vs pool 0.227 | sl_fire_loss 0.433 | sl_fire_acc 0.792 | sl_fire_p_mean 0.428
+one side lost 0.844 | both lost 0.025 | draw, time ran out 0.126 | draw, missiles spent 0.005 | shot down 0.447 | flew out of limits 0.000 | fight length (s) 162.253 | launches per aircraft 1.781 | hits per launch 0.251 | launch range (km) 33.379 | over 9 g 0.004 | fights 15024.000 | red wins vs tree 0.959 | red wins vs pool 0.441 | red lost vs pool 0.182 | 99 0.945 | 19 0.816 | 15 0.835 | 10 0.708 | 25 0.362 | 49 0.682 | 49 0.618 | 0 0.327 | 5 0.392 | pool size 9.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 9/50 episodes, total num timesteps 24000000/120000000, FPS 6970.
+
+average episode rewards is 141.77068020847253
+sl/labelled launches 29366.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.427 | sl/hit rate in memory 0.428 | sl/labelled vs tree 19588.000 | sl/hit rate vs tree 0.522 | sl/labelled vs pool 9778.000 | sl/hit rate vs pool 0.237 | sl_fire_loss 0.441 | sl_fire_acc 0.783 | sl_fire_p_mean 0.427
+one side lost 0.855 | both lost 0.025 | draw, time ran out 0.117 | draw, missiles spent 0.003 | shot down 0.453 | flew out of limits 0.000 | fight length (s) 160.284 | launches per aircraft 1.764 | hits per launch 0.257 | launch range (km) 33.326 | over 9 g 0.004 | fights 14966.000 | red wins vs tree 0.964 | red wins vs pool 0.462 | red lost vs pool 0.187 | 99 0.937 | 19 0.832 | 15 0.834 | 10 0.724 | 25 0.407 | 49 0.689 | 49 0.625 | 0 0.321 | 5 0.385 | pool size 9.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 10/50 episodes, total num timesteps 26400000/120000000, FPS 6823.
+
+average episode rewards is 139.1681687696108
+sl/labelled launches 28972.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.431 | sl/hit rate in memory 0.431 | sl/labelled vs tree 19031.000 | sl/hit rate vs tree 0.530 | sl/labelled vs pool 9941.000 | sl/hit rate vs pool 0.242 | sl_fire_loss 0.429 | sl_fire_acc 0.792 | sl_fire_p_mean 0.429
+one side lost 0.856 | both lost 0.028 | draw, time ran out 0.114 | draw, missiles spent 0.003 | shot down 0.456 | flew out of limits 0.000 | fight length (s) 161.536 | launches per aircraft 1.774 | hits per launch 0.257 | launch range (km) 33.064 | over 9 g 0.004 | fights 14979.000 | red wins vs tree 0.959 | red wins vs pool 0.463 | red lost vs pool 0.211 | 99 0.937 | 19 0.834 | 15 0.849 | 10 0.730 | 25 0.397 | 49 0.717 | 49 0.663 | 0 0.309 | 5 0.374 | pool size 9.000
+league: + self/10 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_10/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 11/50 episodes, total num timesteps 28800000/120000000, FPS 6812.
+
+average episode rewards is 142.57819215764067
+sl/labelled launches 28482.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.447 | sl/hit rate in memory 0.452 | sl/labelled vs tree 19170.000 | sl/hit rate vs tree 0.539 | sl/labelled vs pool 9312.000 | sl/hit rate vs pool 0.257 | sl_fire_loss 0.440 | sl_fire_acc 0.782 | sl_fire_p_mean 0.449
+one side lost 0.865 | both lost 0.026 | draw, time ran out 0.107 | draw, missiles spent 0.002 | shot down 0.459 | flew out of limits 0.000 | fight length (s) 159.413 | launches per aircraft 1.729 | hits per launch 0.265 | launch range (km) 33.176 | over 9 g 0.004 | fights 15123.000 | red wins vs tree 0.960 | red wins vs pool 0.479 | red lost vs pool 0.207 | 99 0.944 | 19 0.845 | 15 0.867 | 10 0.750 | 25 0.375 | 49 0.739 | 49 0.686 | 0 0.304 | 5 0.389 | 10 0.504 | pool size 10.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 12/50 episodes, total num timesteps 31200000/120000000, FPS 6896.
+
+average episode rewards is 138.59108646539332
+sl/labelled launches 28240.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.431 | sl/hit rate in memory 0.424 | sl/labelled vs tree 18887.000 | sl/hit rate vs tree 0.529 | sl/labelled vs pool 9353.000 | sl/hit rate vs pool 0.232 | sl_fire_loss 0.436 | sl_fire_acc 0.786 | sl_fire_p_mean 0.424
+one side lost 0.862 | both lost 0.026 | draw, time ran out 0.110 | draw, missiles spent 0.002 | shot down 0.457 | flew out of limits 0.000 | fight length (s) 159.684 | launches per aircraft 1.726 | hits per launch 0.265 | launch range (km) 33.062 | over 9 g 0.004 | fights 14607.000 | red wins vs tree 0.962 | red wins vs pool 0.445 | red lost vs pool 0.232 | 99 0.944 | 19 0.844 | 15 0.876 | 10 0.764 | 25 0.392 | 49 0.732 | 49 0.670 | 0 0.300 | 5 0.346 | 10 0.487 | pool size 10.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 13/50 episodes, total num timesteps 33600000/120000000, FPS 6981.
+
+average episode rewards is 133.40630005339028
+sl/labelled launches 29226.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.418 | sl/hit rate in memory 0.412 | sl/labelled vs tree 19634.000 | sl/hit rate vs tree 0.518 | sl/labelled vs pool 9592.000 | sl/hit rate vs pool 0.215 | sl_fire_loss 0.426 | sl_fire_acc 0.791 | sl_fire_p_mean 0.411
+one side lost 0.849 | both lost 0.026 | draw, time ran out 0.122 | draw, missiles spent 0.003 | shot down 0.450 | flew out of limits 0.000 | fight length (s) 161.637 | launches per aircraft 1.749 | hits per launch 0.257 | launch range (km) 32.950 | over 9 g 0.004 | fights 14984.000 | red wins vs tree 0.953 | red wins vs pool 0.410 | red lost vs pool 0.239 | 99 0.943 | 19 0.832 | 15 0.867 | 10 0.742 | 25 0.372 | 49 0.706 | 49 0.650 | 0 0.280 | 5 0.328 | 10 0.407 | pool size 10.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 14/50 episodes, total num timesteps 36000000/120000000, FPS 6894.
+
+average episode rewards is 133.75303807723466
+sl/labelled launches 29430.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.412 | sl/hit rate in memory 0.411 | sl/labelled vs tree 19409.000 | sl/hit rate vs tree 0.515 | sl/labelled vs pool 10021.000 | sl/hit rate vs pool 0.212 | sl_fire_loss 0.432 | sl_fire_acc 0.790 | sl_fire_p_mean 0.411
+one side lost 0.845 | both lost 0.027 | draw, time ran out 0.125 | draw, missiles spent 0.003 | shot down 0.450 | flew out of limits 0.000 | fight length (s) 162.171 | launches per aircraft 1.761 | hits per launch 0.255 | launch range (km) 32.986 | over 9 g 0.004 | fights 14812.000 | red wins vs tree 0.953 | red wins vs pool 0.414 | red lost vs pool 0.233 | 99 0.941 | 19 0.833 | 15 0.882 | 10 0.745 | 25 0.393 | 49 0.709 | 49 0.639 | 0 0.295 | 5 0.317 | 10 0.384 | pool size 10.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 15/50 episodes, total num timesteps 38400000/120000000, FPS 6768.
+
+average episode rewards is 136.35789888896193
+sl/labelled launches 29256.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.430 | sl/hit rate in memory 0.433 | sl/labelled vs tree 19574.000 | sl/hit rate vs tree 0.532 | sl/labelled vs pool 9682.000 | sl/hit rate vs pool 0.224 | sl_fire_loss 0.440 | sl_fire_acc 0.784 | sl_fire_p_mean 0.432
+one side lost 0.856 | both lost 0.026 | draw, time ran out 0.115 | draw, missiles spent 0.004 | shot down 0.454 | flew out of limits 0.000 | fight length (s) 160.693 | launches per aircraft 1.730 | hits per launch 0.262 | launch range (km) 33.026 | over 9 g 0.004 | fights 15211.000 | red wins vs tree 0.960 | red wins vs pool 0.421 | red lost vs pool 0.239 | 99 0.941 | 19 0.831 | 15 0.868 | 10 0.739 | 25 0.415 | 49 0.727 | 49 0.640 | 0 0.279 | 5 0.351 | 10 0.387 | pool size 10.000
+league: + self/15 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_15/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 16/50 episodes, total num timesteps 40800000/120000000, FPS 6675.
+
+average episode rewards is 134.9455205811138
+sl/labelled launches 28747.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.429 | sl/hit rate in memory 0.427 | sl/labelled vs tree 19172.000 | sl/hit rate vs tree 0.528 | sl/labelled vs pool 9575.000 | sl/hit rate vs pool 0.230 | sl_fire_loss 0.429 | sl_fire_acc 0.793 | sl_fire_p_mean 0.426
+one side lost 0.855 | both lost 0.033 | draw, time ran out 0.108 | draw, missiles spent 0.003 | shot down 0.461 | flew out of limits 0.000 | fight length (s) 159.630 | launches per aircraft 1.720 | hits per launch 0.268 | launch range (km) 32.873 | over 9 g 0.004 | fights 14868.000 | red wins vs tree 0.957 | red wins vs pool 0.418 | red lost vs pool 0.265 | 99 0.942 | 19 0.835 | 15 0.864 | 10 0.730 | 25 0.404 | 49 0.726 | 49 0.661 | 0 0.305 | 5 0.377 | 10 0.392 | 15 0.498 | pool size 11.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 17/50 episodes, total num timesteps 43200000/120000000, FPS 6829.
+
+average episode rewards is 134.00039890964698
+sl/labelled launches 29204.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.424 | sl/hit rate in memory 0.421 | sl/labelled vs tree 19440.000 | sl/hit rate vs tree 0.528 | sl/labelled vs pool 9764.000 | sl/hit rate vs pool 0.218 | sl_fire_loss 0.440 | sl_fire_acc 0.784 | sl_fire_p_mean 0.422
+one side lost 0.856 | both lost 0.030 | draw, time ran out 0.111 | draw, missiles spent 0.003 | shot down 0.458 | flew out of limits 0.000 | fight length (s) 160.572 | launches per aircraft 1.715 | hits per launch 0.267 | launch range (km) 32.942 | over 9 g 0.004 | fights 15041.000 | red wins vs tree 0.958 | red wins vs pool 0.412 | red lost vs pool 0.262 | 99 0.940 | 19 0.823 | 15 0.864 | 10 0.723 | 25 0.376 | 49 0.727 | 49 0.654 | 0 0.294 | 5 0.328 | 10 0.388 | 15 0.501 | pool size 11.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 18/50 episodes, total num timesteps 45600000/120000000, FPS 7011.
+
+average episode rewards is 136.92517097138304
+sl/labelled launches 29653.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.424 | sl/hit rate in memory 0.421 | sl/labelled vs tree 19679.000 | sl/hit rate vs tree 0.527 | sl/labelled vs pool 9974.000 | sl/hit rate vs pool 0.223 | sl_fire_loss 0.427 | sl_fire_acc 0.791 | sl_fire_p_mean 0.421
+one side lost 0.859 | both lost 0.030 | draw, time ran out 0.108 | draw, missiles spent 0.003 | shot down 0.460 | flew out of limits 0.000 | fight length (s) 159.222 | launches per aircraft 1.716 | hits per launch 0.268 | launch range (km) 32.823 | over 9 g 0.004 | fights 15061.000 | red wins vs tree 0.958 | red wins vs pool 0.431 | red lost vs pool 0.251 | 99 0.943 | 19 0.823 | 15 0.859 | 10 0.722 | 25 0.390 | 49 0.726 | 49 0.651 | 0 0.323 | 5 0.372 | 10 0.419 | 15 0.460 | pool size 11.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 19/50 episodes, total num timesteps 48000000/120000000, FPS 7069.
+
+average episode rewards is 137.96142885545763
+sl/labelled launches 29495.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.427 | sl/hit rate in memory 0.432 | sl/labelled vs tree 19511.000 | sl/hit rate vs tree 0.532 | sl/labelled vs pool 9984.000 | sl/hit rate vs pool 0.222 | sl_fire_loss 0.430 | sl_fire_acc 0.790 | sl_fire_p_mean 0.435
+one side lost 0.864 | both lost 0.026 | draw, time ran out 0.107 | draw, missiles spent 0.003 | shot down 0.458 | flew out of limits 0.000 | fight length (s) 159.176 | launches per aircraft 1.720 | hits per launch 0.266 | launch range (km) 32.963 | over 9 g 0.004 | fights 15089.000 | red wins vs tree 0.960 | red wins vs pool 0.442 | red lost vs pool 0.244 | 99 0.945 | 19 0.834 | 15 0.865 | 10 0.711 | 25 0.391 | 49 0.740 | 49 0.648 | 0 0.331 | 5 0.392 | 10 0.439 | 15 0.430 | pool size 11.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 20/50 episodes, total num timesteps 50400000/120000000, FPS 7080.
+
+average episode rewards is 138.85333509269645
+sl/labelled launches 29884.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.424 | sl/hit rate in memory 0.420 | sl/labelled vs tree 19626.000 | sl/hit rate vs tree 0.527 | sl/labelled vs pool 10258.000 | sl/hit rate vs pool 0.227 | sl_fire_loss 0.428 | sl_fire_acc 0.794 | sl_fire_p_mean 0.419
+one side lost 0.857 | both lost 0.028 | draw, time ran out 0.111 | draw, missiles spent 0.004 | shot down 0.456 | flew out of limits 0.000 | fight length (s) 158.514 | launches per aircraft 1.712 | hits per launch 0.267 | launch range (km) 33.194 | over 9 g 0.004 | fights 15157.000 | red wins vs tree 0.959 | red wins vs pool 0.456 | red lost vs pool 0.214 | 99 0.942 | 19 0.838 | 15 0.842 | 10 0.712 | 25 0.400 | 49 0.745 | 49 0.663 | 0 0.327 | 5 0.408 | 10 0.456 | 15 0.460 | pool size 11.000
+league: + self/20 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_20/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 21/50 episodes, total num timesteps 52800000/120000000, FPS 7005.
+
+average episode rewards is 139.72867447554762
+sl/labelled launches 30228.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.421 | sl/hit rate in memory 0.427 | sl/labelled vs tree 20006.000 | sl/hit rate vs tree 0.518 | sl/labelled vs pool 10222.000 | sl/hit rate vs pool 0.231 | sl_fire_loss 0.431 | sl_fire_acc 0.792 | sl_fire_p_mean 0.424
+one side lost 0.858 | both lost 0.029 | draw, time ran out 0.110 | draw, missiles spent 0.003 | shot down 0.458 | flew out of limits 0.000 | fight length (s) 159.054 | launches per aircraft 1.726 | hits per launch 0.266 | launch range (km) 33.262 | over 9 g 0.004 | fights 15111.000 | red wins vs tree 0.961 | red wins vs pool 0.455 | red lost vs pool 0.220 | 99 0.941 | 19 0.847 | 15 0.844 | 10 0.728 | 25 0.410 | 49 0.741 | 49 0.659 | 0 0.356 | 5 0.424 | 10 0.442 | 15 0.431 | 20 0.500 | pool size 12.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 22/50 episodes, total num timesteps 55200000/120000000, FPS 7020.
+
+average episode rewards is 138.0045412047549
+sl/labelled launches 30061.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.415 | sl/hit rate in memory 0.417 | sl/labelled vs tree 19690.000 | sl/hit rate vs tree 0.521 | sl/labelled vs pool 10371.000 | sl/hit rate vs pool 0.214 | sl_fire_loss 0.429 | sl_fire_acc 0.792 | sl_fire_p_mean 0.417
+one side lost 0.861 | both lost 0.025 | draw, time ran out 0.110 | draw, missiles spent 0.004 | shot down 0.455 | flew out of limits 0.000 | fight length (s) 159.090 | launches per aircraft 1.735 | hits per launch 0.263 | launch range (km) 33.238 | over 9 g 0.004 | fights 14974.000 | red wins vs tree 0.962 | red wins vs pool 0.444 | red lost vs pool 0.227 | 99 0.936 | 19 0.841 | 15 0.842 | 10 0.726 | 25 0.408 | 49 0.722 | 49 0.630 | 0 0.357 | 5 0.392 | 10 0.452 | 15 0.414 | 20 0.516 | pool size 12.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 23/50 episodes, total num timesteps 57600000/120000000, FPS 7063.
+
+average episode rewards is 135.83121232417952
+sl/labelled launches 30189.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.410 | sl/hit rate in memory 0.407 | sl/labelled vs tree 19685.000 | sl/hit rate vs tree 0.512 | sl/labelled vs pool 10504.000 | sl/hit rate vs pool 0.218 | sl_fire_loss 0.430 | sl_fire_acc 0.791 | sl_fire_p_mean 0.412
+one side lost 0.852 | both lost 0.028 | draw, time ran out 0.118 | draw, missiles spent 0.003 | shot down 0.454 | flew out of limits 0.000 | fight length (s) 160.717 | launches per aircraft 1.736 | hits per launch 0.261 | launch range (km) 33.128 | over 9 g 0.004 | fights 14930.000 | red wins vs tree 0.958 | red wins vs pool 0.440 | red lost vs pool 0.226 | 99 0.942 | 19 0.834 | 15 0.847 | 10 0.733 | 25 0.432 | 49 0.727 | 49 0.632 | 0 0.336 | 5 0.383 | 10 0.457 | 15 0.415 | 20 0.424 | pool size 12.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 24/50 episodes, total num timesteps 60000000/120000000, FPS 7124.
+
+average episode rewards is 138.21805006587616
+sl/labelled launches 30456.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.417 | sl/hit rate in memory 0.421 | sl/labelled vs tree 19846.000 | sl/hit rate vs tree 0.520 | sl/labelled vs pool 10610.000 | sl/hit rate vs pool 0.223 | sl_fire_loss 0.422 | sl_fire_acc 0.793 | sl_fire_p_mean 0.420
+one side lost 0.857 | both lost 0.029 | draw, time ran out 0.110 | draw, missiles spent 0.004 | shot down 0.458 | flew out of limits 0.000 | fight length (s) 159.994 | launches per aircraft 1.735 | hits per launch 0.264 | launch range (km) 33.089 | over 9 g 0.004 | fights 15180.000 | red wins vs tree 0.957 | red wins vs pool 0.453 | red lost vs pool 0.230 | 99 0.939 | 19 0.833 | 15 0.835 | 10 0.717 | 25 0.414 | 49 0.724 | 49 0.659 | 0 0.359 | 5 0.418 | 10 0.456 | 15 0.448 | 20 0.410 | pool size 12.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 25/50 episodes, total num timesteps 62400000/120000000, FPS 7158.
+
+average episode rewards is 138.1034824555607
+sl/labelled launches 29781.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.425 | sl/hit rate in memory 0.428 | sl/labelled vs tree 19461.000 | sl/hit rate vs tree 0.532 | sl/labelled vs pool 10320.000 | sl/hit rate vs pool 0.223 | sl_fire_loss 0.429 | sl_fire_acc 0.793 | sl_fire_p_mean 0.428
+one side lost 0.857 | both lost 0.030 | draw, time ran out 0.109 | draw, missiles spent 0.005 | shot down 0.458 | flew out of limits 0.000 | fight length (s) 158.911 | launches per aircraft 1.717 | hits per launch 0.267 | launch range (km) 33.119 | over 9 g 0.004 | fights 15133.000 | red wins vs tree 0.960 | red wins vs pool 0.443 | red lost vs pool 0.232 | 99 0.943 | 19 0.824 | 15 0.827 | 10 0.724 | 25 0.414 | 49 0.726 | 49 0.658 | 0 0.375 | 5 0.423 | 10 0.456 | 15 0.437 | 20 0.391 | pool size 12.000
+league: + self/25 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_25/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 26/50 episodes, total num timesteps 64800000/120000000, FPS 7183.
+
+average episode rewards is 136.9430328964964
+sl/labelled launches 29830.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.417 | sl/hit rate in memory 0.417 | sl/labelled vs tree 19348.000 | sl/hit rate vs tree 0.533 | sl/labelled vs pool 10482.000 | sl/hit rate vs pool 0.205 | sl_fire_loss 0.428 | sl_fire_acc 0.793 | sl_fire_p_mean 0.416
+one side lost 0.855 | both lost 0.029 | draw, time ran out 0.111 | draw, missiles spent 0.004 | shot down 0.457 | flew out of limits 0.000 | fight length (s) 157.981 | launches per aircraft 1.695 | hits per launch 0.269 | launch range (km) 33.043 | over 9 g 0.004 | fights 14956.000 | red wins vs tree 0.957 | red wins vs pool 0.426 | red lost vs pool 0.236 | 99 0.941 | 19 0.827 | 15 0.807 | 10 0.701 | 25 0.418 | 49 0.725 | 49 0.664 | 0 0.339 | 5 0.418 | 10 0.448 | 15 0.406 | 20 0.359 | 25 0.503 | pool size 13.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 27/50 episodes, total num timesteps 67200000/120000000, FPS 7231.
+
+average episode rewards is 138.67561260210036
+sl/labelled launches 29363.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.439 | sl/hit rate in memory 0.449 | sl/labelled vs tree 19131.000 | sl/hit rate vs tree 0.547 | sl/labelled vs pool 10232.000 | sl/hit rate vs pool 0.236 | sl_fire_loss 0.436 | sl_fire_acc 0.788 | sl_fire_p_mean 0.451
+one side lost 0.854 | both lost 0.030 | draw, time ran out 0.112 | draw, missiles spent 0.004 | shot down 0.457 | flew out of limits 0.000 | fight length (s) 159.560 | launches per aircraft 1.714 | hits per launch 0.267 | launch range (km) 33.095 | over 9 g 0.004 | fights 15426.000 | red wins vs tree 0.962 | red wins vs pool 0.447 | red lost vs pool 0.222 | 99 0.943 | 19 0.827 | 15 0.817 | 10 0.697 | 25 0.418 | 49 0.700 | 49 0.644 | 0 0.397 | 5 0.412 | 10 0.457 | 15 0.427 | 20 0.350 | 25 0.518 | pool size 13.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 28/50 episodes, total num timesteps 69600000/120000000, FPS 7252.
+
+average episode rewards is 138.05078613249128
+sl/labelled launches 29161.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.438 | sl/hit rate in memory 0.433 | sl/labelled vs tree 19314.000 | sl/hit rate vs tree 0.539 | sl/labelled vs pool 9847.000 | sl/hit rate vs pool 0.238 | sl_fire_loss 0.439 | sl_fire_acc 0.783 | sl_fire_p_mean 0.434
+one side lost 0.863 | both lost 0.034 | draw, time ran out 0.100 | draw, missiles spent 0.003 | shot down 0.465 | flew out of limits 0.000 | fight length (s) 155.595 | launches per aircraft 1.663 | hits per launch 0.280 | launch range (km) 33.123 | over 9 g 0.004 | fights 15201.000 | red wins vs tree 0.967 | red wins vs pool 0.433 | red lost vs pool 0.265 | 99 0.944 | 19 0.825 | 15 0.821 | 10 0.710 | 25 0.445 | 49 0.705 | 49 0.647 | 0 0.370 | 5 0.425 | 10 0.470 | 15 0.438 | 20 0.390 | 25 0.390 | pool size 13.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 29/50 episodes, total num timesteps 72000000/120000000, FPS 7236.
+
+average episode rewards is 138.67694155324259
+sl/labelled launches 29969.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.419 | sl/hit rate in memory 0.416 | sl/labelled vs tree 19631.000 | sl/hit rate vs tree 0.531 | sl/labelled vs pool 10338.000 | sl/hit rate vs pool 0.208 | sl_fire_loss 0.430 | sl_fire_acc 0.789 | sl_fire_p_mean 0.418
+one side lost 0.857 | both lost 0.028 | draw, time ran out 0.112 | draw, missiles spent 0.003 | shot down 0.457 | flew out of limits 0.000 | fight length (s) 157.855 | launches per aircraft 1.694 | hits per launch 0.269 | launch range (km) 33.109 | over 9 g 0.004 | fights 14988.000 | red wins vs tree 0.962 | red wins vs pool 0.429 | red lost vs pool 0.234 | 99 0.943 | 19 0.822 | 15 0.826 | 10 0.723 | 25 0.402 | 49 0.704 | 49 0.643 | 0 0.347 | 5 0.392 | 10 0.478 | 15 0.445 | 20 0.404 | 25 0.348 | pool size 13.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 30/50 episodes, total num timesteps 74400000/120000000, FPS 7338.
+
+average episode rewards is 137.98094991252512
+sl/labelled launches 29648.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.432 | sl/hit rate in memory 0.436 | sl/labelled vs tree 19012.000 | sl/hit rate vs tree 0.550 | sl/labelled vs pool 10636.000 | sl/hit rate vs pool 0.221 | sl_fire_loss 0.437 | sl_fire_acc 0.786 | sl_fire_p_mean 0.437
+one side lost 0.854 | both lost 0.027 | draw, time ran out 0.116 | draw, missiles spent 0.003 | shot down 0.454 | flew out of limits 0.000 | fight length (s) 158.947 | launches per aircraft 1.698 | hits per launch 0.267 | launch range (km) 33.125 | over 9 g 0.004 | fights 15433.000 | red wins vs tree 0.964 | red wins vs pool 0.439 | red lost vs pool 0.219 | 99 0.938 | 19 0.823 | 15 0.824 | 10 0.707 | 25 0.383 | 49 0.693 | 49 0.625 | 0 0.404 | 5 0.416 | 10 0.471 | 15 0.442 | 20 0.400 | 25 0.370 | pool size 13.000
+league: + self/30 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_30/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 31/50 episodes, total num timesteps 76800000/120000000, FPS 7405.
+
+average episode rewards is 138.79761748920015
+sl/labelled launches 29213.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.441 | sl/hit rate in memory 0.442 | sl/labelled vs tree 18848.000 | sl/hit rate vs tree 0.556 | sl/labelled vs pool 10365.000 | sl/hit rate vs pool 0.232 | sl_fire_loss 0.436 | sl_fire_acc 0.789 | sl_fire_p_mean 0.442
+one side lost 0.860 | both lost 0.034 | draw, time ran out 0.103 | draw, missiles spent 0.003 | shot down 0.464 | flew out of limits 0.000 | fight length (s) 156.700 | launches per aircraft 1.668 | hits per launch 0.278 | launch range (km) 33.157 | over 9 g 0.004 | fights 15278.000 | red wins vs tree 0.964 | red wins vs pool 0.444 | red lost vs pool 0.248 | 99 0.939 | 19 0.820 | 15 0.829 | 10 0.712 | 25 0.391 | 49 0.705 | 49 0.635 | 0 0.390 | 5 0.468 | 10 0.488 | 15 0.454 | 20 0.389 | 25 0.355 | 30 0.498 | pool size 14.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 32/50 episodes, total num timesteps 79200000/120000000, FPS 7429.
+
+average episode rewards is 138.14571278274593
+sl/labelled launches 29884.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.426 | sl/hit rate in memory 0.421 | sl/labelled vs tree 19123.000 | sl/hit rate vs tree 0.542 | sl/labelled vs pool 10761.000 | sl/hit rate vs pool 0.219 | sl_fire_loss 0.431 | sl_fire_acc 0.789 | sl_fire_p_mean 0.421
+one side lost 0.859 | both lost 0.029 | draw, time ran out 0.107 | draw, missiles spent 0.004 | shot down 0.459 | flew out of limits 0.000 | fight length (s) 156.765 | launches per aircraft 1.677 | hits per launch 0.274 | launch range (km) 33.112 | over 9 g 0.004 | fights 15208.000 | red wins vs tree 0.969 | red wins vs pool 0.441 | red lost vs pool 0.233 | 99 0.941 | 19 0.811 | 15 0.828 | 10 0.727 | 25 0.380 | 49 0.705 | 49 0.630 | 0 0.376 | 5 0.441 | 10 0.504 | 15 0.458 | 20 0.413 | 25 0.348 | 30 0.521 | pool size 14.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 33/50 episodes, total num timesteps 81600000/120000000, FPS 7449.
+
+average episode rewards is 138.43540544092522
+sl/labelled launches 30382.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.420 | sl/hit rate in memory 0.423 | sl/labelled vs tree 19666.000 | sl/hit rate vs tree 0.529 | sl/labelled vs pool 10716.000 | sl/hit rate vs pool 0.222 | sl_fire_loss 0.431 | sl_fire_acc 0.791 | sl_fire_p_mean 0.425
+one side lost 0.856 | both lost 0.029 | draw, time ran out 0.111 | draw, missiles spent 0.004 | shot down 0.457 | flew out of limits 0.000 | fight length (s) 158.033 | launches per aircraft 1.701 | hits per launch 0.269 | launch range (km) 33.137 | over 9 g 0.004 | fights 15218.000 | red wins vs tree 0.964 | red wins vs pool 0.443 | red lost vs pool 0.227 | 99 0.942 | 19 0.807 | 15 0.813 | 10 0.695 | 25 0.373 | 49 0.702 | 49 0.638 | 0 0.414 | 5 0.471 | 10 0.491 | 15 0.475 | 20 0.411 | 25 0.356 | 30 0.478 | pool size 14.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 34/50 episodes, total num timesteps 84000000/120000000, FPS 7489.
+
+average episode rewards is 141.18066191649464
+sl/labelled launches 30369.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.415 | sl/hit rate in memory 0.414 | sl/labelled vs tree 19356.000 | sl/hit rate vs tree 0.536 | sl/labelled vs pool 11013.000 | sl/hit rate vs pool 0.203 | sl_fire_loss 0.431 | sl_fire_acc 0.790 | sl_fire_p_mean 0.413
+one side lost 0.860 | both lost 0.023 | draw, time ran out 0.113 | draw, missiles spent 0.005 | shot down 0.452 | flew out of limits 0.000 | fight length (s) 157.466 | launches per aircraft 1.705 | hits per launch 0.265 | launch range (km) 33.170 | over 9 g 0.004 | fights 15017.000 | red wins vs tree 0.960 | red wins vs pool 0.471 | red lost vs pool 0.187 | 99 0.945 | 19 0.805 | 15 0.814 | 10 0.696 | 25 0.370 | 49 0.709 | 49 0.633 | 0 0.411 | 5 0.461 | 10 0.510 | 15 0.495 | 20 0.427 | 25 0.361 | 30 0.475 | pool size 14.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 35/50 episodes, total num timesteps 86400000/120000000, FPS 7515.
+
+average episode rewards is 138.06317594302294
+sl/labelled launches 30161.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.416 | sl/hit rate in memory 0.418 | sl/labelled vs tree 18966.000 | sl/hit rate vs tree 0.544 | sl/labelled vs pool 11195.000 | sl/hit rate vs pool 0.201 | sl_fire_loss 0.432 | sl_fire_acc 0.790 | sl_fire_p_mean 0.420
+one side lost 0.847 | both lost 0.025 | draw, time ran out 0.122 | draw, missiles spent 0.006 | shot down 0.448 | flew out of limits 0.000 | fight length (s) 160.340 | launches per aircraft 1.714 | hits per launch 0.262 | launch range (km) 33.127 | over 9 g 0.004 | fights 15164.000 | red wins vs tree 0.965 | red wins vs pool 0.432 | red lost vs pool 0.194 | 99 0.946 | 19 0.805 | 15 0.797 | 10 0.678 | 25 0.353 | 49 0.713 | 49 0.632 | 0 0.416 | 5 0.451 | 10 0.468 | 15 0.468 | 20 0.438 | 25 0.342 | 30 0.421 | pool size 14.000
+league: + self/35 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_35/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 36/50 episodes, total num timesteps 88800000/120000000, FPS 7514.
+
+average episode rewards is 140.1129643165659
+sl/labelled launches 30218.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.416 | sl/hit rate in memory 0.415 | sl/labelled vs tree 19423.000 | sl/hit rate vs tree 0.531 | sl/labelled vs pool 10795.000 | sl/hit rate vs pool 0.210 | sl_fire_loss 0.437 | sl_fire_acc 0.788 | sl_fire_p_mean 0.414
+one side lost 0.858 | both lost 0.021 | draw, time ran out 0.115 | draw, missiles spent 0.006 | shot down 0.450 | flew out of limits 0.000 | fight length (s) 157.703 | launches per aircraft 1.686 | hits per launch 0.267 | launch range (km) 33.207 | over 9 g 0.004 | fights 15049.000 | red wins vs tree 0.966 | red wins vs pool 0.457 | red lost vs pool 0.187 | 99 0.948 | 19 0.798 | 15 0.795 | 10 0.677 | 25 0.368 | 49 0.713 | 49 0.634 | 0 0.432 | 5 0.476 | 10 0.536 | 15 0.497 | 20 0.412 | 25 0.338 | 30 0.390 | 35 0.500 | pool size 15.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 37/50 episodes, total num timesteps 91200000/120000000, FPS 7590.
+
+average episode rewards is 135.8670462821956
+sl/labelled launches 29945.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.416 | sl/hit rate in memory 0.419 | sl/labelled vs tree 19547.000 | sl/hit rate vs tree 0.522 | sl/labelled vs pool 10398.000 | sl/hit rate vs pool 0.218 | sl_fire_loss 0.436 | sl_fire_acc 0.785 | sl_fire_p_mean 0.421
+one side lost 0.851 | both lost 0.023 | draw, time ran out 0.123 | draw, missiles spent 0.003 | shot down 0.449 | flew out of limits 0.000 | fight length (s) 159.984 | launches per aircraft 1.697 | hits per launch 0.264 | launch range (km) 33.252 | over 9 g 0.004 | fights 15103.000 | red wins vs tree 0.960 | red wins vs pool 0.438 | red lost vs pool 0.211 | 99 0.950 | 19 0.806 | 15 0.802 | 10 0.690 | 25 0.375 | 49 0.707 | 49 0.617 | 0 0.413 | 5 0.454 | 10 0.520 | 15 0.466 | 20 0.440 | 25 0.321 | 30 0.381 | 35 0.509 | pool size 15.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 38/50 episodes, total num timesteps 93600000/120000000, FPS 7685.
+
+average episode rewards is 138.79505462157388
+sl/labelled launches 29786.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.428 | sl/hit rate in memory 0.437 | sl/labelled vs tree 19654.000 | sl/hit rate vs tree 0.533 | sl/labelled vs pool 10132.000 | sl/hit rate vs pool 0.225 | sl_fire_loss 0.433 | sl_fire_acc 0.790 | sl_fire_p_mean 0.438
+one side lost 0.859 | both lost 0.025 | draw, time ran out 0.113 | draw, missiles spent 0.003 | shot down 0.454 | flew out of limits 0.000 | fight length (s) 159.111 | launches per aircraft 1.683 | hits per launch 0.270 | launch range (km) 33.454 | over 9 g 0.004 | fights 15287.000 | red wins vs tree 0.965 | red wins vs pool 0.444 | red lost vs pool 0.217 | 99 0.948 | 19 0.802 | 15 0.807 | 10 0.677 | 25 0.411 | 49 0.697 | 49 0.638 | 0 0.393 | 5 0.471 | 10 0.526 | 15 0.465 | 20 0.454 | 25 0.360 | 30 0.374 | 35 0.412 | pool size 15.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 39/50 episodes, total num timesteps 96000000/120000000, FPS 7773.
+
+average episode rewards is 137.15674603174602
+sl/labelled launches 29528.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.428 | sl/hit rate in memory 0.426 | sl/labelled vs tree 19278.000 | sl/hit rate vs tree 0.535 | sl/labelled vs pool 10250.000 | sl/hit rate vs pool 0.228 | sl_fire_loss 0.434 | sl_fire_acc 0.788 | sl_fire_p_mean 0.424
+one side lost 0.860 | both lost 0.029 | draw, time ran out 0.110 | draw, missiles spent 0.002 | shot down 0.459 | flew out of limits 0.000 | fight length (s) 157.492 | launches per aircraft 1.677 | hits per launch 0.273 | launch range (km) 33.245 | over 9 g 0.004 | fights 15120.000 | red wins vs tree 0.966 | red wins vs pool 0.437 | red lost vs pool 0.243 | 99 0.942 | 19 0.805 | 15 0.828 | 10 0.705 | 25 0.385 | 49 0.695 | 49 0.664 | 0 0.413 | 5 0.474 | 10 0.502 | 15 0.476 | 20 0.416 | 25 0.377 | 30 0.377 | 35 0.365 | pool size 15.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 40/50 episodes, total num timesteps 98400000/120000000, FPS 7863.
+
+average episode rewards is 137.7762237762238
+sl/labelled launches 29807.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.420 | sl/hit rate in memory 0.414 | sl/labelled vs tree 19099.000 | sl/hit rate vs tree 0.538 | sl/labelled vs pool 10708.000 | sl/hit rate vs pool 0.209 | sl_fire_loss 0.434 | sl_fire_acc 0.786 | sl_fire_p_mean 0.413
+one side lost 0.859 | both lost 0.027 | draw, time ran out 0.112 | draw, missiles spent 0.003 | shot down 0.456 | flew out of limits 0.000 | fight length (s) 157.537 | launches per aircraft 1.677 | hits per launch 0.272 | launch range (km) 33.132 | over 9 g 0.004 | fights 15015.000 | red wins vs tree 0.966 | red wins vs pool 0.433 | red lost vs pool 0.233 | 99 0.941 | 19 0.797 | 15 0.836 | 10 0.709 | 25 0.394 | 49 0.693 | 49 0.659 | 0 0.399 | 5 0.436 | 10 0.525 | 15 0.480 | 20 0.432 | 25 0.385 | 30 0.374 | 35 0.347 | pool size 15.000
+league: + self/40 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_40/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35', 'self/40']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 41/50 episodes, total num timesteps 100800000/120000000, FPS 7899.
+
+average episode rewards is 138.61667442943642
+sl/labelled launches 30055.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.416 | sl/hit rate in memory 0.417 | sl/labelled vs tree 19260.000 | sl/hit rate vs tree 0.529 | sl/labelled vs pool 10795.000 | sl/hit rate vs pool 0.215 | sl_fire_loss 0.432 | sl_fire_acc 0.791 | sl_fire_p_mean 0.417
+one side lost 0.850 | both lost 0.024 | draw, time ran out 0.122 | draw, missiles spent 0.003 | shot down 0.450 | flew out of limits 0.000 | fight length (s) 160.452 | launches per aircraft 1.702 | hits per launch 0.264 | launch range (km) 33.164 | over 9 g 0.004 | fights 15029.000 | red wins vs tree 0.964 | red wins vs pool 0.456 | red lost vs pool 0.187 | 99 0.940 | 19 0.801 | 15 0.845 | 10 0.711 | 25 0.401 | 49 0.710 | 49 0.661 | 0 0.412 | 5 0.473 | 10 0.528 | 15 0.476 | 20 0.458 | 25 0.382 | 30 0.381 | 35 0.348 | 40 0.504 | pool size 16.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 42/50 episodes, total num timesteps 103200000/120000000, FPS 7906.
+
+average episode rewards is 138.45544554455446
+sl/labelled launches 30411.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.415 | sl/hit rate in memory 0.421 | sl/labelled vs tree 19281.000 | sl/hit rate vs tree 0.536 | sl/labelled vs pool 11130.000 | sl/hit rate vs pool 0.205 | sl_fire_loss 0.427 | sl_fire_acc 0.793 | sl_fire_p_mean 0.420
+one side lost 0.853 | both lost 0.024 | draw, time ran out 0.119 | draw, missiles spent 0.004 | shot down 0.451 | flew out of limits 0.000 | fight length (s) 159.499 | launches per aircraft 1.693 | hits per launch 0.266 | launch range (km) 33.218 | over 9 g 0.004 | fights 15150.000 | red wins vs tree 0.964 | red wins vs pool 0.445 | red lost vs pool 0.202 | 99 0.941 | 19 0.777 | 15 0.830 | 10 0.696 | 25 0.420 | 49 0.711 | 49 0.665 | 0 0.414 | 5 0.482 | 10 0.535 | 15 0.482 | 20 0.452 | 25 0.394 | 30 0.401 | 35 0.344 | 40 0.510 | pool size 16.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 43/50 episodes, total num timesteps 105600000/120000000, FPS 7901.
+
+average episode rewards is 138.76274598947847
+sl/labelled launches 29784.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.432 | sl/hit rate in memory 0.439 | sl/labelled vs tree 19384.000 | sl/hit rate vs tree 0.542 | sl/labelled vs pool 10400.000 | sl/hit rate vs pool 0.229 | sl_fire_loss 0.440 | sl_fire_acc 0.784 | sl_fire_p_mean 0.442
+one side lost 0.856 | both lost 0.026 | draw, time ran out 0.116 | draw, missiles spent 0.002 | shot down 0.454 | flew out of limits 0.000 | fight length (s) 158.153 | launches per aircraft 1.680 | hits per launch 0.270 | launch range (km) 33.189 | over 9 g 0.004 | fights 15397.000 | red wins vs tree 0.968 | red wins vs pool 0.442 | red lost vs pool 0.215 | 99 0.936 | 19 0.775 | 15 0.823 | 10 0.696 | 25 0.417 | 49 0.699 | 49 0.657 | 0 0.453 | 5 0.491 | 10 0.531 | 15 0.518 | 20 0.468 | 25 0.390 | 30 0.396 | 35 0.347 | 40 0.419 | pool size 16.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 44/50 episodes, total num timesteps 108000000/120000000, FPS 7941.
+
+average episode rewards is 137.41376996376326
+sl/labelled launches 30645.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.405 | sl/hit rate in memory 0.393 | sl/labelled vs tree 19847.000 | sl/hit rate vs tree 0.518 | sl/labelled vs pool 10798.000 | sl/hit rate vs pool 0.196 | sl_fire_loss 0.422 | sl_fire_acc 0.797 | sl_fire_p_mean 0.394
+one side lost 0.859 | both lost 0.024 | draw, time ran out 0.115 | draw, missiles spent 0.002 | shot down 0.453 | flew out of limits 0.000 | fight length (s) 155.720 | launches per aircraft 1.678 | hits per launch 0.270 | launch range (km) 33.282 | over 9 g 0.004 | fights 14902.000 | red wins vs tree 0.968 | red wins vs pool 0.428 | red lost vs pool 0.219 | 99 0.937 | 19 0.781 | 15 0.812 | 10 0.695 | 25 0.408 | 49 0.708 | 49 0.653 | 0 0.439 | 5 0.467 | 10 0.508 | 15 0.504 | 20 0.447 | 25 0.390 | 30 0.394 | 35 0.322 | 40 0.376 | pool size 16.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 45/50 episodes, total num timesteps 110400000/120000000, FPS 7858.
+
+average episode rewards is 136.1438548397624
+sl/labelled launches 30372.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.414 | sl/hit rate in memory 0.423 | sl/labelled vs tree 19823.000 | sl/hit rate vs tree 0.522 | sl/labelled vs pool 10549.000 | sl/hit rate vs pool 0.210 | sl_fire_loss 0.416 | sl_fire_acc 0.797 | sl_fire_p_mean 0.421
+one side lost 0.848 | both lost 0.021 | draw, time ran out 0.127 | draw, missiles spent 0.004 | shot down 0.445 | flew out of limits 0.000 | fight length (s) 160.486 | launches per aircraft 1.719 | hits per launch 0.259 | launch range (km) 33.246 | over 9 g 0.004 | fights 15321.000 | red wins vs tree 0.961 | red wins vs pool 0.430 | red lost vs pool 0.198 | 99 0.942 | 19 0.760 | 15 0.815 | 10 0.707 | 25 0.394 | 49 0.707 | 49 0.649 | 0 0.416 | 5 0.462 | 10 0.498 | 15 0.528 | 20 0.445 | 25 0.386 | 30 0.379 | 35 0.352 | 40 0.343 | pool size 16.000
+league: + self/45 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_45/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35', 'self/40', 'self/45']
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 46/50 episodes, total num timesteps 112800000/120000000, FPS 7760.
+
+average episode rewards is 137.36945169712794
+sl/labelled launches 30486.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.418 | sl/hit rate in memory 0.417 | sl/labelled vs tree 20283.000 | sl/hit rate vs tree 0.522 | sl/labelled vs pool 10203.000 | sl/hit rate vs pool 0.212 | sl_fire_loss 0.425 | sl_fire_acc 0.794 | sl_fire_p_mean 0.416
+one side lost 0.857 | both lost 0.024 | draw, time ran out 0.115 | draw, missiles spent 0.003 | shot down 0.453 | flew out of limits 0.000 | fight length (s) 155.722 | launches per aircraft 1.686 | hits per launch 0.269 | launch range (km) 33.197 | over 9 g 0.004 | fights 15320.000 | red wins vs tree 0.964 | red wins vs pool 0.423 | red lost vs pool 0.229 | 99 0.937 | 19 0.755 | 15 0.810 | 10 0.699 | 25 0.365 | 49 0.696 | 49 0.649 | 0 0.435 | 5 0.449 | 10 0.532 | 15 0.530 | 20 0.444 | 25 0.366 | 30 0.403 | 35 0.331 | 40 0.329 | 45 0.506 | pool size 17.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 47/50 episodes, total num timesteps 115200000/120000000, FPS 7744.
+
+average episode rewards is 135.30620256477363
+sl/labelled launches 30434.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.413 | sl/hit rate in memory 0.408 | sl/labelled vs tree 20149.000 | sl/hit rate vs tree 0.520 | sl/labelled vs pool 10285.000 | sl/hit rate vs pool 0.203 | sl_fire_loss 0.419 | sl_fire_acc 0.795 | sl_fire_p_mean 0.407
+one side lost 0.854 | both lost 0.023 | draw, time ran out 0.120 | draw, missiles spent 0.003 | shot down 0.450 | flew out of limits 0.000 | fight length (s) 156.043 | launches per aircraft 1.689 | hits per launch 0.266 | launch range (km) 33.132 | over 9 g 0.004 | fights 15284.000 | red wins vs tree 0.965 | red wins vs pool 0.412 | red lost vs pool 0.222 | 99 0.942 | 19 0.746 | 15 0.810 | 10 0.687 | 25 0.355 | 49 0.694 | 49 0.629 | 0 0.405 | 5 0.449 | 10 0.526 | 15 0.533 | 20 0.447 | 25 0.373 | 30 0.389 | 35 0.328 | 40 0.293 | 45 0.513 | pool size 17.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 48/50 episodes, total num timesteps 117600000/120000000, FPS 7817.
+
+average episode rewards is 136.85705003248862
+sl/labelled launches 29988.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.424 | sl/hit rate in memory 0.425 | sl/labelled vs tree 19606.000 | sl/hit rate vs tree 0.537 | sl/labelled vs pool 10382.000 | sl/hit rate vs pool 0.210 | sl_fire_loss 0.418 | sl_fire_acc 0.796 | sl_fire_p_mean 0.425
+one side lost 0.853 | both lost 0.023 | draw, time ran out 0.121 | draw, missiles spent 0.003 | shot down 0.449 | flew out of limits 0.000 | fight length (s) 157.514 | launches per aircraft 1.693 | hits per launch 0.265 | launch range (km) 32.989 | over 9 g 0.004 | fights 15390.000 | red wins vs tree 0.965 | red wins vs pool 0.419 | red lost vs pool 0.216 | 99 0.943 | 19 0.750 | 15 0.807 | 10 0.681 | 25 0.357 | 49 0.674 | 49 0.635 | 0 0.413 | 5 0.447 | 10 0.538 | 15 0.523 | 20 0.450 | 25 0.384 | 30 0.406 | 35 0.354 | 40 0.296 | 45 0.443 | pool size 17.000
+
+ Scenario bvr_league4_bt7 Algo ppo Exp bvr_r4_slfire_bt7 updates 49/50 episodes, total num timesteps 120000000/120000000, FPS 7860.
+
+average episode rewards is 137.73505675480612
+sl/labelled launches 28992.000 | sl/memory size 20000.000 | sl/hit rate of new labels 0.436 | sl/hit rate in memory 0.442 | sl/labelled vs tree 19138.000 | sl/hit rate vs tree 0.545 | sl/labelled vs pool 9854.000 | sl/hit rate vs pool 0.223 | sl_fire_loss 0.427 | sl_fire_acc 0.789 | sl_fire_p_mean 0.442
+one side lost 0.855 | both lost 0.028 | draw, time ran out 0.116 | draw, missiles spent 0.002 | shot down 0.455 | flew out of limits 0.000 | fight length (s) 157.506 | launches per aircraft 1.684 | hits per launch 0.270 | launch range (km) 32.938 | over 9 g 0.004 | fights 15241.000 | red wins vs tree 0.967 | red wins vs pool 0.419 | red lost vs pool 0.231 | 99 0.945 | 19 0.758 | 15 0.809 | 10 0.686 | 25 0.327 | 49 0.685 | 49 0.636 | 0 0.410 | 5 0.467 | 10 0.537 | 15 0.525 | 20 0.459 | 25 0.380 | 30 0.394 | 35 0.366 | 40 0.321 | 45 0.409 | pool size 17.000
+league: + self/49 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_49/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'bvr_league/49', 'bvr_league_slfire/49', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35', 'self/40', 'self/45', 'self/49']

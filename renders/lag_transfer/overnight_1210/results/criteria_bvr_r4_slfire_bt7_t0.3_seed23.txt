@@ -1,0 +1,27 @@
+bvr_r4_slfire_bt7/10_t0.3_seed23: PASS (8/8)
+  ok   S1 vs tree win >= 0.97           +0.971
+  ok   S2 net vs dodgeR/19 >= +0.50     +0.690
+  ok   S3 net vs attack_bt/49 >= 0      +0.130
+  ok   S3 net vs league/49 >= 0         +0.660
+  ok   S3 net vs league_slfire/49 >= 0  +0.800
+  ok   S4 net vs bt >= +0.80            +0.970
+  ok   S4 net vs rule >= +0.80          +0.930
+  ok   S4 net vs selfplayR/99 >= +0.80  +0.940
+bvr_r4_slfire_bt7/20_t0.3_seed23: PASS (8/8)
+  ok   S1 vs tree win >= 0.97           +0.974
+  ok   S2 net vs dodgeR/19 >= +0.50     +0.620
+  ok   S3 net vs attack_bt/49 >= 0      +0.170
+  ok   S3 net vs league/49 >= 0         +0.690
+  ok   S3 net vs league_slfire/49 >= 0  +0.750
+  ok   S4 net vs bt >= +0.80            +0.980
+  ok   S4 net vs rule >= +0.80          +0.960
+  ok   S4 net vs selfplayR/99 >= +0.80  +0.900
+bvr_r4_slfire_bt7/40_t0.3_seed23: FAIL (7/8)
+  FAIL S1 vs tree win >= 0.97           +0.966
+  ok   S2 net vs dodgeR/19 >= +0.50     +0.630
+  ok   S3 net vs attack_bt/49 >= 0      +0.190
+  ok   S3 net vs league/49 >= 0         +0.590
+  ok   S3 net vs league_slfire/49 >= 0  +0.770
+  ok   S4 net vs bt >= +0.80            +0.990
+  ok   S4 net vs rule >= +0.80          +0.970
+  ok   S4 net vs selfplayR/99 >= +0.80  +0.900

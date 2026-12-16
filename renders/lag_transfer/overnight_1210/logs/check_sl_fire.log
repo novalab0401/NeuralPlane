@@ -1,0 +1,3 @@
+scripted: labelled 755, hit rate 0.6702 | independent count 755 launches resolved, hit rate 0.6702 | stored states with can_launch=1: 1.000 | launch action chosen at stored launches: 1.000
+self: labelled 1331, hit rate 0.0053 | independent count 1331 launches resolved, hit rate 0.0053 | stored states with can_launch=1: 1.000 | launch action chosen at stored launches: 1.000
+logprob(all) - logprob(sl_fire) == logprob(fire head): True | fire_logits matches head: False

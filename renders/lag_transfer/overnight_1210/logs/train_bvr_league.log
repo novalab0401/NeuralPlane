@@ -1,0 +1,270 @@
+env is BVR, scenario is bvr_league, model is F16, algo is ppo, exp is bvr_league, seed is 0, from /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_05-55-38_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt/episode_49
+choose to use gpu...
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+league: + bvr_selfplay_robust/99 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-08_18-41-47_BVR_bvr_selfplay_robust_F16_ppo_bvr_selfplay_robust/episode_99/actor_latest.pt); pool ['bvr_selfplay_robust/99']
+league: + bvr_dodge_robust/19 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-08_11-08-36_BVR_bvr_dodge_robust_F16_ppo_bvr_dodge_robust/episode_19/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19']
+league: + bvr_attack_robust/15 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_03-47-14_BVR_bvr_attack_robust_F16_ppo_bvr_attack_robust/episode_15/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15']
+league: + bvr_attack_bt/10 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_05-55-38_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt/episode_10/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10']
+league: + bvr_attack_bt/25 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_05-55-38_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt/episode_25/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 0/50 episodes, total num timesteps 2400000/120000000, FPS 2450.
+
+average episode rewards is 208.97627015515667
+one side lost 0.977 | both lost 0.023 | draw, time ran out 0.000 | draw, missiles spent 0.000 | shot down 0.512 | flew out of limits 0.000 | fight length (s) 92.174 | launches per aircraft 1.194 | hits per launch 0.428 | launch range (km) 30.054 | over 9 g 0.002 | fights 6574.000 | red wins vs tree 0.981 | red wins vs pool 0.894 | red lost vs pool 0.105 | 99 0.980 | 19 0.617 | 15 0.483 | 10 0.496 | 25 0.502 | pool size 5.000
+league: + self/0 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_0/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/0']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 1/50 episodes, total num timesteps 4800000/120000000, FPS 2743.
+
+average episode rewards is 13.319331061266546
+one side lost 0.340 | both lost 0.018 | draw, time ran out 0.629 | draw, missiles spent 0.013 | shot down 0.188 | flew out of limits 0.000 | fight length (s) 243.173 | launches per aircraft 2.631 | hits per launch 0.071 | launch range (km) 35.269 | over 9 g 0.002 | fights 12617.000 | red wins vs tree 0.821 | red wins vs pool 0.084 | red lost vs pool 0.057 | 99 0.933 | 19 0.000 | 15 0.000 | 10 0.001 | 25 0.003 | 0 0.504 | pool size 6.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 2/50 episodes, total num timesteps 7200000/120000000, FPS 3436.
+
+average episode rewards is 64.23884514435696
+one side lost 0.499 | both lost 0.014 | draw, time ran out 0.479 | draw, missiles spent 0.008 | shot down 0.263 | flew out of limits 0.000 | fight length (s) 200.757 | launches per aircraft 2.183 | hits per launch 0.121 | launch range (km) 35.041 | over 9 g 0.002 | fights 7620.000 | red wins vs tree 0.925 | red wins vs pool 0.079 | red lost vs pool 0.082 | 99 0.935 | 19 0.096 | 15 0.021 | 10 0.023 | 25 0.022 | 0 0.499 | pool size 6.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 3/50 episodes, total num timesteps 9600000/120000000, FPS 3997.
+
+average episode rewards is 11.36774193548387
+one side lost 0.297 | both lost 0.013 | draw, time ran out 0.686 | draw, missiles spent 0.004 | shot down 0.162 | flew out of limits 0.000 | fight length (s) 246.905 | launches per aircraft 2.612 | hits per launch 0.062 | launch range (km) 34.971 | over 9 g 0.003 | fights 11625.000 | red wins vs tree 0.844 | red wins vs pool 0.037 | red lost vs pool 0.042 | 99 0.938 | 19 0.000 | 15 0.000 | 10 0.000 | 25 0.001 | 0 0.061 | pool size 6.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 4/50 episodes, total num timesteps 12000000/120000000, FPS 4440.
+
+average episode rewards is 47.816918001885014
+one side lost 0.420 | both lost 0.013 | draw, time ran out 0.565 | draw, missiles spent 0.002 | shot down 0.223 | flew out of limits 0.000 | fight length (s) 218.598 | launches per aircraft 2.321 | hits per launch 0.096 | launch range (km) 34.782 | over 9 g 0.002 | fights 8488.000 | red wins vs tree 0.915 | red wins vs pool 0.056 | red lost vs pool 0.048 | 99 0.939 | 19 0.078 | 15 0.026 | 10 0.016 | 25 0.024 | 0 0.051 | pool size 6.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 5/50 episodes, total num timesteps 14400000/120000000, FPS 4777.
+
+average episode rewards is 17.81465987631866
+one side lost 0.307 | both lost 0.012 | draw, time ran out 0.680 | draw, missiles spent 0.001 | shot down 0.166 | flew out of limits 0.000 | fight length (s) 244.976 | launches per aircraft 2.564 | hits per launch 0.065 | launch range (km) 34.600 | over 9 g 0.003 | fights 10996.000 | red wins vs tree 0.878 | red wins vs pool 0.041 | red lost vs pool 0.037 | 99 0.943 | 19 0.003 | 15 0.002 | 10 0.002 | 25 0.001 | 0 0.002 | pool size 6.000
+league: + self/5 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_5/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/0', 'self/5']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 6/50 episodes, total num timesteps 16800000/120000000, FPS 4942.
+
+average episode rewards is 41.46863066012002
+one side lost 0.385 | both lost 0.013 | draw, time ran out 0.601 | draw, missiles spent 0.001 | shot down 0.206 | flew out of limits 0.000 | fight length (s) 226.833 | launches per aircraft 2.376 | hits per launch 0.087 | launch range (km) 34.379 | over 9 g 0.003 | fights 9165.000 | red wins vs tree 0.915 | red wins vs pool 0.056 | red lost vs pool 0.039 | 99 0.946 | 19 0.084 | 15 0.030 | 10 0.030 | 25 0.029 | 0 0.039 | 5 0.500 | pool size 7.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 7/50 episodes, total num timesteps 19200000/120000000, FPS 5009.
+
+average episode rewards is 27.53488372093023
+one side lost 0.323 | both lost 0.013 | draw, time ran out 0.663 | draw, missiles spent 0.001 | shot down 0.174 | flew out of limits 0.000 | fight length (s) 240.252 | launches per aircraft 2.476 | hits per launch 0.070 | launch range (km) 34.361 | over 9 g 0.003 | fights 10750.000 | red wins vs tree 0.906 | red wins vs pool 0.040 | red lost vs pool 0.028 | 99 0.948 | 19 0.017 | 15 0.006 | 10 0.005 | 25 0.004 | 0 0.013 | 5 0.501 | pool size 7.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 8/50 episodes, total num timesteps 21600000/120000000, FPS 5198.
+
+average episode rewards is 39.02550965951542
+one side lost 0.357 | both lost 0.013 | draw, time ran out 0.630 | draw, missiles spent 0.000 | shot down 0.191 | flew out of limits 0.000 | fight length (s) 231.297 | launches per aircraft 2.370 | hits per launch 0.081 | launch range (km) 34.127 | over 9 g 0.003 | fights 9369.000 | red wins vs tree 0.930 | red wins vs pool 0.052 | red lost vs pool 0.028 | 99 0.955 | 19 0.077 | 15 0.036 | 10 0.030 | 25 0.021 | 0 0.027 | 5 0.256 | pool size 7.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 9/50 episodes, total num timesteps 24000000/120000000, FPS 5368.
+
+average episode rewards is 30.093176470588237
+one side lost 0.317 | both lost 0.014 | draw, time ran out 0.669 | draw, missiles spent 0.000 | shot down 0.173 | flew out of limits 0.000 | fight length (s) 239.402 | launches per aircraft 2.434 | hits per launch 0.071 | launch range (km) 34.351 | over 9 g 0.003 | fights 10625.000 | red wins vs tree 0.932 | red wins vs pool 0.039 | red lost vs pool 0.025 | 99 0.958 | 19 0.034 | 15 0.026 | 10 0.012 | 25 0.015 | 0 0.023 | 5 0.127 | pool size 7.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 10/50 episodes, total num timesteps 26400000/120000000, FPS 5526.
+
+average episode rewards is 38.036352174826646
+one side lost 0.343 | both lost 0.013 | draw, time ran out 0.645 | draw, missiles spent 0.000 | shot down 0.184 | flew out of limits 0.000 | fight length (s) 234.548 | launches per aircraft 2.374 | hits per launch 0.078 | launch range (km) 34.207 | over 9 g 0.003 | fights 9518.000 | red wins vs tree 0.940 | red wins vs pool 0.042 | red lost vs pool 0.026 | 99 0.953 | 19 0.074 | 15 0.026 | 10 0.019 | 25 0.017 | 0 0.036 | 5 0.066 | pool size 7.000
+league: + self/10 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_10/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/0', 'self/5', 'self/10']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 11/50 episodes, total num timesteps 28800000/120000000, FPS 5435.
+
+average episode rewards is 33.57081626821602
+one side lost 0.319 | both lost 0.013 | draw, time ran out 0.668 | draw, missiles spent 0.000 | shot down 0.173 | flew out of limits 0.000 | fight length (s) 239.051 | launches per aircraft 2.404 | hits per launch 0.072 | launch range (km) 33.964 | over 9 g 0.003 | fights 10499.000 | red wins vs tree 0.940 | red wins vs pool 0.039 | red lost vs pool 0.019 | 99 0.952 | 19 0.053 | 15 0.026 | 10 0.020 | 25 0.016 | 0 0.033 | 5 0.034 | 10 0.502 | pool size 8.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 12/50 episodes, total num timesteps 31200000/120000000, FPS 5370.
+
+average episode rewards is 39.34755592377796
+one side lost 0.342 | both lost 0.013 | draw, time ran out 0.644 | draw, missiles spent 0.000 | shot down 0.184 | flew out of limits 0.000 | fight length (s) 234.784 | launches per aircraft 2.363 | hits per launch 0.078 | launch range (km) 33.892 | over 9 g 0.003 | fights 9656.000 | red wins vs tree 0.946 | red wins vs pool 0.046 | red lost vs pool 0.021 | 99 0.955 | 19 0.070 | 15 0.024 | 10 0.033 | 25 0.028 | 0 0.031 | 5 0.030 | 10 0.505 | pool size 8.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 13/50 episodes, total num timesteps 33600000/120000000, FPS 5477.
+
+average episode rewards is 35.34085476623004
+one side lost 0.326 | both lost 0.010 | draw, time ran out 0.664 | draw, missiles spent 0.000 | shot down 0.173 | flew out of limits 0.000 | fight length (s) 238.156 | launches per aircraft 2.365 | hits per launch 0.073 | launch range (km) 33.770 | over 9 g 0.003 | fights 10459.000 | red wins vs tree 0.955 | red wins vs pool 0.042 | red lost vs pool 0.018 | 99 0.960 | 19 0.060 | 15 0.033 | 10 0.013 | 25 0.031 | 0 0.034 | 5 0.018 | 10 0.242 | pool size 8.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 14/50 episodes, total num timesteps 36000000/120000000, FPS 5589.
+
+average episode rewards is 38.70924611745346
+one side lost 0.333 | both lost 0.012 | draw, time ran out 0.656 | draw, missiles spent 0.000 | shot down 0.178 | flew out of limits 0.000 | fight length (s) 237.280 | launches per aircraft 2.341 | hits per launch 0.076 | launch range (km) 33.757 | over 9 g 0.003 | fights 9723.000 | red wins vs tree 0.954 | red wins vs pool 0.042 | red lost vs pool 0.020 | 99 0.953 | 19 0.081 | 15 0.027 | 10 0.025 | 25 0.023 | 0 0.036 | 5 0.021 | 10 0.141 | pool size 8.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 15/50 episodes, total num timesteps 38400000/120000000, FPS 5682.
+
+average episode rewards is 37.283547705893646
+one side lost 0.327 | both lost 0.014 | draw, time ran out 0.659 | draw, missiles spent 0.000 | shot down 0.178 | flew out of limits 0.000 | fight length (s) 237.601 | launches per aircraft 2.324 | hits per launch 0.076 | launch range (km) 33.583 | over 9 g 0.003 | fights 10418.000 | red wins vs tree 0.956 | red wins vs pool 0.042 | red lost vs pool 0.021 | 99 0.950 | 19 0.078 | 15 0.027 | 10 0.019 | 25 0.031 | 0 0.046 | 5 0.028 | 10 0.080 | pool size 8.000
+league: + self/15 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_15/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/0', 'self/5', 'self/10', 'self/15']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 16/50 episodes, total num timesteps 40800000/120000000, FPS 5687.
+
+average episode rewards is 39.70723882093443
+one side lost 0.341 | both lost 0.011 | draw, time ran out 0.648 | draw, missiles spent 0.000 | shot down 0.182 | flew out of limits 0.000 | fight length (s) 234.921 | launches per aircraft 2.293 | hits per launch 0.079 | launch range (km) 33.448 | over 9 g 0.003 | fights 9974.000 | red wins vs tree 0.966 | red wins vs pool 0.041 | red lost vs pool 0.024 | 99 0.953 | 19 0.080 | 15 0.037 | 10 0.026 | 25 0.028 | 0 0.037 | 5 0.025 | 10 0.048 | 15 0.499 | pool size 9.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 17/50 episodes, total num timesteps 43200000/120000000, FPS 5694.
+
+average episode rewards is 35.40933958577569
+one side lost 0.331 | both lost 0.012 | draw, time ran out 0.657 | draw, missiles spent 0.000 | shot down 0.177 | flew out of limits 0.000 | fight length (s) 237.300 | launches per aircraft 2.301 | hits per launch 0.077 | launch range (km) 33.426 | over 9 g 0.003 | fights 10236.000 | red wins vs tree 0.961 | red wins vs pool 0.043 | red lost vs pool 0.029 | 99 0.944 | 19 0.065 | 15 0.036 | 10 0.026 | 25 0.024 | 0 0.029 | 5 0.026 | 10 0.047 | 15 0.503 | pool size 9.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 18/50 episodes, total num timesteps 45600000/120000000, FPS 5758.
+
+average episode rewards is 39.636417969917325
+one side lost 0.337 | both lost 0.011 | draw, time ran out 0.652 | draw, missiles spent 0.000 | shot down 0.180 | flew out of limits 0.000 | fight length (s) 236.164 | launches per aircraft 2.284 | hits per launch 0.079 | launch range (km) 33.189 | over 9 g 0.003 | fights 10039.000 | red wins vs tree 0.969 | red wins vs pool 0.045 | red lost vs pool 0.025 | 99 0.944 | 19 0.085 | 15 0.031 | 10 0.026 | 25 0.029 | 0 0.032 | 5 0.025 | 10 0.041 | 15 0.312 | pool size 9.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 19/50 episodes, total num timesteps 48000000/120000000, FPS 5847.
+
+average episode rewards is 40.421826625387
+one side lost 0.339 | both lost 0.011 | draw, time ran out 0.649 | draw, missiles spent 0.000 | shot down 0.181 | flew out of limits 0.000 | fight length (s) 235.518 | launches per aircraft 2.265 | hits per launch 0.080 | launch range (km) 33.192 | over 9 g 0.003 | fights 10336.000 | red wins vs tree 0.967 | red wins vs pool 0.048 | red lost vs pool 0.022 | 99 0.940 | 19 0.086 | 15 0.026 | 10 0.025 | 25 0.032 | 0 0.044 | 5 0.029 | 10 0.059 | 15 0.196 | pool size 9.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 20/50 episodes, total num timesteps 50400000/120000000, FPS 5925.
+
+average episode rewards is 42.27523659305994
+one side lost 0.349 | both lost 0.015 | draw, time ran out 0.636 | draw, missiles spent 0.000 | shot down 0.189 | flew out of limits 0.000 | fight length (s) 233.957 | launches per aircraft 2.245 | hits per launch 0.084 | launch range (km) 33.110 | over 9 g 0.003 | fights 10144.000 | red wins vs tree 0.970 | red wins vs pool 0.045 | red lost vs pool 0.031 | 99 0.936 | 19 0.073 | 15 0.024 | 10 0.038 | 25 0.029 | 0 0.044 | 5 0.032 | 10 0.058 | 15 0.145 | pool size 9.000
+league: + self/20 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_20/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 21/50 episodes, total num timesteps 52800000/120000000, FPS 5870.
+
+average episode rewards is 40.41887384736119
+one side lost 0.343 | both lost 0.012 | draw, time ran out 0.645 | draw, missiles spent 0.000 | shot down 0.184 | flew out of limits 0.000 | fight length (s) 235.788 | launches per aircraft 2.237 | hits per launch 0.082 | launch range (km) 32.933 | over 9 g 0.003 | fights 10194.000 | red wins vs tree 0.972 | red wins vs pool 0.046 | red lost vs pool 0.030 | 99 0.934 | 19 0.072 | 15 0.020 | 10 0.034 | 25 0.027 | 0 0.054 | 5 0.030 | 10 0.042 | 15 0.098 | 20 0.501 | pool size 10.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 22/50 episodes, total num timesteps 55200000/120000000, FPS 5767.
+
+average episode rewards is 39.967478072336654
+one side lost 0.342 | both lost 0.014 | draw, time ran out 0.644 | draw, missiles spent 0.000 | shot down 0.185 | flew out of limits 0.000 | fight length (s) 236.292 | launches per aircraft 2.228 | hits per launch 0.083 | launch range (km) 33.077 | over 9 g 0.003 | fights 10147.000 | red wins vs tree 0.977 | red wins vs pool 0.049 | red lost vs pool 0.035 | 99 0.934 | 19 0.068 | 15 0.024 | 10 0.025 | 25 0.041 | 0 0.047 | 5 0.042 | 10 0.054 | 15 0.083 | 20 0.503 | pool size 10.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 23/50 episodes, total num timesteps 57600000/120000000, FPS 5818.
+
+average episode rewards is 41.80512118842846
+one side lost 0.351 | both lost 0.012 | draw, time ran out 0.637 | draw, missiles spent 0.000 | shot down 0.188 | flew out of limits 0.000 | fight length (s) 235.255 | launches per aircraft 2.209 | hits per launch 0.085 | launch range (km) 32.915 | over 9 g 0.003 | fights 10232.000 | red wins vs tree 0.981 | red wins vs pool 0.053 | red lost vs pool 0.037 | 99 0.940 | 19 0.073 | 15 0.024 | 10 0.033 | 25 0.049 | 0 0.043 | 5 0.039 | 10 0.055 | 15 0.095 | 20 0.336 | pool size 10.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 24/50 episodes, total num timesteps 60000000/120000000, FPS 5882.
+
+average episode rewards is 41.65222528554549
+one side lost 0.350 | both lost 0.016 | draw, time ran out 0.635 | draw, missiles spent 0.000 | shot down 0.190 | flew out of limits 0.000 | fight length (s) 235.396 | launches per aircraft 2.206 | hits per launch 0.086 | launch range (km) 32.708 | over 9 g 0.003 | fights 10156.000 | red wins vs tree 0.979 | red wins vs pool 0.050 | red lost vs pool 0.039 | 99 0.937 | 19 0.070 | 15 0.025 | 10 0.031 | 25 0.036 | 0 0.048 | 5 0.048 | 10 0.053 | 15 0.083 | 20 0.275 | pool size 10.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 25/50 episodes, total num timesteps 62400000/120000000, FPS 5926.
+
+average episode rewards is 42.438644331904946
+one side lost 0.352 | both lost 0.016 | draw, time ran out 0.632 | draw, missiles spent 0.000 | shot down 0.192 | flew out of limits 0.000 | fight length (s) 233.999 | launches per aircraft 2.185 | hits per launch 0.088 | launch range (km) 32.755 | over 9 g 0.003 | fights 10268.000 | red wins vs tree 0.981 | red wins vs pool 0.053 | red lost vs pool 0.039 | 99 0.940 | 19 0.069 | 15 0.030 | 10 0.022 | 25 0.048 | 0 0.049 | 5 0.049 | 10 0.043 | 15 0.081 | 20 0.227 | pool size 10.000
+league: + self/25 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_25/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 26/50 episodes, total num timesteps 64800000/120000000, FPS 5941.
+
+average episode rewards is 42.76981946624804
+one side lost 0.353 | both lost 0.019 | draw, time ran out 0.628 | draw, missiles spent 0.000 | shot down 0.196 | flew out of limits 0.000 | fight length (s) 235.049 | launches per aircraft 2.192 | hits per launch 0.089 | launch range (km) 32.482 | over 9 g 0.003 | fights 10192.000 | red wins vs tree 0.978 | red wins vs pool 0.057 | red lost vs pool 0.043 | 99 0.938 | 19 0.070 | 15 0.029 | 10 0.027 | 25 0.033 | 0 0.054 | 5 0.037 | 10 0.062 | 15 0.101 | 20 0.201 | 25 0.499 | pool size 11.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 27/50 episodes, total num timesteps 67200000/120000000, FPS 5932.
+
+average episode rewards is 44.7175498298493
+one side lost 0.356 | both lost 0.020 | draw, time ran out 0.623 | draw, missiles spent 0.000 | shot down 0.198 | flew out of limits 0.000 | fight length (s) 234.587 | launches per aircraft 2.178 | hits per launch 0.091 | launch range (km) 32.350 | over 9 g 0.003 | fights 10285.000 | red wins vs tree 0.981 | red wins vs pool 0.068 | red lost vs pool 0.042 | 99 0.940 | 19 0.074 | 15 0.042 | 10 0.027 | 25 0.030 | 0 0.076 | 5 0.044 | 10 0.066 | 15 0.111 | 20 0.221 | 25 0.500 | pool size 11.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 28/50 episodes, total num timesteps 69600000/120000000, FPS 5874.
+
+average episode rewards is 45.37388724035608
+one side lost 0.357 | both lost 0.024 | draw, time ran out 0.620 | draw, missiles spent 0.000 | shot down 0.202 | flew out of limits 0.000 | fight length (s) 235.811 | launches per aircraft 2.171 | hits per launch 0.093 | launch range (km) 31.910 | over 9 g 0.003 | fights 10110.000 | red wins vs tree 0.977 | red wins vs pool 0.076 | red lost vs pool 0.048 | 99 0.939 | 19 0.075 | 15 0.047 | 10 0.029 | 25 0.047 | 0 0.075 | 5 0.057 | 10 0.069 | 15 0.122 | 20 0.230 | 25 0.393 | pool size 11.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 29/50 episodes, total num timesteps 72000000/120000000, FPS 5867.
+
+average episode rewards is 45.48252020644659
+one side lost 0.362 | both lost 0.023 | draw, time ran out 0.615 | draw, missiles spent 0.000 | shot down 0.204 | flew out of limits 0.000 | fight length (s) 236.095 | launches per aircraft 2.161 | hits per launch 0.094 | launch range (km) 32.006 | over 9 g 0.003 | fights 10269.000 | red wins vs tree 0.983 | red wins vs pool 0.082 | red lost vs pool 0.051 | 99 0.941 | 19 0.067 | 15 0.034 | 10 0.034 | 25 0.036 | 0 0.071 | 5 0.062 | 10 0.085 | 15 0.162 | 20 0.245 | 25 0.325 | pool size 11.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 30/50 episodes, total num timesteps 74400000/120000000, FPS 5864.
+
+average episode rewards is 48.06355806355806
+one side lost 0.361 | both lost 0.024 | draw, time ran out 0.615 | draw, missiles spent 0.000 | shot down 0.204 | flew out of limits 0.000 | fight length (s) 235.824 | launches per aircraft 2.136 | hits per launch 0.096 | launch range (km) 32.006 | over 9 g 0.004 | fights 10101.000 | red wins vs tree 0.986 | red wins vs pool 0.082 | red lost vs pool 0.047 | 99 0.943 | 19 0.066 | 15 0.033 | 10 0.027 | 25 0.024 | 0 0.054 | 5 0.070 | 10 0.084 | 15 0.169 | 20 0.282 | 25 0.309 | pool size 11.000
+league: + self/30 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_30/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 31/50 episodes, total num timesteps 76800000/120000000, FPS 5768.
+
+average episode rewards is 50.42646201670876
+one side lost 0.371 | both lost 0.023 | draw, time ran out 0.606 | draw, missiles spent 0.000 | shot down 0.209 | flew out of limits 0.000 | fight length (s) 234.423 | launches per aircraft 2.132 | hits per launch 0.098 | launch range (km) 31.756 | over 9 g 0.004 | fights 10294.000 | red wins vs tree 0.981 | red wins vs pool 0.092 | red lost vs pool 0.043 | 99 0.942 | 19 0.061 | 15 0.044 | 10 0.027 | 25 0.029 | 0 0.066 | 5 0.057 | 10 0.084 | 15 0.193 | 20 0.299 | 25 0.309 | 30 0.499 | pool size 12.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 32/50 episodes, total num timesteps 79200000/120000000, FPS 5650.
+
+average episode rewards is 51.34749680338349
+one side lost 0.379 | both lost 0.023 | draw, time ran out 0.598 | draw, missiles spent 0.000 | shot down 0.212 | flew out of limits 0.000 | fight length (s) 234.620 | launches per aircraft 2.131 | hits per launch 0.100 | launch range (km) 31.688 | over 9 g 0.004 | fights 10167.000 | red wins vs tree 0.982 | red wins vs pool 0.101 | red lost vs pool 0.045 | 99 0.943 | 19 0.055 | 15 0.042 | 10 0.021 | 25 0.023 | 0 0.079 | 5 0.071 | 10 0.116 | 15 0.222 | 20 0.319 | 25 0.314 | 30 0.508 | pool size 12.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 33/50 episodes, total num timesteps 81600000/120000000, FPS 5611.
+
+average episode rewards is 53.263753413968004
+one side lost 0.382 | both lost 0.022 | draw, time ran out 0.596 | draw, missiles spent 0.000 | shot down 0.213 | flew out of limits 0.000 | fight length (s) 235.386 | launches per aircraft 2.141 | hits per launch 0.099 | launch range (km) 31.665 | over 9 g 0.004 | fights 10252.000 | red wins vs tree 0.983 | red wins vs pool 0.114 | red lost vs pool 0.043 | 99 0.944 | 19 0.048 | 15 0.050 | 10 0.026 | 25 0.025 | 0 0.095 | 5 0.070 | 10 0.126 | 15 0.256 | 20 0.358 | 25 0.340 | 30 0.416 | pool size 12.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 34/50 episodes, total num timesteps 84000000/120000000, FPS 5613.
+
+average episode rewards is 55.20601066408143
+one side lost 0.394 | both lost 0.024 | draw, time ran out 0.582 | draw, missiles spent 0.000 | shot down 0.221 | flew out of limits 0.000 | fight length (s) 233.058 | launches per aircraft 2.110 | hits per launch 0.105 | launch range (km) 31.426 | over 9 g 0.004 | fights 10315.000 | red wins vs tree 0.981 | red wins vs pool 0.118 | red lost vs pool 0.048 | 99 0.943 | 19 0.053 | 15 0.057 | 10 0.017 | 25 0.028 | 0 0.071 | 5 0.077 | 10 0.117 | 15 0.267 | 20 0.405 | 25 0.369 | 30 0.356 | pool size 12.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 35/50 episodes, total num timesteps 86400000/120000000, FPS 5608.
+
+average episode rewards is 56.69737224861825
+one side lost 0.399 | both lost 0.021 | draw, time ran out 0.579 | draw, missiles spent 0.000 | shot down 0.221 | flew out of limits 0.000 | fight length (s) 233.016 | launches per aircraft 2.121 | hits per launch 0.104 | launch range (km) 31.313 | over 9 g 0.004 | fights 10313.000 | red wins vs tree 0.984 | red wins vs pool 0.131 | red lost vs pool 0.042 | 99 0.946 | 19 0.067 | 15 0.066 | 10 0.029 | 25 0.035 | 0 0.070 | 5 0.077 | 10 0.137 | 15 0.294 | 20 0.405 | 25 0.391 | 30 0.336 | pool size 12.000
+league: + self/35 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_35/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 36/50 episodes, total num timesteps 88800000/120000000, FPS 5561.
+
+average episode rewards is 56.96451142440447
+one side lost 0.399 | both lost 0.025 | draw, time ran out 0.577 | draw, missiles spent 0.000 | shot down 0.224 | flew out of limits 0.000 | fight length (s) 232.909 | launches per aircraft 2.116 | hits per launch 0.106 | launch range (km) 31.380 | over 9 g 0.004 | fights 10285.000 | red wins vs tree 0.984 | red wins vs pool 0.133 | red lost vs pool 0.048 | 99 0.948 | 19 0.059 | 15 0.066 | 10 0.026 | 25 0.031 | 0 0.088 | 5 0.099 | 10 0.160 | 15 0.322 | 20 0.406 | 25 0.417 | 30 0.327 | 35 0.500 | pool size 13.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 37/50 episodes, total num timesteps 91200000/120000000, FPS 5509.
+
+average episode rewards is 59.401676462086904
+one side lost 0.409 | both lost 0.024 | draw, time ran out 0.567 | draw, missiles spent 0.000 | shot down 0.228 | flew out of limits 0.000 | fight length (s) 232.377 | launches per aircraft 2.125 | hits per launch 0.107 | launch range (km) 31.127 | over 9 g 0.004 | fights 10379.000 | red wins vs tree 0.985 | red wins vs pool 0.149 | red lost vs pool 0.045 | 99 0.951 | 19 0.078 | 15 0.091 | 10 0.037 | 25 0.029 | 0 0.087 | 5 0.092 | 10 0.163 | 15 0.332 | 20 0.468 | 25 0.432 | 30 0.338 | 35 0.511 | pool size 13.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 38/50 episodes, total num timesteps 93600000/120000000, FPS 5500.
+
+average episode rewards is 60.60881329725551
+one side lost 0.418 | both lost 0.025 | draw, time ran out 0.557 | draw, missiles spent 0.000 | shot down 0.234 | flew out of limits 0.000 | fight length (s) 232.438 | launches per aircraft 2.138 | hits per launch 0.110 | launch range (km) 30.998 | over 9 g 0.004 | fights 10348.000 | red wins vs tree 0.982 | red wins vs pool 0.158 | red lost vs pool 0.048 | 99 0.949 | 19 0.079 | 15 0.087 | 10 0.042 | 25 0.030 | 0 0.116 | 5 0.111 | 10 0.173 | 15 0.343 | 20 0.482 | 25 0.466 | 30 0.349 | 35 0.404 | pool size 13.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 39/50 episodes, total num timesteps 96000000/120000000, FPS 5511.
+
+average episode rewards is 61.76493293447843
+one side lost 0.417 | both lost 0.026 | draw, time ran out 0.558 | draw, missiles spent 0.000 | shot down 0.234 | flew out of limits 0.000 | fight length (s) 231.741 | launches per aircraft 2.117 | hits per launch 0.111 | launch range (km) 31.190 | over 9 g 0.004 | fights 10363.000 | red wins vs tree 0.982 | red wins vs pool 0.156 | red lost vs pool 0.047 | 99 0.949 | 19 0.068 | 15 0.089 | 10 0.036 | 25 0.030 | 0 0.094 | 5 0.105 | 10 0.192 | 15 0.364 | 20 0.497 | 25 0.498 | 30 0.380 | 35 0.368 | pool size 13.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 40/50 episodes, total num timesteps 98400000/120000000, FPS 5519.
+
+average episode rewards is 62.31454005934718
+one side lost 0.426 | both lost 0.021 | draw, time ran out 0.552 | draw, missiles spent 0.000 | shot down 0.234 | flew out of limits 0.000 | fight length (s) 230.867 | launches per aircraft 2.114 | hits per launch 0.111 | launch range (km) 30.870 | over 9 g 0.004 | fights 10447.000 | red wins vs tree 0.984 | red wins vs pool 0.168 | red lost vs pool 0.046 | 99 0.953 | 19 0.065 | 15 0.101 | 10 0.040 | 25 0.039 | 0 0.088 | 5 0.108 | 10 0.203 | 15 0.408 | 20 0.519 | 25 0.515 | 30 0.391 | 35 0.344 | pool size 13.000
+league: + self/40 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_40/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35', 'self/40']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 41/50 episodes, total num timesteps 100800000/120000000, FPS 5464.
+
+average episode rewards is 61.32827884994092
+one side lost 0.416 | both lost 0.019 | draw, time ran out 0.564 | draw, missiles spent 0.000 | shot down 0.228 | flew out of limits 0.000 | fight length (s) 232.991 | launches per aircraft 2.118 | hits per launch 0.107 | launch range (km) 31.019 | over 9 g 0.004 | fights 10156.000 | red wins vs tree 0.980 | red wins vs pool 0.163 | red lost vs pool 0.040 | 99 0.953 | 19 0.063 | 15 0.092 | 10 0.041 | 25 0.028 | 0 0.091 | 5 0.131 | 10 0.210 | 15 0.391 | 20 0.540 | 25 0.543 | 30 0.390 | 35 0.314 | 40 0.502 | pool size 14.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 42/50 episodes, total num timesteps 103200000/120000000, FPS 5378.
+
+average episode rewards is 61.09671272034302
+one side lost 0.419 | both lost 0.023 | draw, time ran out 0.558 | draw, missiles spent 0.000 | shot down 0.233 | flew out of limits 0.000 | fight length (s) 233.089 | launches per aircraft 2.116 | hits per launch 0.110 | launch range (km) 30.861 | over 9 g 0.004 | fights 10495.000 | red wins vs tree 0.982 | red wins vs pool 0.169 | red lost vs pool 0.045 | 99 0.953 | 19 0.065 | 15 0.100 | 10 0.036 | 25 0.040 | 0 0.120 | 5 0.143 | 10 0.199 | 15 0.408 | 20 0.520 | 25 0.535 | 30 0.418 | 35 0.335 | 40 0.510 | pool size 14.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 43/50 episodes, total num timesteps 105600000/120000000, FPS 5363.
+
+average episode rewards is 66.02046727167406
+one side lost 0.444 | both lost 0.019 | draw, time ran out 0.537 | draw, missiles spent 0.000 | shot down 0.241 | flew out of limits 0.000 | fight length (s) 229.136 | launches per aircraft 2.090 | hits per launch 0.115 | launch range (km) 30.716 | over 9 g 0.004 | fights 10358.000 | red wins vs tree 0.983 | red wins vs pool 0.184 | red lost vs pool 0.047 | 99 0.953 | 19 0.058 | 15 0.116 | 10 0.040 | 25 0.042 | 0 0.135 | 5 0.152 | 10 0.215 | 15 0.441 | 20 0.548 | 25 0.533 | 30 0.452 | 35 0.338 | 40 0.381 | pool size 14.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 44/50 episodes, total num timesteps 108000000/120000000, FPS 5375.
+
+average episode rewards is 66.33168693009118
+one side lost 0.444 | both lost 0.020 | draw, time ran out 0.535 | draw, missiles spent 0.000 | shot down 0.242 | flew out of limits 0.000 | fight length (s) 229.822 | launches per aircraft 2.110 | hits per launch 0.115 | launch range (km) 30.944 | over 9 g 0.004 | fights 10528.000 | red wins vs tree 0.980 | red wins vs pool 0.189 | red lost vs pool 0.042 | 99 0.957 | 19 0.076 | 15 0.129 | 10 0.044 | 25 0.036 | 0 0.133 | 5 0.131 | 10 0.230 | 15 0.455 | 20 0.582 | 25 0.560 | 30 0.474 | 35 0.345 | 40 0.344 | pool size 14.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 45/50 episodes, total num timesteps 110400000/120000000, FPS 5377.
+
+average episode rewards is 70.06109201985491
+one side lost 0.458 | both lost 0.020 | draw, time ran out 0.521 | draw, missiles spent 0.000 | shot down 0.249 | flew out of limits 0.000 | fight length (s) 228.144 | launches per aircraft 2.095 | hits per launch 0.119 | launch range (km) 30.605 | over 9 g 0.004 | fights 10476.000 | red wins vs tree 0.983 | red wins vs pool 0.198 | red lost vs pool 0.044 | 99 0.952 | 19 0.075 | 15 0.135 | 10 0.045 | 25 0.041 | 0 0.122 | 5 0.148 | 10 0.256 | 15 0.468 | 20 0.586 | 25 0.576 | 30 0.498 | 35 0.367 | 40 0.340 | pool size 14.000
+league: + self/45 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_45/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/0', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35', 'self/40', 'self/45']
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 46/50 episodes, total num timesteps 112800000/120000000, FPS 5339.
+
+average episode rewards is 67.5074814171252
+one side lost 0.443 | both lost 0.020 | draw, time ran out 0.536 | draw, missiles spent 0.000 | shot down 0.242 | flew out of limits 0.000 | fight length (s) 231.432 | launches per aircraft 2.122 | hits per launch 0.114 | launch range (km) 30.651 | over 9 g 0.004 | fights 10359.000 | red wins vs tree 0.982 | red wins vs pool 0.202 | red lost vs pool 0.040 | 99 0.951 | 19 0.064 | 15 0.135 | 10 0.049 | 25 0.042 | 0 0.121 | 5 0.144 | 10 0.295 | 15 0.475 | 20 0.595 | 25 0.609 | 30 0.517 | 35 0.412 | 40 0.321 | 45 0.501 | pool size 15.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 47/50 episodes, total num timesteps 115200000/120000000, FPS 5309.
+
+average episode rewards is 68.04866412213741
+one side lost 0.450 | both lost 0.019 | draw, time ran out 0.531 | draw, missiles spent 0.000 | shot down 0.244 | flew out of limits 0.000 | fight length (s) 230.248 | launches per aircraft 2.127 | hits per launch 0.115 | launch range (km) 30.728 | over 9 g 0.004 | fights 10480.000 | red wins vs tree 0.983 | red wins vs pool 0.205 | red lost vs pool 0.039 | 99 0.953 | 19 0.060 | 15 0.136 | 10 0.051 | 25 0.039 | 0 0.115 | 5 0.149 | 10 0.278 | 15 0.504 | 20 0.634 | 25 0.636 | 30 0.501 | 35 0.446 | 40 0.355 | 45 0.510 | pool size 15.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 48/50 episodes, total num timesteps 117600000/120000000, FPS 5315.
+
+average episode rewards is 70.06089438629877
+one side lost 0.456 | both lost 0.018 | draw, time ran out 0.526 | draw, missiles spent 0.000 | shot down 0.246 | flew out of limits 0.000 | fight length (s) 229.121 | launches per aircraft 2.115 | hits per launch 0.116 | launch range (km) 30.600 | over 9 g 0.004 | fights 10510.000 | red wins vs tree 0.986 | red wins vs pool 0.207 | red lost vs pool 0.039 | 99 0.956 | 19 0.050 | 15 0.162 | 10 0.046 | 25 0.042 | 0 0.126 | 5 0.153 | 10 0.296 | 15 0.510 | 20 0.657 | 25 0.645 | 30 0.532 | 35 0.474 | 40 0.355 | 45 0.401 | pool size 15.000
+
+ Scenario bvr_league Algo ppo Exp bvr_league updates 49/50 episodes, total num timesteps 120000000/120000000, FPS 5317.
+
+average episode rewards is 69.53936590536765
+one side lost 0.456 | both lost 0.018 | draw, time ran out 0.527 | draw, missiles spent 0.000 | shot down 0.245 | flew out of limits 0.000 | fight length (s) 230.363 | launches per aircraft 2.125 | hits per launch 0.115 | launch range (km) 30.542 | over 9 g 0.004 | fights 10377.000 | red wins vs tree 0.984 | red wins vs pool 0.212 | red lost vs pool 0.038 | 99 0.960 | 19 0.075 | 15 0.170 | 10 0.058 | 25 0.034 | 0 0.096 | 5 0.157 | 10 0.306 | 15 0.538 | 20 0.678 | 25 0.661 | 30 0.573 | 35 0.463 | 40 0.364 | 45 0.330 | pool size 15.000
+league: + self/49 (/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_49/actor_latest.pt); pool ['bvr_selfplay_robust/99', 'bvr_dodge_robust/19', 'bvr_attack_robust/15', 'bvr_attack_bt/10', 'bvr_attack_bt/25', 'self/5', 'self/10', 'self/15', 'self/20', 'self/25', 'self/30', 'self/35', 'self/40', 'self/45', 'self/49']

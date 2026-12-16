@@ -1,0 +1,9 @@
+bvr_r3_slfire_run8/49_t0.5_seed23: PASS (8/8)
+  ok   S1 vs tree win >= 0.97           +0.971
+  ok   S2 net vs dodgeR/19 >= +0.50     +0.670
+  ok   S3 net vs attack_bt/49 >= 0      +0.090
+  ok   S3 net vs league/49 >= 0         +0.640
+  ok   S3 net vs league_slfire/49 >= 0  +0.820
+  ok   S4 net vs bt >= +0.80            +0.970
+  ok   S4 net vs rule >= +0.80          +0.920
+  ok   S4 net vs selfplayR/99 >= +0.80  +0.920

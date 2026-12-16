@@ -1,0 +1,35 @@
+check lag_f16: replayed choice = recorded action at 222/222 decisions
+check jsbsim: replayed choice = recorded action at 222/222 decisions
+
+fight 20 (red = aircraft 40, the trained policy): first decision with a different choice: t = 75 s
+obs difference (largest |lag_f16 - LAG| over the 32 inputs) and position gap at each decision before it:
+  t  69 s: obs diff 1.64e-04, horizontal position gap 0.533 m
+  t  70 s: obs diff 3.77e-04, horizontal position gap 0.566 m
+  t  71 s: obs diff 4.09e-04, horizontal position gap 0.616 m
+  t  72 s: obs diff 2.84e-04, horizontal position gap 0.664 m
+  t  73 s: obs diff 1.21e-03, horizontal position gap 0.755 m
+  t  74 s: obs diff 1.25e-03, horizontal position gap 0.893 m
+  t  75 s: obs diff 6.83e-03, horizontal position gap 1.043 m
+
+heading head (fly this many degrees off the enemy direction): probability per choice
+  t (s) | sim     |   +0 |  +30 |  -30 |  +60 |  -60 |  +90 |  -90 | +135 | -135 | +180 | chosen
+     72 | lag_f16 | 0.09 | 0.10 | 0.06 | 0.11 | 0.12 | 0.08 | 0.06 | 0.07 | 0.04 | 0.26 | +180 deg
+     72 | jsbsim  | 0.09 | 0.10 | 0.06 | 0.11 | 0.12 | 0.08 | 0.06 | 0.07 | 0.04 | 0.26 | +180 deg
+     73 | lag_f16 | 0.04 | 0.00 | 0.04 | 0.00 | 0.74 | 0.00 | 0.17 | 0.00 | 0.00 | 0.00 | -60 deg
+     73 | jsbsim  | 0.04 | 0.00 | 0.04 | 0.00 | 0.74 | 0.00 | 0.17 | 0.00 | 0.00 | 0.00 | -60 deg
+     74 | lag_f16 | 0.25 | 0.07 | 0.08 | 0.02 | 0.40 | 0.02 | 0.09 | 0.01 | 0.02 | 0.04 | -60 deg
+     74 | jsbsim  | 0.25 | 0.07 | 0.08 | 0.02 | 0.40 | 0.02 | 0.09 | 0.01 | 0.02 | 0.04 | -60 deg
+     75 | lag_f16 | 0.13 | 0.11 | 0.07 | 0.10 | 0.19 | 0.06 | 0.07 | 0.06 | 0.03 | 0.19 | +180 deg
+     75 | jsbsim  | 0.13 | 0.11 | 0.07 | 0.09 | 0.19 | 0.06 | 0.07 | 0.05 | 0.03 | 0.18 | -60 deg
+     76 | lag_f16 | 0.05 | 0.00 | 0.05 | 0.00 | 0.74 | 0.00 | 0.16 | 0.00 | 0.00 | 0.00 | -60 deg
+     76 | jsbsim  | 0.03 | 0.07 | 0.02 | 0.09 | 0.05 | 0.08 | 0.03 | 0.10 | 0.06 | 0.47 | +180 deg
+     77 | lag_f16 | 0.24 | 0.08 | 0.08 | 0.03 | 0.37 | 0.02 | 0.08 | 0.02 | 0.02 | 0.05 | -60 deg
+     77 | jsbsim  | 0.08 | 0.01 | 0.05 | 0.00 | 0.72 | 0.00 | 0.12 | 0.00 | 0.01 | 0.00 | -60 deg
+  at t = 75 s, lag_f16: top two 0.188 vs 0.186 (margin 0.002)
+  at t = 75 s, jsbsim: top two 0.193 vs 0.183 (margin 0.011)
+
+full choice at the first different decision (heading, climb, speed, fire):
+  lag_f16: heading +180 deg, climb -20 deg, speed 800 ft/s, P(fire) 0.000
+  jsbsim : heading -60 deg, climb -20 deg, speed 800 ft/s, P(fire) 0.000
+
+decisions after t0 with a different heading choice (to decision 222): 43%

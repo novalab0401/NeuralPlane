@@ -1,0 +1,14 @@
+branched env sets, seeds 1000-1199 (against the same LAG run unless named)
+  NP GPU        :  43 envs; shared with NP GPU  43; inside the union of LAG-vs-LAG sets  41
+  NP CPU        :  41 envs; shared with NP GPU  39; inside the union of LAG-vs-LAG sets  39
+  floor 1e-9    :  83 envs; shared with NP GPU  41; inside the union of LAG-vs-LAG sets  83
+  wind 1e-10    :  62 envs; shared with NP GPU  39; inside the union of LAG-vs-LAG sets  62
+  wind 1e-11    :  40 envs; shared with NP GPU  33; inside the union of LAG-vs-LAG sets  40
+  wind 1e-12    :  27 envs; shared with NP GPU  25; inside the union of LAG-vs-LAG sets  27
+  wind 1e-13    :  26 envs; shared with NP GPU  25; inside the union of LAG-vs-LAG sets  26
+  NP CPU vs GPU :  35 envs; shared with NP GPU  33; inside the union of LAG-vs-LAG sets  35
+  union of all LAG-vs-LAG perturbation sets: 83 envs
+  NP GPU branched envs that never branched in any LAG-vs-LAG run: [116, 119]
+seeds 2000-2199: NP GPU branched 49, floor 1e-9 branched 93, shared 49
+  env 116: NP vs LAG first differs at decision 713 (142.6 s)
+  env 119: NP vs LAG first differs at decision 811 (162.2 s)

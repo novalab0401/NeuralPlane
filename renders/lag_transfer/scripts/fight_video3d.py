@@ -14,6 +14,11 @@ Panels (1920x1080, 60 fps):
     info      both aircraft and the missiles: speed, altitude, g, AoA, policy decision, missile range
     charts    last 8 s of the red aircraft at 60 Hz: attitude, body rates, AoA/sideslip, load factor, surfaces, stick
 
+Behaviour-tree records (fight_record60.py with scripted_pilot: bt; 2026-12-10, overnight_1210 WORKLOG section 21):
+the info panel shows each aircraft's active tree leaf and the option it commanded, and whether it is warned of a missile
+(and how far it is); the last chart becomes the leaf timeline of both aircraft over the whole fight (launches marked);
+the traits each pilot drew are written under the overview.
+
 Time: by default the playback speed changes with the situation (x4 while nothing happens, slowing to x0.1 as an
 enemy missile closes in); the factor is shown on screen. --realtime plays at x1 throughout.
 
@@ -385,6 +390,16 @@ class Fight:
         self.nz = d['nz'][:e, rows].astype(float)
         self.alive = d['alive'][:e, rows]
         self.act = d['act'][:e, rows]
+        # behaviour-tree record: active leaf per step, traits per pilot, observation per decision
+        self.bt = 'btnode' in d.files and len(d['btnodes']) > 0
+        if self.bt:
+            self.btnode = d['btnode'][:e, rows].astype(int)
+            if len(d['learner']) < d['s'].shape[1]:      # policy vs tree: red follows the policy, not the tree
+                self.btnode[:, 0] = -1
+            self.btnames = [str(x) for x in d['btnodes']]
+            self.traits = [{k[3:]: d[k][r] for k in d.files if k.startswith('bt_')} for r in rows]
+            keep = d['dstep'] < e
+            self.dstep, self.dobs = d['dstep'][keep], d['dobs'][keep][:, rows]
         sl = np.arange(2 * k * M, (2 * k + 2) * M)
         self.mpos = d['mpos'][:e, sl].astype(float) * np.array([1, 1, -1])            # NED m
         self.mvel = d['mvel'][:e, sl].astype(float) * np.array([1, 1, -1])
@@ -497,13 +512,17 @@ def playback_times(F, realtime=False):
 
 # ====================================================================== renderer
 class Renderer:
-    def __init__(self, F, label, G=None):
+    def __init__(self, F, label, G=None, mcam=False):
         self.F, self.label, self.G = F, label, G
+        self.mcam = mcam                        # right half: missile camera (--missile-cam); with --ghost the LAG record
+                                                # then shows only as white dashed lines in the charts and the overview
+        self.split = G is not None or self.mcam
+        F.vel = np.gradient(F.pos, F.dt, axis=0)
         self.models = [f16_model(RED, int(F.missiles_cfg[0])), f16_model(BLUE, int(F.missiles_cfg[1]))]
         self.msl_model = aim120()
         self.fig = plt.figure(figsize=(W_PX / 100, H_PX / 100), dpi=100, facecolor=BG)
         fx = lambda x0, y0, w, h: [x0 / W_PX, 1 - (y0 + h) / H_PX, w / W_PX, h / H_PX]
-        if G is None:
+        if not self.split:
             self.ax_main = self._pix_axes(fx(0, 0, 1280, 720), 1280, 720)
         else:
             self.ax_main = self._pix_axes(fx(0, 0, 638, 720), 638, 720)
@@ -517,6 +536,8 @@ class Renderer:
                  ('Load factor nz [g]', [('nz', '#ff7b72')]),
                  ('Surface positions [deg]', [('stabilator', '#ffb35c'), ('flaperon', '#7aa6ff'), ('rudder', '#78d07c'), ('LEF', '#c7a5ff')]),
                  ('FCS stick / throttle out [-1..1]', [('pitch', '#ffb35c'), ('roll', '#7aa6ff'), ('yaw', '#78d07c'), ('throttle', '#c9ced6')])]
+        if F.bt:
+            specs[5] = ('Behaviour-tree leaf, whole fight (orange ticks: launches)', [('red', RED), ('blue', BLUE)])
         if G is not None:
             specs[5] = ('NeuralPlane − LAG difference  (linear, 0 = identical)', [('position red [m]', '#ff7b72'), ('position blue [m]', '#7aa6ff'),
                                                                   ('attitude [deg]', '#ffb35c'), ('surfaces [deg]', '#78d07c')])
@@ -539,6 +560,8 @@ class Renderer:
             self.charts.append((ax, lines, glines))
         self.fig.text((1284 + 8) / W_PX, 1 - 712 / H_PX, label.replace(' | ', '\n', 1), color=TXT2, fontsize=7.5, ha='left',
                       va='bottom')
+        if F.bt:
+            self.setup_bt()
         self.dyn = []
         if G is not None:
             self.setup_ghost()
@@ -555,6 +578,51 @@ class Renderer:
         self.puffs = np.array(puffs)
         self.ground_pal = np.array([to_rgb(c) for c in ('#5f7a45', '#6d8650', '#7b8b55', '#8a8f5c', '#58703f', '#6a7a4a',
                                                          '#7c7a50', '#4f6a3c', '#83865a', '#647a48')])
+
+    BT_ORDER = ('intercept', 'shoot', 'support', 'skate', 'notch', 'drag', 'last_ditch', 'winchester_run', 'winchester_press')
+    BT_SHORT = {'last_ditch': 'last-ditch', 'winchester_run': 'empty: run', 'winchester_press': 'empty: press'}
+
+    def setup_bt(self):
+        F = self.F
+        used = set(np.unique(F.btnode[F.btnode >= 0]).tolist())
+        names = [n for n in self.BT_ORDER if n in F.btnames and (n != 'skate' or F.btnames.index(n) in used)]
+        self.bt_y = np.full(len(F.btnames) + 1, np.nan)          # leaf index -> row on the chart (index -1 -> nan)
+        for k, n in enumerate(names):
+            self.bt_y[F.btnames.index(n)] = len(names) - 1 - k
+        if self.G is None:
+            self._setup_bt_chart(names)
+        self._bt_traits_text()
+
+    def _setup_bt_chart(self, names):
+        F = self.F
+        ax, lines, _ = self.charts[5]
+        pos = ax.get_position()
+        ax.set_position([pos.x0 + 30 / W_PX, pos.y0, pos.width - 30 / W_PX, pos.height])
+        ax.set_yticks(range(len(names)))
+        ax.set_yticklabels([self.BT_SHORT.get(n, n) for n in names][::-1], fontsize=7)
+        ax.set_ylim(-0.6, len(names) - 0.4)
+        ax.legend(loc='lower right', fontsize=7.5, ncol=2, frameon=True, facecolor='#151a22', edgecolor='#2a313b', labelcolor=TXT2)
+        ax.set_xlim(0, max(F.t[-1], 1))
+        for t_, kind, j, _ in F.events:
+            if kind == 'launch':
+                ax.axvline(t_, color=MSL if F.m_owner[j] == 0 else '#ffd27f', lw=0.8, alpha=0.6, ls='-' if F.m_owner[j] == 0 else ':')
+
+    def _bt_traits_text(self):
+        F = self.F
+
+        def desc(T):
+            l1 = (f"shoot ≤{T['launch_m'] / 1000:.0f} km ({'2nd shot inside 70%' if T['double'] else 'one missile at a time'}), "
+                  f"crank {60 if T['crank60'] else 30}°, cruise {T['alt_ft'] / 1000:.0f}k ft")
+            l2 = (f"defend: {'NOTCH (beam 90°)' if T['beamer'] else 'DRAG (turn 180°)'} when missile <{T['defend_m'] / 1000:.0f} km, "
+                  f"last-ditch <{T['last_m'] / 1000:.1f} km, {'run' if T['runner'] else 'press on'} when empty"
+                  + (f", skate at {T['mar_m'] / 1000:.0f} km" if T.get('skater', False) else ''))
+            return l1 + '\n      ' + l2
+        for a in range(2):
+            # a trained policy flies red when red never had a tree leaf (2026-12-12, policy vs tree videos)
+            txt = desc(F.traits[a]) if (F.btnode[:, a] >= 0).any() else 'trained policy (no behaviour tree): heading / climb / speed / launch chosen by the network'
+            self.fig.text((1284 + 6) / W_PX, 1 - (462 + 36 * a) / H_PX, ('RED  ' if a == 0 else 'BLUE ') + txt,
+                          color=RED if a == 0 else BLUE, fontsize=7.8, ha='left', va='top', zorder=30, family='DejaVu Sans Mono',
+                          bbox=dict(boxstyle='square,pad=0.25', facecolor=BG, alpha=0.82, edgecolor='none'))
 
     def setup_ghost(self):
         F, G = self.F, self.G
@@ -951,13 +1019,108 @@ class Renderer:
                         min_px=14)
         self.hud(ax, ac, msls, tau, rate, vid_t, D=F, title=title, title_color=title_color, playback=playback)
 
+    def missile_view(self, ax, F, ac, msls, tau, flick):
+        """Camera riding just behind a missile, looking along its line of sight to the target (2026-12-12, --missile-cam).
+        Red's missile in flight first (the closest to its target); else blue's missile coming at red; else red's view
+        of blue. For 2 s after a missile ends the camera stays where it ended."""
+        w, h = ax._wh
+        i = F.nearest(tau)
+        fly = [m for m in msls]
+        hold = None
+        if not fly:
+            for (te, kind, j, text) in F.events:
+                if kind == 'end' and te <= tau <= te + 2.0:
+                    hold = (j, te, text)
+        pick = None
+        for owner in (0, 1):
+            mine = [m for m in fly if F.m_owner[m['j']] == owner]
+            if mine:
+                pick = min(mine, key=lambda m: np.linalg.norm(m['p'] - ac[F.m_target[m['j']]]['p']))
+                break
+        if pick is None and hold is not None:
+            j, te, text = hold
+            ie = F.nearest(te) - 1
+            pick = dict(j=j, p=F.mpos[ie, j], v=F.mvel[ie, j], burning=False, held=text)
+        if pick is not None:
+            j = pick['j']
+            tgt = ac[F.m_target[j]]['p']
+            los = unit(tgt - pick['p'])
+            side = unit(np.cross(DOWN, los))
+            up = unit(np.cross(los, side)) * -1.0
+            cpos = pick['p'] - 9.0 * los + 1.6 * up + 0.8 * side
+            cam = Camera(cpos, pick['p'] + 200.0 * los, w, h, 34)
+            rng_m = float(np.linalg.norm(tgt - pick['p']))
+        else:
+            me, tg = ac[0]['p'], ac[1]['p']
+            los = unit(tg - me)
+            cpos = me + 12.0 * los + 1.0 * UP
+            cam = Camera(cpos, me + 200.0 * los, w, h, 34)
+            rng_m = float(np.linalg.norm(tg - me))
+        self.sky(ax, cam)
+        self.ground(ax, cam, tile=3000.0, radius=66000.0, zorder=1)
+        self.clouds(ax, cam, before_depth=12.0, zorder_far=2, zorder_near=9)
+        for m in msls:
+            self.smoke(ax, cam, m['j'], tau, zorder=3, D=F)
+        polys, cols, depth = [], [], []
+        for a, A in enumerate(ac):
+            if np.linalg.norm(A['p'] - cam.pos) > 15000 or (pick is None and a == 0):
+                continue
+            parts = self.models[a] + self.flame(A['R'], A['p'], A['u'][0], 1.0, cam, flick)
+            pp, cc, dd = self.mesh_polys(parts, A['R'], A['p'], cam, ctrl=A['ctrl'], hide=A['hide'])
+            polys.append(pp), cols.append(cc), depth.append(dd)
+        for m in msls:
+            if np.linalg.norm(m['p'] - cam.pos) > 8000:
+                continue
+            pp, cc, dd = self.mesh_polys(self.missile_parts(m['j'], tau, m['burning'], flick), self.msl_R(m['v']), m['p'], cam)
+            polys.append(pp), cols.append(cc), depth.append(dd)
+        if polys:
+            self.draw_polys(ax, np.concatenate(polys), np.concatenate(cols), np.concatenate(depth), zorder=6)
+        self._mk_off = 0
+        if pick is not None:
+            j = pick['j']
+            ta = F.m_target[j]
+            name = f"{'RED' if F.m_owner[j] == 0 else 'BLUE'} M{j % F.M + 1}"
+            tcol = BLUE if ta == 1 else RED
+            if rng_m > 400:
+                self.marker(ax, cam, ac[ta]['p'], tcol, f"{'BLUE' if ta == 1 else 'RED'}  {rng_m / 1000:.2f} km", 's')
+            vt = F.vel[i, ta]
+            closing = float(np.dot(pick['v'], los) - np.dot(vt, los))
+            alt = -pick['p'][2]
+            lines = [f"{name} -> {'BLUE' if ta == 1 else 'RED'}",
+                     f"t+     {F.mt[i, j]:6.1f} s" if 'held' not in pick else "ended",
+                     f"Mach   {np.linalg.norm(pick['v']) / sound(alt):6.2f}  ({'BURN' if pick['burning'] else 'COAST'})",
+                     f"range  {rng_m / 1000:6.2f} km",
+                     f"close  {closing:6.0f} m/s",
+                     f"tgo    {rng_m / closing:6.1f} s" if closing > 1 and 'held' not in pick else "tgo       -   "]
+            title, tcol2 = (f'MISSILE CAM  {name}', MSL if F.m_owner[j] == 0 else '#ffd27f')
+            if 'held' in pick:
+                col = '#ff6b5e' if 'HIT' in pick['held'] else '#7ee787'
+                self._add(ax.text(w / 2, h / 2 - 120, pick['held'], color=col, fontsize=15, fontweight='bold', ha='center',
+                                  va='center', zorder=21, bbox=dict(boxstyle='round,pad=0.4', fc=(0.05, 0.07, 0.1, 0.75), ec=col, lw=1.2)))
+            sub = ('behind the missile, looking down its line of sight to the target (true scale)' if F.m_owner[j] == 0
+                   else 'enemy missile coming at red (true scale)')
+        else:
+            self.marker(ax, cam, ac[1]['p'], BLUE, f"BLUE  {rng_m / 1000:.1f} km", 's')
+            lines = ['no missile in flight', f"red -> blue  {rng_m / 1000:6.2f} km"]
+            title, tcol2 = ('RED  line of sight to BLUE', '#f4f7fb')
+            sub = 'from the red nose toward blue; switches to the missile at launch'
+        self._add(ax.text(10, 10, '\n'.join(lines), color='#f4f7fb', fontsize=9.5, family='DejaVu Sans Mono', va='top',
+                          zorder=20, bbox=dict(boxstyle='round,pad=0.4', fc=(0.05, 0.07, 0.1, 0.55), ec='none')))
+        self._add(ax.text(10, h - 30, title, color=tcol2, fontsize=14, fontweight='bold', va='bottom', zorder=20,
+                          bbox=dict(boxstyle='round,pad=0.35', fc=(0.05, 0.07, 0.1, 0.6), ec=tcol2, lw=1.2)))
+        self._add(ax.text(10, h - 8, sub, color='#f4f7fb', fontsize=8.5, va='bottom', zorder=20, alpha=0.85))
+
     def frame(self, tau, rate, vid_t):
         F = self.F
         self._clear()
         rng = np.random.default_rng(int(tau * 1000))
         flick = 0.9 + 0.2 * rng.random()
         ac, msls, i = self.scene(F, tau)
-        if self.G is None:
+        if self.mcam:
+            self.main_view(self.ax_main, F, ac, msls, tau, rate, vid_t, flick, hfov=40,
+                           title='RED  trained policy', title_color=RED)
+            self.missile_view(self.ax_main2, F, ac, msls, tau, flick)
+        elif self.G is None:
             self.main_view(self.ax_main, F, ac, msls, tau, rate, vid_t, flick)
         else:
             # the same camera rule, each side computed only from its own simulator's record
@@ -1023,7 +1186,7 @@ class Renderer:
             self.draw_polys(ax, np.concatenate(polys), np.concatenate(cols), np.concatenate(depth), zorder=6)
         for a, A in enumerate(ac):
             p2 = ocam.proj(ocam.cam(to_v(A['p'])))
-            self._add(ax.text(p2[0] + 14, p2[1] - 12, f"{'RED (policy)' if a == 0 else 'BLUE (scripted)'}\n{A['p'][2] / -FT / 1000:.1f}k ft",
+            self._add(ax.text(p2[0] + 14, p2[1] - 12, f"{('RED (tree)' if a == 0 else 'BLUE (tree)') if F.bt and F.info.split(' pilot=')[1].startswith('bt ') else ('RED (policy)' if a == 0 else 'BLUE (scripted)' if not F.bt else 'BLUE (tree)')}\n{A['p'][2] / -FT / 1000:.1f}k ft",
                               color=RED if a == 0 else BLUE, fontsize=8, fontweight='bold', zorder=10))
         for m in msls:
             p2 = ocam.proj(ocam.cam(to_v(m['p'])))
@@ -1077,13 +1240,13 @@ class Renderer:
     def hud(self, ax, ac, msls, tau, rate, vid_t, D=None, title=None, title_color='#f4f7fb', playback=True):
         F, me = D or self.F, ac[0]
         w, h = ax._wh
-        split = self.G is not None
+        split = self.split
         i = F.nearest(tau)
         s = F.s[i, 0]
         vt = s[6]
         roll = math.degrees(me['ang'][0]) % 360
         roll = roll - 360 if roll > 180 else roll
-        lines = ([] if split else [f"RED  policy  {self.label.split('|')[0].strip()}"]) + [
+        lines = ([] if split else [f"RED  {'tree' if self.label.split('|')[0].strip() == 'bt' else 'policy  ' + self.label.split('|')[0].strip()}"]) + [
                  f"t      {tau:7.2f} s",
                  f"speed  {vt / KT:8.2f} kt  M{vt * FT / sound(s[2] * FT):.3f}",
                  f"alt    {s[2]:8.1f} ft",
@@ -1130,6 +1293,17 @@ class Renderer:
             if a == 0 and len(F.hdg_opts) > int(act[0]):
                 dec = f"  cmd hdg {F.hdg_opts[int(act[0])]:+4.0f}° climb {F.climb_opts[int(act[1])]:+3.0f}° spd {F.spd_opts[int(act[2])]:.0f}"
             st = '' if A['alive'] else '  LOST'
+            if F.bt:
+                nd = int(F.btnode[i, a])
+                leaf = self.BT_SHORT.get(F.btnames[nd], F.btnames[nd]) if nd >= 0 else '-'
+                di = max(int(np.searchsorted(F.dstep, i, 'right')) - 1, 0)
+                o = F.dobs[di, a]
+                warn = f" WARN {o[24] * 20:4.1f}km" if o[21] > 0.5 else ''
+                rows.append((RED if a == 0 else BLUE,
+                             f"{'RED ' if a == 0 else 'BLUE'} {s[6] / KT:3.0f}kt {s[2] / 1000:4.1f}kft {F.nz[i, a]:3.1f}g [{leaf:12s}] "
+                             f"hdg{F.hdg_opts[int(act[0])]:+4.0f} clb{F.climb_opts[int(act[1])]:+3.0f} v{F.spd_opts[int(act[2])]:.0f}"
+                             f"{warn}{st}"))
+                continue
             rows.append((RED if a == 0 else BLUE,
                          f"{'RED ' if a == 0 else 'BLUE'} {s[6] / KT:4.0f} kt {s[2] / 1000:5.1f}k ft {F.nz[i, a]:4.1f} g "
                          f"thr {F.u[i, a, 0] / 1000:4.1f}k lbf{dec}{st}"))
@@ -1171,6 +1345,14 @@ class Renderer:
         mins = [20, 10, 4, 1, 4, 0.2]
         charts = self.charts
         gdata = [[]] * 6
+        if F.bt and self.G is None:
+            ax, lines, _ = self.charts[5]
+            tt = F.t[:i + 1]
+            for a, ln in enumerate(lines[:2]):     # red, blue (a ghost adds lines after them)
+                ln.set_data(tt[::3], self.bt_y[F.btnode[:i + 1:3, a]] + (0.12 if a == 0 else -0.12))
+                ln.set_drawstyle('steps-post')
+            self._add(ax.axvline(tau, color='white', lw=0.8, alpha=0.7))
+            charts, data, mins = self.charts[:5], data[:5], mins[:5]
         if self.G is not None:
             G = self.G
             ig = min(i, G.T - 1)
@@ -1243,9 +1425,9 @@ def _all_cpus():
 
 def _worker(job):
     _all_cpus()
-    path, k, t0, t1, realtime, label, taus, rates, vts, seg_path, ghost = job
+    path, k, t0, t1, realtime, label, taus, rates, vts, seg_path, ghost, mcam = job
     F = Fight(path, k, t0, t1)
-    rd = Renderer(F, label, Fight(ghost, k) if ghost else None)
+    rd = Renderer(F, label, Fight(ghost, k) if ghost else None, mcam)
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     p = subprocess.Popen([ff, '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{W_PX}x{H_PX}',
                           '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
@@ -1268,6 +1450,7 @@ def main():
     ap.add_argument('--workers', type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument('--still', type=float, default=None, help='render one PNG at this sim time and stop')
     ap.add_argument('--out', default=None)
+    ap.add_argument('--missile-cam', action='store_true', help='right half of the main view: camera behind the missile in flight')
     ap.add_argument('--ghost', default=None, help='rec60 .npz of the same fights in the other simulator (LAG), drawn as a wireframe')
     args = ap.parse_args()
     _all_cpus()
@@ -1276,10 +1459,12 @@ def main():
     info = F.info
     label = f"{info.split(' pilot=')[1].split(' ')[0]} | {info} | fight {args.fight}"
     tag = os.path.basename(args.rec).replace('rec60_', '').replace('.npz', '')
+    if args.missile_cam:
+        tag += '_mslcam'
     if args.ghost:
         tag += '_vsLAG'
     if args.still is not None:
-        rd = Renderer(F, label, Fight(args.ghost, args.fight) if args.ghost else None)
+        rd = Renderer(F, label, Fight(args.ghost, args.fight) if args.ghost else None, args.missile_cam)
         taus, rate = playback_times(F, args.realtime)
         r = 1.0 if args.realtime else float(rate[F.idx(args.still)[0]])
         img = rd.frame(args.still, r, 0.0)
@@ -1304,7 +1489,7 @@ def main():
     os.makedirs(seg_dir, exist_ok=True)
     chunks = np.array_split(np.arange(len(taus)), args.workers)
     jobs = [(args.rec, args.fight, args.t0, args.t1, args.realtime, label, taus[c], rates[c], vts[c],
-             os.path.join(seg_dir, f'seg{q:03d}.mp4'), args.ghost) for q, c in enumerate(chunks) if len(c)]
+             os.path.join(seg_dir, f'seg{q:03d}.mp4'), args.ghost, args.missile_cam) for q, c in enumerate(chunks) if len(c)]
     t_start = time.time()
     with mproc.get_context('fork').Pool(len(jobs)) as pool:
         for q, sp in enumerate(pool.imap(_worker, jobs)):
@@ -1312,7 +1497,7 @@ def main():
     lst = os.path.join(seg_dir, 'list.txt')
     with open(lst, 'w') as f:
         for j in jobs:
-            f.write(f"file '{j[-2]}'\n")
+            f.write(f"file '{j[-3]}'\n")
     subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst,
                     '-c', 'copy', '-movflags', '+faststart', out], check=True)
     print('saved', out, f'({time.time() - t_start:.0f} s)')

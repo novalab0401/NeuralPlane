@@ -206,6 +206,17 @@ def _get_ppo_config(parser: argparse.ArgumentParser):
                        help='weight of the spatial smoothness loss: squared change of the action mean when the observation is perturbed (default: 0, off)')
     group.add_argument("--caps-sigma", type=float, default=0.05,
                        help='std of the Gaussian observation perturbation for the spatial loss (default: 0.05)')
+    # Supervised fire control (Han et al., "Supervision-Enhanced Deep Reinforcement Learning for Hybrid Action in BVR
+    # Engagement", IEEE RA-L 2026): the last MultiDiscrete head (launch) is trained with binary cross-entropy on
+    # (launch state, missile hit) pairs instead of PPO. BVR env only (algorithms/utils/sl_memory.py).
+    group.add_argument("--sl-fire", action='store_true', default=False,
+                       help='train the launch head by supervised learning on missile hits (default: off)')
+    group.add_argument("--sl-fire-coef", type=float, default=1.0,
+                       help='weight lambda of the fire-head BCE loss (paper: 1)')
+    group.add_argument("--sl-fire-batch", type=int, default=1024,
+                       help='(launch state, hit) pairs per PPO minibatch for the BCE loss (paper: 128 per update)')
+    group.add_argument("--sl-fire-capacity", type=int, default=20000,
+                       help='size of the first-in first-out (launch state, hit) memory (paper: 500 with one environment)')
     return parser
 
 

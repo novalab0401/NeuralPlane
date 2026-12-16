@@ -1,0 +1,41 @@
+/home/jaeho/anaconda3/envs/Neuralplane/lib/python3.10/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+bvr_r4_slfire_bt7/30: /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-11_14-41-26_BVR_bvr_league4_bt7_F16_ppo_bvr_r4_slfire_bt7/episode_30/actor_latest.pt  fire threshold 0.3
+bvr_dodge_robust/19: /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-08_11-08-36_BVR_bvr_dodge_robust_F16_ppo_bvr_dodge_robust/episode_19/actor_latest.pt
+bvr_attack_bt/49: /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_05-55-38_BVR_bvr_attack_bt_F16_ppo_bvr_attack_bt/episode_49/actor_latest.pt
+bvr_league/49: /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-29-17_BVR_bvr_league_F16_ppo_bvr_league/episode_49/actor_latest.pt
+bvr_league_slfire/49: /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-10_11-40-33_BVR_bvr_league_F16_ppo_bvr_league_slfire/episode_49/actor_latest.pt
+bvr_selfplay_robust/99: /home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-08_18-41-47_BVR_bvr_selfplay_robust_F16_ppo_bvr_selfplay_robust/episode_99/actor_latest.pt
+bvr_attack_bt overrides={'opponent': 'self', 'missiles': [4, 4]} pilots=8 pairs=64 fights=12800 seed=11
+  t=  0 s  done 0.000  1 s
+  t= 50 s  done 0.037  72 s
+  t=100 s  done 0.351  145 s
+  t=150 s  done 0.515  216 s
+  t=200 s  done 0.616  285 s
+  t=250 s  done 0.690  354 s
+bvr_attack_bt overrides={'opponent': 'self', 'missiles': [4, 4]} fights=12800 (200 per ordered pair) seed=11 time 429 s
+outcome over all fights: red wins 0.294, blue wins 0.291, both lost 0.130, draw 0.284
+seat check (mirror fights only, red wins - blue wins): +0.012
+
+NET SCORE row vs column = P(row wins) - P(column wins), both seats pooled (400 fights per cell; standard error about 0.020)
+                       0      1      2      3      4      5      6      7
+r4_slfire_bt7/30       .  +0.63  +0.12  +0.63  +0.80  +0.92  +0.98  +0.96   [0] mean +0.719
+dodgeR/19          -0.63      .  -0.01  -0.01  -0.63  +0.18  +0.01  +0.84   [1] mean -0.034
+attack_bt/49       -0.12  +0.01      .  -0.24  -0.06  +0.91  +0.81  +0.83   [2] mean +0.304
+league/49          -0.63  +0.01  +0.24      .  +0.59  +0.98  +0.99  +0.91   [3] mean +0.443
+league_slfire/49   -0.80  +0.63  +0.06  -0.59      .  +0.52  +0.92  +0.87   [4] mean +0.229
+selfplayR/99       -0.92  -0.18  -0.91  -0.98  -0.52      .  -0.15  +0.01   [5] mean -0.523
+bt                 -0.98  -0.01  -0.81  -0.99  -0.92  +0.15      .  +0.14   [6] mean -0.489
+rule               -0.96  -0.84  -0.83  -0.91  -0.87  -0.01  -0.14      .   [7] mean -0.650
+
+DRAW share (both alive at the end)
+r4_slfire_bt7/30    0.26   0.36   0.81   0.22   0.07   0.01   0.01   0.00
+dodgeR/19           0.36   0.99   0.97   0.98   0.35   0.81   0.74   0.12
+attack_bt/49        0.81   0.97   0.86   0.72   0.69   0.01   0.01   0.00
+league/49           0.22   0.98   0.72   0.61   0.17   0.01   0.00   0.00
+league_slfire/49    0.07   0.35   0.69   0.17   0.01   0.02   0.04   0.00
+selfplayR/99        0.01   0.81   0.01   0.01   0.02   1.00   0.01   0.01
+bt                  0.01   0.74   0.01   0.00   0.04   0.01   0.17   0.00
+rule                0.00   0.12   0.00   0.00   0.00   0.01   0.00   0.00
+
+non-transitive triples (A>B>C>A, every margin > 2 SE and > 0.05): 0
