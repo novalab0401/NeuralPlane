@@ -108,6 +108,6 @@ reward_death: -200.0
 reward_shot: -10.0
 reward_evade: 10.0
 reward_draw: -50.0
-team_reward_share: 0.0       # 0 = own reward only; 1 = every flight member gets the flight's mean
+team_reward_share: 1.0       # 1 = every flight member learns from the flight's mean of own rewards (plan Q4, 2026-12-17: team reward); 0 = own reward only
 
 obs_noise_std: 0.0            # main comparison without noise (plan 3.2, 2026-12-17); noise is a separate study (was 0.02)

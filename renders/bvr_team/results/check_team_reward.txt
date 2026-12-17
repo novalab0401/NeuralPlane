@@ -1,0 +1,4 @@
+check_team_reward: 256 2v2 fights x 200 decisions, random actions (launch 15%), team_reward_share 1
+flight-decisions with any own reward: 13584; with the two own rewards different: 13199
+largest gap between flight members' rewards: 0; largest gap to the flight mean of own rewards: 0
+RESULT: PASS
