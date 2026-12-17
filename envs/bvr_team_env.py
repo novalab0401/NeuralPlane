@@ -54,6 +54,7 @@ class BVRTeamEnv(gym.Env):
             np.random.seed(random_seed)
         # starting conditions from their own CPU generator (as BVREnv), datalink drops from another one, so a seed
         # gives the same fights on any device and whatever the link does
+        # self.seeds records the seed each generator really started from (drawn ones too), for run logs
         self.gen, self.link_gen = torch.Generator(), torch.Generator()
         if random_seed is not None:
             self.gen.manual_seed(random_seed)
@@ -61,6 +62,8 @@ class BVRTeamEnv(gym.Env):
         else:
             self.gen.seed()
             self.link_gen.seed()
+        self.seeds = {'random_seed': random_seed, 'start': self.gen.initial_seed(), 'link': self.link_gen.initial_seed(),
+                      'torch_global': torch.initial_seed()}
 
         assert getattr(cfg, 'controller', 'fcs') == 'fcs', 'BVRTeamEnv flies with the classical flight controller only'
         assert getattr(cfg, 'action_mode', 'discrete') == 'discrete', 'BVRTeamEnv has discrete options only'
@@ -101,6 +104,7 @@ class BVRTeamEnv(gym.Env):
         self.slot_tidx = torch.zeros(n * M, dtype=torch.long, device=dev)    # which of its owner's enemies a slot flies at
 
         self.opponent = cfg.opponent
+        self.random_seed = random_seed
         self.learner = rows if self.opponent == 'self' else rows[self.team == 0]
         self.num_agents = len(self.learner) // num_envs
 
@@ -119,13 +123,25 @@ class BVRTeamEnv(gym.Env):
         self.acquire_cos = math.cos(math.radians(cfg.seeker_acquire_deg))
         self.gimbal_cos = math.cos(math.radians(cfg.seeker_gimbal_deg))
         self.warn_active_only = cfg.missile_warning == 'active'
+        # enemy_info, ally_info, link_loss: the blue flight's information condition (the variable of Exp 0-3);
+        # red_enemy_info, red_ally_info, red_link_loss: the red flight's, fixed across them (default: as blue's)
         self.enemy_info = getattr(cfg, 'enemy_info', 'full')
-        assert self.enemy_info in ('full', 'tracks')
-        assert self.radar or self.enemy_info == 'full', 'enemy_info: tracks needs radar: true'
         self.ally_info = bool(getattr(cfg, 'ally_info', True)) and k > 1      # tracks and support over the link
+        self.link_loss = float(getattr(cfg, 'link_loss', 0.0))
+        self.red_enemy_info = getattr(cfg, 'red_enemy_info', self.enemy_info)
+        self.red_ally_info = bool(getattr(cfg, 'red_ally_info', self.ally_info)) and k > 1
+        self.red_link_loss = float(getattr(cfg, 'red_link_loss', self.link_loss))
+        for info in (self.enemy_info, self.red_enemy_info):
+            assert info in ('full', 'tracks')
+            assert self.radar or info == 'full', 'enemy_info: tracks needs radar: true'
+        blue = self.team == 0
+        per_team = lambda b_val, r_val, dtype: torch.where(blue, torch.tensor(b_val, dtype=dtype, device=dev),
+                                                           torch.tensor(r_val, dtype=dtype, device=dev))
+        self.tracks_row = per_team(self.enemy_info == 'tracks', self.red_enemy_info == 'tracks', torch.bool)
+        self.ally_info_row = per_team(self.ally_info, self.red_ally_info, torch.bool)
+        self.link_loss_row = per_team(self.link_loss, self.red_link_loss, torch.float32)
         self.ally_state = bool(getattr(cfg, 'ally_state', True)) and k > 1    # the wingman's state in my observation
         self.rwr = bool(getattr(cfg, 'rwr', False))                           # "its radar has me" in my observation
-        self.link_loss = float(getattr(cfg, 'link_loss', 0.0))
         self.team_support = getattr(cfg, 'missile_support', 'team') == 'team'
         self.launch_on_team = getattr(cfg, 'launch_on', 'own') == 'team'
 
@@ -153,6 +169,18 @@ class BVRTeamEnv(gym.Env):
         self.record = False
         self.trace = []
         self._noise_idx = None
+        # scripted_pilot (opponent: scripted): rule = scripted_action's smoke-test rule; bt = the 2-ship behaviour tree
+        # (envs/bvr_team_bt.py), a new pilot per red aircraft per fight, from its own generator
+        self.scripted_pilot = getattr(cfg, 'scripted_pilot', 'rule')
+        assert self.scripted_pilot in ('rule', 'bt')
+        self.bt = None
+        if self.opponent != 'self' and self.scripted_pilot == 'bt':
+            try:
+                from .bvr_team_bt import TeamBehaviorTree
+            except ImportError:
+                from bvr_team_bt import TeamBehaviorTree
+            self.bt = TeamBehaviorTree(self, None if random_seed is None else random_seed + 104729)
+            self.seeds['bt'] = self.bt.seed
         self._reset(torch.ones(num_envs, dtype=torch.bool, device=dev))
         self.num_observation = self._obs().shape[1]
         self.observation_space = gym.spaces.Box(low=-np.inf, high=np.inf, shape=(self.num_observation,))
@@ -186,14 +214,15 @@ class BVRTeamEnv(gym.Env):
         self.lock = (self.alive[:, None] & self.alive[E] & (dist <= self.lock_range)
                      & ((rel * nose[:, None]).sum(-1) / dist >= self.lock_cos))
         track = self.lock
-        if self.ally_info:
-            # a wingman's track reaches me if the link from it to me is up (my wingman's enemies are mine, same order)
+        if self.k > 1:
+            # a wingman's track reaches me if my flight shares tracks (ally_info) and the link from it to me is up
+            # (my wingman's enemies are mine, same order)
             shared = (self.link[:, :, None] & self.lock[self.mates] & self.alive[self.mates][:, :, None]).any(dim=1)
-            track = track | shared
+            track = track | (shared & self.ally_info_row[:, None])
         self.track = track
         # full: the exact state of every enemy, also one that is down (it stays where it was lost, as BVREnv's heading
         # reference does); tracks: only live enemies in a track, so a lost one's last sighting just ages
-        seen = (self.track & self.alive[E]) if self.enemy_info == 'tracks' else torch.ones_like(self.track)
+        seen = torch.where(self.tracks_row[:, None], self.track & self.alive[E], torch.ones_like(self.track))
         vel = self._vel_si()
         self.est_pos = torch.where(seen[..., None], pos[E], self.est_pos)
         self.est_vel = torch.where(seen[..., None], vel[E], self.est_vel)
@@ -208,9 +237,10 @@ class BVRTeamEnv(gym.Env):
                 & (self._t_rows() - self.last_launch >= self.config.min_launch_interval))
 
     def _sample_link(self):
-        if self.ally_info and self.link_loss > 0:
-            up = torch.rand(self.link.shape, generator=self.link_gen) >= self.link_loss
-            self.link = up.to(self.device)
+        lossy = self.ally_info_row & (self.link_loss_row > 0)
+        if lossy.any():
+            up = torch.rand(self.link.shape, generator=self.link_gen).to(self.device) >= self.link_loss_row[:, None]
+            self.link = up | ~lossy[:, None]
 
     # ------------------------------------------------------------------ reset
     def _reset(self, env_mask):
@@ -276,6 +306,8 @@ class BVRTeamEnv(gym.Env):
         self.est_pos[rows], self.est_vel[rows] = pos[self.enemies[rows]], vel[self.enemies[rows]]
         self.est_age[rows] = 0.0
         self._update_sensors(pos)
+        if self.bt is not None:
+            self.bt.reset(env_mask)
 
     def reset(self):
         self._reset(torch.ones(self.num_envs, dtype=torch.bool, device=self.device))
@@ -337,6 +369,17 @@ class BVRTeamEnv(gym.Env):
         zeros = torch.zeros_like(done)
         return self._noisy(self._obs())[self.learner], reward[self.learner], done, zeros, zeros, {}
 
+    def run_info(self):
+        """What this env plays against and from which seeds, for the run's log (opponent type, red's information
+        condition, the seeds each generator really started from)."""
+        info = {'opponent': self.opponent, 'scripted_pilot': self.scripted_pilot if self.opponent != 'self' else None,
+                'enemy_info': self.enemy_info, 'ally_info': self.ally_info, 'link_loss': self.link_loss,
+                'red_enemy_info': self.red_enemy_info, 'red_ally_info': self.red_ally_info,
+                'red_link_loss': self.red_link_loss, 'seeds': dict(self.seeds)}
+        if self.bt is not None:
+            info['bt_sort_km'] = self.bt.sort_m / 1000.0
+        return info
+
     def pop_stats(self):
         s, self.stats = self.stats, {}
         fights = s.pop('fights', 0)
@@ -390,7 +433,10 @@ class BVRTeamEnv(gym.Env):
     def scripted_action(self):
         """The red (enemy) flight's rule: each aircraft flies at the nearest enemy it knows of, level and fast, and launches
         at it inside its fight's launch range. For smoke tests only: the launch range check uses the true range, not
-        the estimate (the 2-ship BT opponent gets its own input specification)."""
+        the estimate. With scripted_pilot: bt the red flight is the 2-ship behaviour tree instead (envs/bvr_team_bt.py),
+        which reads only red's own observation rows."""
+        if self.bt is not None:
+            return self.bt.act(self._obs())
         cfg = self.config
         pos = self._pos_si()
         est = self._estimate()
@@ -521,7 +567,7 @@ class BVRTeamEnv(gym.Env):
             wb = torch.atan2(wr[..., 1], wr[..., 0]) - heading[:, None]
             wh = s[W, 5] - heading[:, None]
             blocks.append(torch.stack((
-                on, on * f(self.link & self.ally_info), on * torch.sin(wb), on * torch.cos(wb), on * wr.norm(dim=-1) / 50000,
+                on, on * f(self.link & self.ally_info_row[:, None]), on * torch.sin(wb), on * torch.cos(wb), on * wr.norm(dim=-1) / 50000,
                 on * wr[..., 2] / 5000, on * torch.sin(wh), on * torch.cos(wh), on * s[W, 6] * FT / MACH,
                 on * f(self.ammo[W] - self.used[W]) / M), -1).reshape(self.n, -1))
 

@@ -95,12 +95,22 @@ rwr: false
 link_loss: 0.0               # chance that the link from one wingman to the other is down for the next decision (1 s)
 missile_support: team        # team = a missile is supported while any linked flight member tracks its target; own = only its launcher
 launch_on: own               # own = launch needs my own radar track of the target; team = a track shared by my wingman will do
+# red's information condition, fixed across Exp 0-3 (2026-12-17; the keys above are blue's, the variable): radar
+# tracks, tracks shared over a lossless link. Unset = as blue's.
+red_enemy_info: tracks
+red_ally_info: true
+red_link_loss: 0.0
 
 # ---- opponent -------------------------------------------------------------------------------------------------------
 # self = the policy flies every aircraft; scripted = the red (enemy) flight follows a rule (fly at the nearest enemy, level and
 # fast, launch inside scripted_launch_range_km)
 opponent: scripted
+# scripted_pilot: rule = the smoke-test rule above (BVRTeamEnv.scripted_action; launch check on the true range);
+#   bt = the 2-ship behaviour tree (envs/bvr_team_bt.py, 2026-12-17): envs/bvr_bt.py's pilots on red's own observation,
+#   plus a lead-called sort (azimuth or range, whichever separates the two contacts more), held inside bt_sort_km
+scripted_pilot: rule
 scripted_launch_range_km: [20, 45]
+bt_sort_km: 74               # 40 nm, the sort point of a two-ship BVR timeline (renders/bvr_team/BT_2SHIP_REVIEW.md)
 
 # ---- rewards (per aircraft, as 1v1 bvr_league.yaml) ---------------------------------------------------------------
 reward_kill: 200.0

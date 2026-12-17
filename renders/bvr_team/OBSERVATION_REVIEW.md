@@ -49,7 +49,9 @@ Exp 0의 이름은 **전 적기 운동 상태 상시 관측**을 제안한다. �
 |M03|[SMACv2 (2022 프리프린트)](https://arxiv.org/abs/2212.07489)|초록 · Abstract|기존 부분 관측의 실질적 제약을 검토하고 EPO 제안|관측을 가린 뒤 실제로 정보 부족이 발생하는지 검사할 근거|
 |M04|[VMAS Navigation](https://github.com/proroklab/VectorizedMultiAgentSimulator/blob/main/vmas/scenarios/navigation.py)|코드 · Scenario.observation|자기 위치·속도, 목표 상대 위치. 충돌 설정 시 센서 측정 포함|설정에 따라 입력이 다름. VMAS 전체로 일반화 금지|
 
-## Exp 0–3 비교 설계 제안
+## Exp 0–3 비교 설계 제안 당시의 기록
+
+**후속 결정** — 최신 기준은 [작업 계획의 추가 결정](WORK_PLAN.md)이다. 아래 설계 중 제어 기준 통일은 채택하지 않았고, H3 링크 열화 학습은 핵심 실험에 포함했다. 아래 코드 진단은 변경 전 기준이며 현 설정은 ally_state와 ally_info 분리, rwr=false, obs_noise_std=0.0이다.
 
 주 비교의 단위는 **Red Actor가 적 상태를 갱신할 수 있는 정보원**이다. 공유는 여기서 적 트랙 전달만 뜻한다. 아군 자기 상태의 송신까지 모두 끄는 실험은 별도의 묶음 비교로 표시한다.
 

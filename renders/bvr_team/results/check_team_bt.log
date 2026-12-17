@@ -1,0 +1,23 @@
+check_team_bt: device cuda:0
+1 interface: obs (16, 65), red actions in range, blue rows = learner actions, finite: ok
+2 inputs only: red decisions changed by scrambling blue rows: 0; same obs and snapshot -> same actions and tree state: True: ok
+3 Exp 2 (tracks, link 0)    : red link up 1.000, blue link up 1.000; share of estimates not current: red 0.260, blue 0.290
+3 Exp 0 (blue full)         : red link up 1.000, blue link up 1.000; share of estimates not current: red 0.261, blue 0.000
+3 Exp 1 (blue link_loss 1)  : red link up 1.000, blue link up 0.000; share of estimates not current: red 0.260, blue 0.416
+3 red info fixed (red link always up, red on tracks in every condition; blue follows its own): ok
+4 starts: largest state difference of the first fights, rule vs bt: 0: ok
+5 sort: red targets differ in 30200/30200 fight-decisions with all four alive; lead sort azimuth 0.90, range 0.10: ok
+6 partial reset: other fights' tree state kept True; reset fight redrawn True; node cleared and last_node kept True: ok
+RESULT (1-6): PASS
+7 blue = random: run info {'opponent': 'scripted', 'scripted_pilot': 'bt', 'enemy_info': 'tracks', 'ally_info': True, 'link_loss': 0.0, 'red_enemy_info': 'tracks', 'red_ally_info': True, 'red_link_loss': 0.0, 'seeds': {'random_seed': 11, 'start': 11, 'link': 7930, 'torch_global': 11, 'bt': 104740}, 'bt_sort_km': 74.0}
+    red decisions by live aircraft: 568014; rows where "decided" and "alive before" disagree: 0 (ok)
+7 blue = random: 956 fights; blue won 0.074, red won 0.882, both lost 0.000, draws 0.044; fight 254 s; launches/aircraft 2.83; hits/launch 0.199; launch km 59.9; lost to limits 0.000  (321 s)
+    red leaves: last_ditch 0.059, notch 0.063, drag 0.078, shoot 0.006, support 0.060, winchester_run 0.003, winchester_press 0.004, intercept 0.727
+7 blue = rule: run info {'opponent': 'scripted', 'scripted_pilot': 'bt', 'enemy_info': 'tracks', 'ally_info': True, 'link_loss': 0.0, 'red_enemy_info': 'tracks', 'red_ally_info': True, 'red_link_loss': 0.0, 'seeds': {'random_seed': 11, 'start': 11, 'link': 7930, 'torch_global': 11, 'bt': 104740}, 'bt_sort_km': 74.0}
+    red decisions by live aircraft: 602039; rows where "decided" and "alive before" disagree: 0 (ok)
+7 blue = rule  : 1699 fights; blue won 0.051, red won 0.824, both lost 0.107, draws 0.018; fight 154 s; launches/aircraft 2.50; hits/launch 0.305; launch km 29.6; lost to limits 0.000  (326 s)
+    red leaves: last_ditch 0.029, notch 0.024, drag 0.023, shoot 0.009, support 0.079, winchester_run 0.002, winchester_press 0.002, intercept 0.833
+7 blue = tree: run info {'opponent': 'scripted', 'scripted_pilot': 'bt', 'enemy_info': 'tracks', 'ally_info': True, 'link_loss': 0.0, 'red_enemy_info': 'tracks', 'red_ally_info': True, 'red_link_loss': 0.0, 'seeds': {'random_seed': 11, 'start': 11, 'link': 7930, 'torch_global': 11, 'bt': 104740}, 'bt_sort_km': 74.0}, mirror tree seed 999
+    red decisions by live aircraft: 590329; rows where "decided" and "alive before" disagree: 0 (ok)
+7 blue = tree  : 1650 fights; blue won 0.380, red won 0.373, both lost 0.239, draws 0.008; fight 157 s; launches/aircraft 1.11; hits/launch 0.683; launch km 31.5; lost to limits 0.000  (328 s)
+    red leaves: last_ditch 0.044, notch 0.035, drag 0.035, shoot 0.007, support 0.073, winchester_run 0.001, winchester_press 0.001, intercept 0.804

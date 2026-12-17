@@ -18,7 +18,7 @@ from bvr_team_env import BVRTeamEnv  # noqa: E402
 opts = dict(a.split('=', 1) for a in sys.argv[1:] if '=' in a)
 N, STEPS = int(opts.get('fights', 64)), int(opts.get('decisions', 300))
 RADAR, DEV = bool(int(opts.get('radar', 1))), opts.get('device', 'cuda:0')
-OVR = dict(team_size=1, init_range_km=[30, 60], max_time=300, opponent='self', enemy_info='full', radar=RADAR,
+OVR = dict(team_size=1, init_range_km=[30, 60], max_time=300, opponent='self', enemy_info='full', red_enemy_info='full', radar=RADAR,
            missiles=[4, 4], obs_noise_std=0.0)
 
 
