@@ -1,0 +1,18 @@
+env BVRTeam, scenario bvr_team, algo mappo, exp bvr_team_smoke_n4000, seed 0, 4000 fights x 160 decisions x 3 updates
+choose to use gpu...
+run info: {"opponent": "scripted", "scripted_pilot": "bt", "enemy_info": "tracks", "ally_info": true, "link_loss": 0.0, "red_enemy_info": "tracks", "red_ally_info": true, "red_link_loss": 0.0, "seeds": {"random_seed": 0, "start": 0, "link": 7919, "torch_global": 0, "bt": 104729}, "bt_sort_km": 74.0}
+
+ Scenario bvr_team Algo mappo Exp bvr_team_smoke_n4000 updates 0/3 episodes, total num timesteps 640000/1920000, FPS 4702.
+
+average episode rewards is -195.024154589372
+blue won 0.937 | red won 0.053 | both lost 0.000 | draw, time ran out 0.000 | draw, missiles spent 0.010 | shot down 0.501 | flew out of limits 0.000 | fight length (s) 123.174 | launches per aircraft 2.029 | hits per launch 0.247 | launch range (km) 72.280 | over 9 g 0.000 | fights 207.000
+
+ Scenario bvr_team Algo mappo Exp bvr_team_smoke_n4000 updates 1/3 episodes, total num timesteps 1280000/1920000, FPS 4449.
+
+average episode rewards is -232.38826815642457
+blue won 0.015 | red won 0.939 | both lost 0.000 | draw, time ran out 0.000 | draw, missiles spent 0.045 | shot down 0.556 | flew out of limits 0.000 | fight length (s) 245.370 | launches per aircraft 2.911 | hits per launch 0.191 | launch range (km) 58.919 | over 9 g 0.000 | fights 2864.000
+
+ Scenario bvr_team Algo mappo Exp bvr_team_smoke_n4000 updates 2/3 episodes, total num timesteps 1920000/1920000, FPS 4386.
+
+average episode rewards is -158.45300261096605
+blue won 0.097 | red won 0.857 | both lost 0.002 | draw, time ran out 0.000 | draw, missiles spent 0.044 | shot down 0.564 | flew out of limits 0.000 | fight length (s) 299.484 | launches per aircraft 2.820 | hits per launch 0.200 | launch range (km) 59.752 | over 9 g 0.000 | fights 1532.000

@@ -1,0 +1,163 @@
+{
+  "fights": 2000,
+  "seed": 21001,
+  "exp": 2,
+  "device": "cpu",
+  "torch": "2.11.0+cu128",
+  "evaluation": {
+    "opponent": "scripted",
+    "scripted_pilot": "bt",
+    "enemy_info": "tracks",
+    "ally_info": true,
+    "link_loss": 0.0,
+    "red_enemy_info": "tracks",
+    "red_ally_info": true,
+    "red_link_loss": 0.0,
+    "seeds": {
+      "random_seed": 21001,
+      "start": 21001,
+      "link": 28920,
+      "torch_global": 21001,
+      "bt": 125730
+    },
+    "bt_sort_km": 74.0
+  },
+  "overrides": {
+    "opponent": "scripted",
+    "scripted_pilot": "bt",
+    "enemy_info": "tracks",
+    "link_loss": 0.0,
+    "ally_state": true,
+    "ally_info": true,
+    "red_enemy_info": "tracks",
+    "red_ally_info": true,
+    "red_link_loss": 0.0,
+    "obs_noise_std": 0.0
+  },
+  "blue": "actor",
+  "config_sha256": "66b01a4eba239c40e9d1fc2783ba6f46d91d27518dc8fe62eb4828a56a978dee",
+  "interval": "Wilson 95%",
+  "checkpoint": "/home/jaeho/jaeho_ws/f16_combat/src/NeuralPlane/scripts/runs/2026-12-17_14-30-29_BVRTeam_bvr_team_F16_mappo_bvr_team_smoke_n4000/episode_0/actor_latest.pt",
+  "actor_sha256": "25366b11a1202fd5e16cfc1c9aaa7b7a848a4c469228f22bbaa484ad7e731972",
+  "training": {
+    "train": {
+      "opponent": "scripted",
+      "scripted_pilot": "bt",
+      "enemy_info": "tracks",
+      "ally_info": true,
+      "link_loss": 0.0,
+      "red_enemy_info": "tracks",
+      "red_ally_info": true,
+      "red_link_loss": 0.0,
+      "seeds": {
+        "random_seed": 0,
+        "start": 0,
+        "link": 7919,
+        "torch_global": 0,
+        "bt": 104729
+      },
+      "bt_sort_km": 74.0
+    },
+    "args": {
+      "algorithm_name": "mappo",
+      "experiment_name": "bvr_team_smoke_n4000",
+      "seed": 0,
+      "device": "cuda:0",
+      "cuda": true,
+      "n_training_threads": 1,
+      "n_rollout_threads": 4000,
+      "num_env_steps": 1920000.0,
+      "model_dir": null,
+      "gamma": 0.995,
+      "buffer_size": 160,
+      "use_proper_time_limits": false,
+      "use_gae": true,
+      "gae_lambda": 0.95,
+      "hidden_size": "128 128",
+      "act_hidden_size": "128 128",
+      "activation_id": 1,
+      "use_feature_normalization": true,
+      "gain": 0.01,
+      "use_prior": false,
+      "use_recurrent_policy": true,
+      "recurrent_hidden_size": 128,
+      "recurrent_hidden_layers": 1,
+      "data_chunk_length": 8,
+      "lr": 0.0003,
+      "ppo_epoch": 4,
+      "clip_param": 0.2,
+      "use_clipped_value_loss": false,
+      "num_mini_batch": 40,
+      "value_loss_coef": 1,
+      "entropy_coef": 0.003,
+      "use_max_grad_norm": true,
+      "max_grad_norm": 2.0,
+      "caps_temporal_coef": 0.0,
+      "caps_spatial_coef": 0.0,
+      "caps_sigma": 0.05,
+      "sl_fire": false,
+      "sl_fire_coef": 1.0,
+      "sl_fire_batch": 1024,
+      "sl_fire_capacity": 20000,
+      "use_selfplay": false,
+      "selfplay_algorithm": "sp",
+      "n_choose_opponents": 1,
+      "init_elo": 1000.0,
+      "save_interval": 1000,
+      "log_interval": 1,
+      "use_eval": false,
+      "n_eval_rollout_threads": 1,
+      "eval_interval": 25,
+      "eval_episodes": 32,
+      "render_opponent_index": "latest",
+      "render_index": "latest",
+      "env_name": "BVRTeam",
+      "scenario_name": "bvr_team",
+      "model_name": "F16",
+      "env_overrides": "{\"scripted_pilot\": \"bt\"}"
+    }
+  },
+  "outcomes": {
+    "blue_win": {
+      "count": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0019170472812529344
+      ]
+    },
+    "red_win": {
+      "count": 885,
+      "rate": 0.4425,
+      "ci95": [
+        0.42086314458770296,
+        0.4643573158496411
+      ]
+    },
+    "both_lost": {
+      "count": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0019170472812529344
+      ]
+    },
+    "draw": {
+      "count": 1115,
+      "rate": 0.5575,
+      "ci95": [
+        0.535642684150359,
+        0.5791368554122971
+      ]
+    },
+    "draw_including_both_lost": {
+      "count": 1115,
+      "rate": 0.5575,
+      "ci95": [
+        0.535642684150359,
+        0.5791368554122971
+      ]
+    }
+  },
+  "mean_seconds": 471.0605
+}

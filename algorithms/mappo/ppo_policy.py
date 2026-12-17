@@ -1,16 +1,21 @@
+"""
+MAPPO policy (2026-12-17, dev_2v2, for BVRTeamEnv): a shared actor that sees one aircraft's own observation, and a
+centralised critic that sees the whole flight (cent_obs) during training only.
+
+The actor is the maintained one of algorithms/ppo (the same network the 1v1 BVR policies use); the critic is the
+plain recurrent critic of algorithms/mappo, built on the centralised observation space. This file was the unused copy
+from the original upload; it is rewritten so the 2v2 path does not run on a stale actor.
+"""
 import torch
-from .ppo_actor import PPOActor
+from ..ppo.ppo_actor import PPOActor
 from .ppo_critic import PPOCritic
 
 
 class PPOPolicy:
     def __init__(self, args, obs_space, cent_obs_space, act_space, device=torch.device("cpu")):
-
         self.args = args
         self.device = device
-        # optimizer config
         self.lr = args.lr
-        
         self.obs_space = obs_space
         self.cent_obs_space = cent_obs_space
         self.act_space = act_space
@@ -24,36 +29,23 @@ class PPOPolicy:
         ], lr=self.lr)
 
     def get_actions(self, cent_obs, obs, rnn_states_actor, rnn_states_critic, masks):
-        """
-        Returns:
-            values, actions, action_log_probs, rnn_states_actor, rnn_states_critic
-        """
+        """values, actions, action_log_probs, rnn_states_actor, rnn_states_critic"""
         actions, action_log_probs, rnn_states_actor = self.actor(obs, rnn_states_actor, masks)
         values, rnn_states_critic = self.critic(cent_obs, rnn_states_critic, masks)
         return values, actions, action_log_probs, rnn_states_actor, rnn_states_critic
 
     def get_values(self, cent_obs, rnn_states_critic, masks):
-        """
-        Returns:
-            values
-        """
         values, _ = self.critic(cent_obs, rnn_states_critic, masks)
         return values
 
     def evaluate_actions(self, cent_obs, obs, rnn_states_actor, rnn_states_critic, action, masks, active_masks=None):
-        """
-        Returns:
-            values, action_log_probs, dist_entropy
-        """
+        """values, action_log_probs, dist_entropy (entropy weighted by active_masks when given)"""
         action_log_probs, dist_entropy = self.actor.evaluate_actions(obs, rnn_states_actor, action, masks, active_masks)
         values, _ = self.critic(cent_obs, rnn_states_critic, masks)
         return values, action_log_probs, dist_entropy
 
     def act(self, obs, rnn_states_actor, masks, deterministic=False):
-        """
-        Returns:
-            actions, rnn_states_actor
-        """
+        """The actor alone (evaluation and deployment need no critic)."""
         actions, _, rnn_states_actor = self.actor(obs, rnn_states_actor, masks, deterministic)
         return actions, rnn_states_actor
 
@@ -64,6 +56,3 @@ class PPOPolicy:
     def prep_rollout(self):
         self.actor.eval()
         self.critic.eval()
-
-    def copy(self):
-        return PPOPolicy(self.args, self.obs_space, self.act_space, self.device)

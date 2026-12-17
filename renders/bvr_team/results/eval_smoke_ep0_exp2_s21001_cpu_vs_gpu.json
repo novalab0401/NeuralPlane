@@ -1,0 +1,18 @@
+{
+  "devices": [
+    "cpu",
+    "cuda:0"
+  ],
+  "fights": 2000,
+  "seed": 21001,
+  "same_outcome": 1963,
+  "same_duration": 1316,
+  "identical_rows": 1312,
+  "mean_absolute_seconds": 2.211,
+  "transitions": {
+    "draw -> draw": 1097,
+    "draw -> red_win": 18,
+    "red_win -> draw": 19,
+    "red_win -> red_win": 866
+  }
+}

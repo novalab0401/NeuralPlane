@@ -12,15 +12,24 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath
 from config import get_config
 from runner.F16sim_runner import F16SimRunner
 from runner.selfplay_F16sim_runner import SelfplayJSBSimRunner
+from runner.team_F16sim_runner import TeamF16SimRunner
 from envs.control_env import ControlEnv
 from envs.planning_env import PlanningEnv
 from envs.singlecombat_env import SingleCombatEnv
 from envs.bvr_env import BVREnv
+from envs.bvr_team_env import BVRTeamEnv
 from envs.lag_heading_env import LAGHeadingEnv
 from envs.env_wrappers import GPUVecEnv
 import torch.utils.tensorboard as tb
 
 CURRENT_WORK_PATH = os.getcwd()
+
+def env_overrides(all_args):
+    """--env-overrides '{"scripted_pilot": "bt", "link_loss": 0.5}': config keys set on top of the scenario file (BVRTeam);
+    one base config for every experiment condition, and the env's run_info.json records what was used."""
+    import json
+    return json.loads(getattr(all_args, 'env_overrides', None) or '{}')
+
 
 def make_train_env(all_args):
     def get_env_fn():
@@ -33,6 +42,9 @@ def make_train_env(all_args):
                 env = SingleCombatEnv(num_envs=all_args.n_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed, device=all_args.device)
             elif all_args.env_name == "BVR":
                 env = BVREnv(num_envs=all_args.n_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed, device=all_args.device)
+            elif all_args.env_name == "BVRTeam":       # 2v2 (dev_2v2): MAPPO, runner/team_F16sim_runner.py
+                env = BVRTeamEnv(num_envs=all_args.n_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed, device=all_args.device,
+                                 overrides=env_overrides(all_args))
             elif all_args.env_name == "LAGHeading":
                 env = LAGHeadingEnv(num_envs=all_args.n_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed, device=all_args.device)
             else:
@@ -54,6 +66,9 @@ def make_eval_env(all_args):
                 env = SingleCombatEnv(num_envs=all_args.n_eval_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed * 50000, device=all_args.device)
             elif all_args.env_name == "BVR":
                 env = BVREnv(num_envs=all_args.n_eval_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed * 50000, device=all_args.device)
+            elif all_args.env_name == "BVRTeam":
+                env = BVRTeamEnv(num_envs=all_args.n_eval_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed * 50000 + 1, device=all_args.device,
+                                 overrides=env_overrides(all_args))   # seed +1: seed 0 would replay the training fights
             elif all_args.env_name == "LAGHeading":
                 env = LAGHeadingEnv(num_envs=all_args.n_eval_rollout_threads, config=all_args.scenario_name, random_seed=all_args.seed * 50000, device=all_args.device)
             else:
@@ -72,6 +87,8 @@ def parse_args(args, parser):
                        help="Which scenario to run on")
     group.add_argument('--model-name', type=str, default='F16',
                        help="Which model to run on")
+    group.add_argument('--env-overrides', type=str, default='',
+                       help="BVRTeam: JSON dict of config keys to override (e.g. the experiment condition)")
     all_args = parser.parse_known_args(args)[0]
     return all_args
 
@@ -120,7 +137,10 @@ def main(args):
     }
 
     # run experiments
-    if all_args.use_selfplay:
+    if all_args.env_name == "BVRTeam":
+        assert all_args.algorithm_name == "mappo", "BVRTeam trains with --algorithm-name mappo (centralised critic)"
+        runner = TeamF16SimRunner(config, writer)
+    elif all_args.use_selfplay:
         runner = SelfplayJSBSimRunner(config, writer)
     else:
         runner = F16SimRunner(config, writer)

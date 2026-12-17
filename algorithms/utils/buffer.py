@@ -275,6 +275,11 @@ class ReplayBuffer(Buffer):
 
 
 class SharedReplayBuffer(ReplayBuffer):
+    """Buffer for MAPPO (algorithms/mappo): per-agent observations plus the centralised observation, and active_masks
+    (the agent was still alive in that observation). Unused until the 2v2 work (2026-12-17); fixed then:
+    action_log_probs holds one summed log-probability per decision (it held one per action head, which broadcast the
+    PPO ratio over 5 columns), bad_masks are stored, the recurrent chunks cover every agent (the count left out
+    num_agents, so only 1/num_agents of the data was sampled), and advantages are normalised over live agents only."""
 
     def __init__(self, args, num_agents, obs_space, share_obs_space, act_space):
         # env config
@@ -305,7 +310,7 @@ class SharedReplayBuffer(ReplayBuffer):
         # NOTE: active_masks[t, :, i] represents whether agent[i] is alive in obs[t] .... differ in different agents
         self.active_masks = np.ones_like(self.masks)
         # pi(a)
-        self.action_log_probs = np.zeros((self.buffer_size, self.n_rollout_threads, self.num_agents, *act_shape), dtype=np.float32)
+        self.action_log_probs = np.zeros((self.buffer_size, self.n_rollout_threads, self.num_agents, 1), dtype=np.float32)
         # V(o), R(o) while advantage = returns - value_preds
         self.value_preds = np.zeros((self.buffer_size + 1, self.n_rollout_threads, self.num_agents, 1), dtype=np.float32)
         self.returns = np.zeros((self.buffer_size + 1, self.n_rollout_threads, self.num_agents, 1), dtype=np.float32)
@@ -315,6 +320,14 @@ class SharedReplayBuffer(ReplayBuffer):
         self.rnn_states_critic = np.zeros_like(self.rnn_states_actor)
 
         self.step = 0
+
+    @property
+    def advantages(self) -> np.ndarray:
+        """returns - values, normalised with the mean and std of the decisions of live agents."""
+        adv = self.returns[:-1] - self.value_preds[:-1]
+        live = self.active_masks[:-1] > 0.5
+        ref = adv[live] if live.any() else adv
+        return (adv - ref.mean()) / (ref.std() + 1e-5)
 
     def insert(self,
                obs: np.ndarray,
@@ -347,7 +360,8 @@ class SharedReplayBuffer(ReplayBuffer):
             self.active_masks[self.step + 1] = active_masks.copy()
         if available_actions is not None:
             pass
-        return super().insert(obs, actions, rewards, masks, action_log_probs, value_preds, rnn_states_actor, rnn_states_critic)
+        return super().insert(obs, actions, rewards, masks, action_log_probs, value_preds, rnn_states_actor,
+                              rnn_states_critic, bad_masks)
 
     def after_update(self):
         self.active_masks[0] = self.active_masks[-1].copy()
@@ -387,8 +401,9 @@ class SharedReplayBuffer(ReplayBuffer):
         rnn_states_actor = self._cast(self.rnn_states_actor[:-1])
         rnn_states_critic = self._cast(self.rnn_states_critic[:-1])
 
-        # Get mini-batch size and shuffle chunk data
-        data_chunks = self.n_rollout_threads * self.buffer_size // data_chunk_length
+        # Get mini-batch size and shuffle chunk data (every agent's sequence: _cast puts T steps of one agent together)
+        assert self.buffer_size % data_chunk_length == 0, 'a chunk must not run from one agent into the next'
+        data_chunks = self.n_rollout_threads * self.num_agents * self.buffer_size // data_chunk_length
         mini_batch_size = data_chunks // num_mini_batch
         rand = torch.randperm(data_chunks).numpy()
         sampler = [rand[i * mini_batch_size:(i + 1) * mini_batch_size] for i in range(num_mini_batch)]
