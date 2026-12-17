@@ -1,0 +1,7 @@
+check_support: 512 fights x 70 decisions per condition; the lead's first missile, blue unarmed
+  condition                                    launched  seeker-on  hit   supported  by-wingman-only (share of flight)
+  A lead supports                              1.000     1.000      0.998 1.000      0.000
+  B lead turns cold, wingman supports          1.000     1.000      0.998 1.000      0.306
+  C lead turns cold, link down                 1.000     1.000      0.998 0.694      0.000
+  D lead turns cold, launcher-only support     1.000     1.000      0.998 0.694      0.000
+RESULT: CHECK (B: the wingman supports a share of the flight and the seeker locks on more often than in C and D; C, D: no wingman support)

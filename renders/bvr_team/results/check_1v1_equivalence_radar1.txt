@@ -1,0 +1,6 @@
+check_1v1_equivalence: 64 fights x 300 decisions, radar True, device cuda:0, random actions (launch 15%)
+largest |BVREnv - BVRTeamEnv(team_size 1)|: aircraft state 0, missile position 0 m, reward 0
+alive flags differing (summed over decisions): 0; fight outcomes differing: 0; fights ended: 215
+stats BVREnv    : shot down 0.907, fight length (s) 75.051, hits per launch 0.256, fights 215.000
+stats BVRTeamEnv: shot down 0.907, fight length (s) 75.051, hits per launch 0.256, fights 215.000
+RESULT: IDENTICAL

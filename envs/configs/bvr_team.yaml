@@ -1,0 +1,113 @@
+# 2v2 BVR (2026-12-16, branch dev_2v2): envs/bvr_team_env.py, BVRTeamEnv. Research plan in Notion
+# ("편대 BVR 공중전 연구 계획", page 4380031a6593809fa4d0d6fc18b22af0). The aircraft, flight controller and missile are those
+# of the 1v1 radar configs (bvr_attack_radar_bt.yaml); the scenario values follow the plan's section 3.1, each checked
+# against public sources there.
+
+# ---- aircraft: LAG's JSBSim F-16, ported to PyTorch (lag_f16 = JSBSim, renders/lag_transfer) ----------------------
+aircraft_model: lag_f16
+cuda_graph: true
+gear_down: false
+engine_model: f100
+lef_schedule: lag
+aero_correction: models/F16/lag_match/aero_gear_up.json
+throttle_max: 0.9
+# full internal fuel: f16.xml's two internal tanks hold 3,486 lb each (6,972 lb, about the real F-16's ~7,000 lb);
+# LAG fills 1,500 lb each, which runs dry in ~375 s at the 0.9 lever. Parity with JSBSim at full fuel checked
+# 2026-12-16 (renders/lag_transfer/overnight_1210/WORKLOG.md section 28).
+fuel_tanks_lbs: [3486, 3486]
+dt: 0.02
+solver: euler
+num_states: 12
+num_controls: 5
+airspeed: 0
+noise_scale: 0.01
+
+realistic_actuators: true
+altitude_limit: 5000.0       # ft
+acceleration_limit: 434.0    # ft/s^2, 13.5 g (ultimate load)
+max_velocity: 0.807          # mh (900 ft/s)
+min_velocity: 0.269          # mh (300 ft/s)
+min_alpha: -20
+max_alpha: 45
+min_beta: -30
+max_beta: 30
+init_state: {
+  init_T: 2000
+}
+
+# ---- low level: the classical flight controller (envs/models/F16/F16_fcs.py), as in every BVR config --------------
+controller: fcs
+fcs_params: {measure_float64: true, nz_tau: 0.05}
+control_interval: 0.2        # s between control decisions
+command_lowpass: 0.3         # (control policy only)
+control_policy: models/F16/control_policy/actor_final_lp_50.pt
+
+# ---- high level: one decision per second ---------------------------------------------------------------------------
+decision_repeat: 5
+max_time: 500                # s (plan 3.1; BVR Sim 400 s, ACE-MAPPO 900 s, BVR-MARL 1,024 s)
+heading_offsets_deg: [0, 30, -30, 60, -60, 90, -90, 135, -135, 180]   # heading to fly, from the direction of the chosen target
+climb_angles_deg: [-20, -10, 0, 10, 20]
+speeds_fps: [600, 700, 800]
+altitude_floor_ft: 12000
+altitude_ceiling_ft: 36000
+climb_trim_gain: 0.05        # (control policy only)
+
+# ---- teams and start of an engagement (plan 3.1) -------------------------------------------------------------------
+team_size: 2
+init_range_km: [70, 100]     # between the two flights' centres: outside the 80 km radar, so detection is part of the fight
+formation_spacing_km: [2, 6] # line abreast, ~1-3 nm (Navy combat spread 3/4-1 nm; BVR Sim 3 km)
+formation_depth_km: [0, 1]   # the wingman a little behind or ahead of the lead
+init_altitude_ft: [15000, 35000]
+init_vt_fps: [600, 800]
+init_heading_error_deg: 30   # each aircraft starts pointing within this angle of the enemy flight's centre
+
+# ---- weapons: AIM-120C-class missile (envs/models/missile_model.py) ------------------------------------------------
+missiles: [4, 4]             # per aircraft, red team, blue team (F-16: 4 AIM-120 + 2 AIM-9; no WVR model, so 4)
+min_launch_interval: 5.0
+max_launch_angle_deg: 60     # without radar: the target must be within this angle of the nose to launch
+
+# ---- sensors and datalink (plan 3.2-3.4) ---------------------------------------------------------------------------
+# radar: true = launching and mid-course guidance need a radar track (the 1v1 meaning); false = launch cone only and
+#   missiles always know where their target is.
+radar: true
+radar_range_km: 80
+radar_gimbal_deg: 60
+seeker_range_km: 18
+seeker_acquire_deg: 30
+seeker_gimbal_deg: 60
+missile_warning: active      # a missile is known to its target only once its own seeker is on
+# enemy_info: what the policy (and its heading reference) knows of the enemy.
+#   full   = exact position, heading and speed of every enemy at all times (the 1v1 configs, even with radar: true;
+#            the literature's usual assumption, like a perfect AWACS picture)
+#   tracks = only enemies in my or (with ally_info) my wingman's radar track; otherwise the last position seen,
+#            dead-reckoned, and its age. At the start every aircraft knows where the enemies were (the GCI/AWACS
+#            picture at commit), which then ages.
+enemy_info: tracks
+# ally_info: the flight shares over the datalink its radar tracks and support of each other's missiles
+#   (missile_support: team); link_loss degrades exactly this. false = each aircraft fights on its own sensors.
+# ally_state: the wingman's own position, heading, speed and missiles left are in my observation. Kept on in every
+#   condition of the plan (Exp 0-3, 2026-12-17): a controlled assumption (formation flying, radio, own radar and IFF).
+# rwr: the observation says whether an enemy radar has me. false until the plan adds an RWR model (a later stage);
+#   true would be a perfect RWR (the enemy's true radar lock).
+ally_info: true
+ally_state: true
+rwr: false
+link_loss: 0.0               # chance that the link from one wingman to the other is down for the next decision (1 s)
+missile_support: team        # team = a missile is supported while any linked flight member tracks its target; own = only its launcher
+launch_on: own               # own = launch needs my own radar track of the target; team = a track shared by my wingman will do
+
+# ---- opponent -------------------------------------------------------------------------------------------------------
+# self = the policy flies every aircraft; scripted = the blue flight follows a rule (fly at the nearest enemy, level and
+# fast, launch inside scripted_launch_range_km)
+opponent: scripted
+scripted_launch_range_km: [20, 45]
+
+# ---- rewards (per aircraft, as 1v1 bvr_league.yaml) ---------------------------------------------------------------
+reward_kill: 200.0
+reward_death: -200.0
+reward_shot: -10.0
+reward_evade: 10.0
+reward_draw: -50.0
+team_reward_share: 0.0       # 0 = own reward only; 1 = every flight member gets the flight's mean
+
+obs_noise_std: 0.0            # main comparison without noise (plan 3.2, 2026-12-17); noise is a separate study (was 0.02)

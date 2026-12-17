@@ -1,0 +1,15 @@
+seed=21 fights=512 decisions=70 device=cpu
+Shares per launch, priority seeker > own > wing_only > unsupported
+A lead supports: unlaunched=0 hit=511 miss=1 pending=0 resets=0 final_status_changed=0 seeker_sampling_diffs=0
+  acquired=1.00000 hit=0.99805 seeker=0.52471 own=0.47529 wing_only=0.00000 unsupported=0.00000
+  miss fight=227 R_SLOW
+B lead turns cold, wingman supports: unlaunched=0 hit=511 miss=1 pending=0 resets=0 final_status_changed=0 seeker_sampling_diffs=0
+  acquired=1.00000 hit=0.99805 seeker=0.52556 own=0.17245 wing_only=0.30199 unsupported=0.00000
+  miss fight=227 R_SLOW
+C lead turns cold, link down: unlaunched=0 hit=511 miss=1 pending=0 resets=0 final_status_changed=0 seeker_sampling_diffs=0
+  acquired=1.00000 hit=0.99805 seeker=0.52566 own=0.17242 wing_only=0.00000 unsupported=0.30193
+  miss fight=227 R_SLOW
+D lead turns cold, launcher-only support: unlaunched=0 hit=511 miss=1 pending=0 resets=0 final_status_changed=0 seeker_sampling_diffs=0
+  acquired=1.00000 hit=0.99805 seeker=0.52565 own=0.17242 wing_only=0.00000 unsupported=0.30193
+  miss fight=227 R_SLOW
+Guidance consistency: PASS
