@@ -1,12 +1,12 @@
 check_obs_switches: 64 fights, lead = row 0 of each fight
-  default (ally_info, ally_state, rwr off, link_loss 0): wing_shown 1.000, wing_block_nonzero 1.000, link_flag 1.000, inside 0.000, blue_radar_has_lead 1.000, own_lock 0.000, track 1.000
-      expected wing_shown 1, link_flag 1, inside 0, blue_radar_has_lead 1, own_lock 0, track 1: ok
-  rwr on: wing_shown 1.000, wing_block_nonzero 1.000, link_flag 1.000, inside 1.000, blue_radar_has_lead 1.000, own_lock 0.000, track 1.000
-      expected inside 1, blue_radar_has_lead 1: ok
-  link_loss 1 (Exp 1): wing_shown 1.000, wing_block_nonzero 1.000, link_flag 0.000, inside 0.000, blue_radar_has_lead 1.000, own_lock 0.000, track 0.000
+  default (ally_info, ally_state, rwr off, link_loss 0): wing_shown 1.000, wing_block_nonzero 1.000, link_flag 1.000, inside 0.000, red_radar_has_lead 1.000, own_lock 0.000, track 1.000
+      expected wing_shown 1, link_flag 1, inside 0, red_radar_has_lead 1, own_lock 0, track 1: ok
+  rwr on: wing_shown 1.000, wing_block_nonzero 1.000, link_flag 1.000, inside 1.000, red_radar_has_lead 1.000, own_lock 0.000, track 1.000
+      expected inside 1, red_radar_has_lead 1: ok
+  link_loss 1 (Exp 1): wing_shown 1.000, wing_block_nonzero 1.000, link_flag 0.000, inside 0.000, red_radar_has_lead 1.000, own_lock 0.000, track 0.000
       expected wing_shown 1, link_flag 0, own_lock 0, track 0: ok
-  ally_info off: wing_shown 1.000, wing_block_nonzero 1.000, link_flag 0.000, inside 0.000, blue_radar_has_lead 1.000, own_lock 0.000, track 0.000
+  ally_info off: wing_shown 1.000, wing_block_nonzero 1.000, link_flag 0.000, inside 0.000, red_radar_has_lead 1.000, own_lock 0.000, track 0.000
       expected wing_shown 1, link_flag 0, own_lock 0, track 0: ok
-  ally_state off: wing_shown 0.000, wing_block_nonzero 0.000, link_flag 0.000, inside 0.000, blue_radar_has_lead 1.000, own_lock 0.000, track 1.000
+  ally_state off: wing_shown 0.000, wing_block_nonzero 0.000, link_flag 0.000, inside 0.000, red_radar_has_lead 1.000, own_lock 0.000, track 1.000
       expected wing_shown 0, wing_block_nonzero 0, track 1: ok
 RESULT: PASS

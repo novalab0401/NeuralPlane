@@ -2,10 +2,10 @@
 Week 1, step 4 of the 2v2 plan (Notion "편대 BVR 공중전 연구 계획", 5.2): does a wingman's radar track reach me over the
 datalink, as often as the link is up?
 
-Geometry, set by hand in every fight: the red lead flies north; its wingman 5 km east of it flies east; the blue flight
-is 50 km east of the lead. So both blue aircraft are 90 deg off the lead's nose (outside its +-60 deg radar) and dead
+Geometry, set by hand in every fight: our (blue) lead flies north; its wingman 5 km east of it flies east; the red
+(enemy) flight is 50 km east of the lead. So both red aircraft are 90 deg off the lead's nose (outside its +-60 deg radar) and dead
 ahead of the wingman (inside its radar). For link_loss 0, 0.5 and 1, the link is drawn anew at every decision; the lead
-should hold a shared track of each blue aircraft exactly when the link from its wingman is up, and its own radar
+should hold a shared track of each red aircraft exactly when the link from its wingman is up, and its own radar
 never.
 
     python renders/bvr_team/scripts/check_link.py [fights=512] [draws=200] [device=cuda:0]
@@ -24,7 +24,7 @@ N, DRAWS, DEV = int(opts.get('fights', 512)), int(opts.get('draws', 200)), opts.
 
 
 def place(env):
-    """Put every fight into the test geometry (ft, rad): rows lead, wing, blue1, blue2."""
+    """Put every fight into the test geometry (ft, rad): rows lead, wing (blue), red1, red2."""
     m = env.model
     s = torch.zeros((env.n, m.num_states), device=env.device)
     km = 1000.0 / FT
@@ -57,12 +57,12 @@ def main():
             own += env.lock[lead].float().mean().item()
             shared += env.track[lead].float().mean().item()
             up += link_up.float().mean().item()
-            # the lead's track of each blue = the wingman's lock of it, while the link is up
+            # the lead's track of each red = the wingman's lock of it, while the link is up
             exact &= bool(torch.equal(env.track[lead], env.lock[wing] & link_up[:, None]))
         own, shared, up = own / DRAWS, shared / DRAWS, up / DRAWS
         wing_lock = env.lock[wing].float().mean().item()
-        lines.append(f'  link_loss {loss:.1f}: link up {up:.3f} of draws; lead own radar on blue {own:.3f}; '
-                     f'wingman radar on blue {wing_lock:.3f}; lead track of blue (shared) {shared:.3f}; '
+        lines.append(f'  link_loss {loss:.1f}: link up {up:.3f} of draws; lead own radar on red {own:.3f}; '
+                     f'wingman radar on red {wing_lock:.3f}; lead track of red (shared) {shared:.3f}; '
                      f'track == wingman lock AND link: {exact}')
         ok &= exact and own == 0.0 and wing_lock == 1.0 and abs(shared - (1 - loss)) < 0.02
     lines.append('RESULT: ' + ('PASS' if ok else 'FAIL'))

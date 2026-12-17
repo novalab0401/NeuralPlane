@@ -20,7 +20,8 @@ What is new:
   assumption, on in every condition) is apart from ally_info (enemy tracks and missile support over the datalink, the
   variable that link_loss degrades); rwr: false hides "I am inside its radar cone" (the plan has no RWR yet).
 
-Rows: fight f has aircraft rows f*2k .. f*2k+2k-1, red flight first (lead, wingman, ...), then blue.
+Rows: fight f has aircraft rows f*2k .. f*2k+2k-1, our flight first (lead, wingman, ...), then the enemy's.
+Colours (from 2026-12-17, as in real exercises): our flight, the learner, is BLUE; the enemy flight is RED.
 """
 import math
 import os
@@ -82,7 +83,7 @@ class BVRTeamEnv(gym.Env):
         rows = torch.arange(n, device=dev)
         self.fight = rows // A
         j = rows % A
-        self.team = j // k                                                   # 0 red, 1 blue
+        self.team = j // k                                                   # 0 blue (ours), 1 red (enemy)
         base = self.fight * A
         ar = torch.arange(k, device=dev)
         self.enemies = base[:, None] + (1 - self.team)[:, None] * k + ar     # (n, k) rows of my enemies
@@ -147,7 +148,7 @@ class BVRTeamEnv(gym.Env):
         self._rew = z(n)
         self.action = z(n, 5, dtype=torch.long)
         self.has_prev = z(n, dtype=torch.bool)
-        self.outcome = z(num_envs, dtype=torch.long)   # 0 going, 1 red won, 2 blue won, 3 both flights lost, 4 draw
+        self.outcome = z(num_envs, dtype=torch.long)   # 0 going, 1 blue (ours) won, 2 red won, 3 both lost, 4 draw
         self.stats = {}
         self.record = False
         self.trace = []
@@ -219,21 +220,21 @@ class BVRTeamEnv(gym.Env):
             return
         rows = env_mask.repeat_interleave(A)
         # draws in BVREnv's order, so team_size 1 starts the same fights; formation draws come after them
-        bearing = self._uniform((-math.pi, math.pi), E)                      # from the red flight's centre to blue's
+        bearing = self._uniform((-math.pi, math.pi), E)                      # from the blue flight's centre to red's
         dist = self._uniform(cfg.init_range_km, E) * 1000.0 / FT
         err = math.radians(cfg.init_heading_error_deg)
         s = torch.zeros((A * E, m.num_states), device=self.device)
         s[:, 2] = self._uniform(cfg.init_altitude_ft, A * E)
         heading = torch.zeros(A * E, device=self.device)
-        red = torch.arange(A * E, device=self.device) % A < k
-        heading[red] = wrap_PI(bearing.repeat_interleave(k) + self._uniform((-err, err), k * E))
-        heading[~red] = wrap_PI(bearing.repeat_interleave(k) + math.pi + self._uniform((-err, err), k * E))
+        blue = torch.arange(A * E, device=self.device) % A < k                # our flight's rows
+        heading[blue] = wrap_PI(bearing.repeat_interleave(k) + self._uniform((-err, err), k * E))
+        heading[~blue] = wrap_PI(bearing.repeat_interleave(k) + math.pi + self._uniform((-err, err), k * E))
         s[:, 5] = heading
         s[:, 6] = self._uniform(cfg.init_vt_fps, A * E)
         north = torch.zeros(A * E, device=self.device)
         east = torch.zeros(A * E, device=self.device)
-        north[~red] = (dist * torch.cos(bearing)).repeat_interleave(k)
-        east[~red] = (dist * torch.sin(bearing)).repeat_interleave(k)
+        north[~blue] = (dist * torch.cos(bearing)).repeat_interleave(k)
+        east[~blue] = (dist * torch.sin(bearing)).repeat_interleave(k)
         launch_range = self._uniform(cfg.scripted_launch_range_km, E) * 1000.0
         if k > 1:
             # line abreast across the axis between the flights, centred on the flight's centre; the wingman a little
@@ -242,10 +243,10 @@ class BVRTeamEnv(gym.Env):
             depth = self._uniform(getattr(cfg, 'formation_depth_km', [0, 0]), A * E) * 1000.0 / FT
             slot = (torch.arange(A * E, device=self.device) % A) % k
             lateral = (slot.float() - (k - 1) / 2) * spacing.repeat_interleave(k)
-            lateral = torch.where(red, lateral, -lateral)
+            lateral = torch.where(blue, lateral, -lateral)
             depth = torch.where(slot == 0, torch.zeros_like(depth), depth)                    # the lead sets the line
             axis = bearing.repeat_interleave(A)
-            back = torch.where(red, axis + math.pi, axis)                                    # away from the enemy
+            back = torch.where(blue, axis + math.pi, axis)                                    # away from the enemy
             north = north + lateral * torch.cos(axis + math.pi / 2) + depth * torch.cos(back)
             east = east + lateral * torch.sin(axis + math.pi / 2) + depth * torch.sin(back)
         s[:, 0], s[:, 1] = north, east
@@ -315,8 +316,8 @@ class BVRTeamEnv(gym.Env):
             self._rew[(both & timeout).repeat_interleave(A)] += rd
         if end.any():
             self._count('fights', end.sum())
-            self._count('red won', (self.outcome == 1).sum())
-            self._count('blue won', (self.outcome == 2).sum())
+            self._count('blue won', (self.outcome == 1).sum())
+            self._count('red won', (self.outcome == 2).sum())
             self._count('both lost', (self.outcome == 3).sum())
             self._count('draw, time ran out', (end & both & timeout).sum())
             self._count('draw, missiles spent', (end & both & ~timeout).sum())
@@ -387,7 +388,7 @@ class BVRTeamEnv(gym.Env):
             self.tally[:, 2].index_add_(0, f, (pos[self.enemies[a, tidx[a]]] - pos[a]).norm(dim=-1) / 1000)
 
     def scripted_action(self):
-        """The blue flight's rule: each aircraft flies at the nearest enemy it knows of, level and fast, and launches
+        """The red (enemy) flight's rule: each aircraft flies at the nearest enemy it knows of, level and fast, and launches
         at it inside its fight's launch range. For smoke tests only: the launch range check uses the true range, not
         the estimate (the 2-ship BT opponent gets its own input specification)."""
         cfg = self.config

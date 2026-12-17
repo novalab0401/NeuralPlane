@@ -4,9 +4,9 @@ Observation switches of the 2v2 plan, 2026-12-17 (Notion "편대 BVR 공중전 �
   ally_info   enemy tracks over the datalink (the variable link_loss degrades)
   rwr         "an enemy radar has me" in my observation (off until the plan adds an RWR)
 
-Same hand-set geometry as check_link.py: the red lead flies north, its wingman 5 km east flies east, the blue flight
-50 km east flies west. Both blues are outside the lead's radar and inside the wingman's; both blues' radars have the
-lead. For each setting the lead's observation and track are checked against what the setting should give.
+Same hand-set geometry as check_link.py: our (blue) lead flies north, its wingman 5 km east flies east, the red (enemy)
+flight 50 km east flies west. Both reds are outside the lead's radar and inside the wingman's; both reds' radars have
+the lead. For each setting the lead's observation and track are checked against what the setting should give.
 
     python renders/bvr_team/scripts/check_obs_switches.py [fights=64] [device=cuda:0]
 """
@@ -41,7 +41,7 @@ def run(name, overrides, expect):
         wing_block_nonzero=(o[:, WING] != 0).any(dim=1).float().mean().item(),
         link_flag=o[:, WING_LINK].mean().item(),
         inside=o[:, list(INSIDE)].mean().item(),
-        blue_radar_has_lead=env.lock[lead + 2, 0].float().mean().item(),
+        red_radar_has_lead=env.lock[lead + 2, 0].float().mean().item(),
         own_lock=env.lock[lead].float().mean().item(),
         track=env.track[lead].float().mean().item(),
     )
@@ -54,8 +54,8 @@ def run(name, overrides, expect):
 def main():
     cases = [
         ('default (ally_info, ally_state, rwr off, link_loss 0)', {},
-         dict(wing_shown=1, link_flag=1, inside=0, blue_radar_has_lead=1, own_lock=0, track=1)),
-        ('rwr on', dict(rwr=True), dict(inside=1, blue_radar_has_lead=1)),
+         dict(wing_shown=1, link_flag=1, inside=0, red_radar_has_lead=1, own_lock=0, track=1)),
+        ('rwr on', dict(rwr=True), dict(inside=1, red_radar_has_lead=1)),
         ('link_loss 1 (Exp 1)', dict(link_loss=1.0), dict(wing_shown=1, link_flag=0, own_lock=0, track=0)),
         ('ally_info off', dict(ally_info=False), dict(wing_shown=1, link_flag=0, own_lock=0, track=0)),
         ('ally_state off', dict(ally_state=False), dict(wing_shown=0, wing_block_nonzero=0, track=1)),

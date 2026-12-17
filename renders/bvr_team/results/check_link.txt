@@ -1,5 +1,5 @@
 check_link: 512 fights, 200 link draws each; lead = row 0 of each fight, wingman = row 1
-  link_loss 0.0: link up 1.000 of draws; lead own radar on blue 0.000; wingman radar on blue 1.000; lead track of blue (shared) 1.000; track == wingman lock AND link: True
-  link_loss 0.5: link up 0.499 of draws; lead own radar on blue 0.000; wingman radar on blue 1.000; lead track of blue (shared) 0.499; track == wingman lock AND link: True
-  link_loss 1.0: link up 0.000 of draws; lead own radar on blue 0.000; wingman radar on blue 1.000; lead track of blue (shared) 0.000; track == wingman lock AND link: True
+  link_loss 0.0: link up 1.000 of draws; lead own radar on red 0.000; wingman radar on red 1.000; lead track of red (shared) 1.000; track == wingman lock AND link: True
+  link_loss 0.5: link up 0.499 of draws; lead own radar on red 0.000; wingman radar on red 1.000; lead track of red (shared) 0.499; track == wingman lock AND link: True
+  link_loss 1.0: link up 0.000 of draws; lead own radar on red 0.000; wingman radar on red 1.000; lead track of red (shared) 0.000; track == wingman lock AND link: True
 RESULT: PASS

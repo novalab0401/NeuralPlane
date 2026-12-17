@@ -62,7 +62,7 @@ init_vt_fps: [600, 800]
 init_heading_error_deg: 30   # each aircraft starts pointing within this angle of the enemy flight's centre
 
 # ---- weapons: AIM-120C-class missile (envs/models/missile_model.py) ------------------------------------------------
-missiles: [4, 4]             # per aircraft, red team, blue team (F-16: 4 AIM-120 + 2 AIM-9; no WVR model, so 4)
+missiles: [4, 4]             # per aircraft, blue team (ours), red team (enemy) (F-16: 4 AIM-120 + 2 AIM-9; no WVR model, so 4)
 min_launch_interval: 5.0
 max_launch_angle_deg: 60     # without radar: the target must be within this angle of the nose to launch
 
@@ -97,7 +97,7 @@ missile_support: team        # team = a missile is supported while any linked fl
 launch_on: own               # own = launch needs my own radar track of the target; team = a track shared by my wingman will do
 
 # ---- opponent -------------------------------------------------------------------------------------------------------
-# self = the policy flies every aircraft; scripted = the blue flight follows a rule (fly at the nearest enemy, level and
+# self = the policy flies every aircraft; scripted = the red (enemy) flight follows a rule (fly at the nearest enemy, level and
 # fast, launch inside scripted_launch_range_km)
 opponent: scripted
 scripted_launch_range_km: [20, 45]
